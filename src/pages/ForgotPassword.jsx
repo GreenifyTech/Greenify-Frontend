@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { Mail, ArrowRight, Loader2, Leaf, CheckCircle2 } from 'lucide-react';

@@ -1,5 +1,5 @@
-import React, { useState, useContext, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useState, useContext, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { MapPin, CreditCard, ClipboardCheck, ArrowRight, ArrowLeft, Loader2, CheckCircle2, Globe } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { CartContext } from '../context/CartContext';

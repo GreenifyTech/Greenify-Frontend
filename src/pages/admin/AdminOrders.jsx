@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { 
   ShoppingBag, Clock, CheckCircle2, Truck, XCircle, 
   Loader2, Filter, ChevronRight, CreditCard, AlertCircle
@@ -34,7 +34,7 @@ const AdminOrders = () => {
       await adminApi.updateOrderStatus(orderId, newStatus);
       setOrders(orders.map(o => o.id === orderId ? { ...o, status: newStatus } : o));
       toast.success("Order status updated", { id: toastId });
-    } catch (error) {
+    } catch {
       toast.error("Failed to update status", { id: toastId });
     }
   };

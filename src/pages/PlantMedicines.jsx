@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldPlus, Bug, FlaskConical, Beaker, HelpCircle, AlertTriangle, TrendingUp, ArrowRight } from 'lucide-react';
+import { ShieldPlus, Bug, Beaker, AlertTriangle, TrendingUp, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLang } from '../context/LangContext';
 

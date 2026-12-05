@@ -1,4 +1,3 @@
-import React from 'react';
 import { Sprout, Sun, Droplets, Wind, Thermometer, ShieldAlert, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLang } from '../context/LangContext';

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useContext } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import { 
   User, Phone, MapPin, Mail, Camera, Save, 
   Loader2, ShieldCheck, Globe, ShoppingBag, 
@@ -12,7 +12,6 @@ import { orderApi } from '../api/orderApi';
 import { bouquetApi } from '../api/bouquetApi';
 import { AuthContext } from '../context/AuthContext';
 import { uploadImageToCloudinary } from '../utils/cloudinary';
-import { EGYPT_GOVERNORATES } from '../constants/egypt';
 import { formatPrice } from '../utils/formatCurrency';
 
 const Profile = () => {
@@ -112,7 +111,7 @@ const Profile = () => {
       setProfile({ ...profile, profile_image: secureUrl });
       // Update immediately if possible or wait for save
       toast.success("Avatar uploaded! Save changes to apply.", { id: toastId });
-    } catch (error) {
+    } catch {
       toast.error("Avatar upload failed", { id: toastId });
     }
   };

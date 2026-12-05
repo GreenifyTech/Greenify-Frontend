@@ -1,4 +1,4 @@
-import React, { useContext, useRef, useState, useEffect } from 'react';
+import { useContext, useRef, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ShoppingCart, User, LogOut, Menu, X, Languages, ArrowRight, Shield } from 'lucide-react';
 import { AuthContext } from '../../context/AuthContext';

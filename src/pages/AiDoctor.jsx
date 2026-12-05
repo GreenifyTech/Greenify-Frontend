@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import {
  Bot, Sparkles, AlertCircle, CheckCircle2,
  Activity, Thermometer, ShieldAlert, Loader2, Info, ArrowRight

@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ShoppingCart, Loader2 } from 'lucide-react';
 import { useLang } from '../../context/LangContext';
 import { formatPrice } from '../../utils/formatCurrency';
 

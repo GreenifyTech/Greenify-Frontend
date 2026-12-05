@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useContext } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import { 
   Sparkles, Flower2, Palette, Hash, MessageSquare, 
   Plus, Minus, ShoppingBag, Trash2, Loader2, ArrowRight,
@@ -221,7 +221,7 @@ const BouquetBuilder = () => {
       await bouquetApi.deleteBouquet(id);
       toast.success("Bouquet removed", { icon: '🗑️' });
       fetchSavedBouquets();
-    } catch (error) {
+    } catch {
       toast.error("Failed to delete bouquet");
     }
   };

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { 
   Users, ShieldCheck, Mail, Phone, MapPin, 
   Loader2, Search, UserCheck, UserX, UserMinus, Shield, ShieldAlert,
@@ -96,7 +96,7 @@ const AdminUsers = () => {
       await adminApi.toggleUserActive(userId);
       setUsers(users.map(u => u.id === userId ? { ...u, is_active: !currentStatus } : u));
       toast.success(`User ${currentStatus ? 'deactivated' : 'activated'}`, { id: toastId });
-    } catch (error) {
+    } catch {
       toast.error("Operation failed", { id: toastId });
     }
   };
@@ -116,7 +116,7 @@ const AdminUsers = () => {
         is_admin: newRole.toLowerCase() === 'admin'
       } : u));
       toast.success("Access privileges updated successfully.", { id: toastId });
-    } catch (error) {
+    } catch {
       toast.error("Failed to update role", { id: toastId });
     }
   };

@@ -1,4 +1,4 @@
-import React, { createContext, useState, useEffect, useContext } from 'react';
+import { createContext, useState, useEffect, useContext } from 'react';
 import { cartApi } from '../api/cartApi';
 import { AuthContext } from './AuthContext';
 import toast from 'react-hot-toast';

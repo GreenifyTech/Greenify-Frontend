@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Plus, Edit, Trash2, Loader2, Image, Search, X } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { Plus, Edit, Trash2, Loader2, Image, X } from 'lucide-react';
 import { adminApi } from '../../api/adminApi';
 import { productApi } from '../../api/productApi';
 import toast from 'react-hot-toast';
@@ -95,7 +95,7 @@ const AdminProducts = () => {
  currentImageUrl = await uploadImageToCloudinary(imageFile);
  setFormData(prev => ({ ...prev, image_url: currentImageUrl }));
  toast.success("Image uploaded successfully!", { id: toastId });
- } catch (error) {
+ } catch {
  toast.error("Image upload failed. Using existing URL if available.", { id: toastId });
  setIsSubmitting(false);
  setIsUploading(false);
@@ -159,7 +159,7 @@ const AdminProducts = () => {
  await adminApi.deleteProduct(id);
  toast.success("Product deleted");
  fetchData();
- } catch (error) {
+ } catch {
  toast.error("Failed to delete product");
  }
  };

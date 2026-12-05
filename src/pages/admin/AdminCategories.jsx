@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { 
   ChevronRight, Plus, Loader2, Save, Trash2, 
   Tag, Search, AlertCircle, Edit2, X

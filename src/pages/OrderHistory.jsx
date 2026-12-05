@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Package, ExternalLink, Clock, CheckCircle2, Truck, XCircle, ChevronRight, Loader2 } from 'lucide-react';
+import { Package, Clock, CheckCircle2, Truck, XCircle, ChevronRight, Loader2 } from 'lucide-react';
 import { orderApi } from '../api/orderApi';
 import { formatPrice } from '../utils/formatCurrency';
 import toast from 'react-hot-toast';

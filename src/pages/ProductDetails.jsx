@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useContext } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { 
   ShoppingCart, ArrowLeft, Star, ShieldCheck, 
@@ -70,7 +70,7 @@ const ProductDetails = () => {
     try {
       await addItem(Number(id), quantity);
       toast.success(`${product.name} added to cart!`, { icon: '🌿' });
-    } catch (err) {
+    } catch {
       toast.error('Failed to add to cart. Please try again.');
     } finally {
       setAddingToCart(false);

@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import { useContext } from 'react';
 import { Link } from 'react-router-dom';
 import { Trash2, Plus, Minus, ArrowRight, ShoppingBag, XCircle, ShieldCheck, Loader2 } from 'lucide-react';
 import { CartContext } from '../context/CartContext';
