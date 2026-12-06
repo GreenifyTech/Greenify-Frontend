@@ -8,6 +8,7 @@ import { CartContext } from '../context/CartContext';
 import { AuthContext } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
 import { formatPrice } from '../utils/formatCurrency';
+import ReviewsSection from '../components/products/ReviewsSection';
 
 const Stars = ({ value }) => (
   <span className="flex items-center gap-0.5" aria-hidden="true">
@@ -240,6 +241,16 @@ const ProductDetails = () => {
           </div>
         </div>
       </div>
+
+      <ReviewsSection
+        productId={product.id}
+        onReviewed={() =>
+          productApi
+            .getProductById(id)
+            .then(setProduct)
+            .catch(() => {})
+        }
+      />
     </div>
   );
 };
