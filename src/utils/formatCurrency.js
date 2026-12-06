@@ -1,12 +1,13 @@
 /**
- * Formats a price for display. Arabic uses the local currency marker.
+ * Formats a price for display. Western digits in both languages (Egyptian shops
+ * read that way); Arabic keeps the local currency marker.
  * @param {number|string} price
  * @param {string} lang
  * @returns {string}
  */
 export const formatPrice = (price, lang = 'en') => {
   const numeric = Number(price) || 0;
-  const formatted = numeric.toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-EG', {
+  const formatted = numeric.toLocaleString('en-EG', {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });

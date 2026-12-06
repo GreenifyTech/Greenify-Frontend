@@ -84,20 +84,20 @@ const ProductCard = ({ product, onAddToCart }) => {
           <p className="text-xs text-ink-soft">{t('by_seller', { name: product.seller.full_name })}</p>
         )}
 
-        <div className="mt-auto flex items-end justify-between gap-3 pt-3">
-          <div>
-            <p className="font-display text-lg font-bold text-clay">{formatPrice(effective, lang)}</p>
-            {hasDiscount && <p className="text-xs text-ink-soft line-through">{formatPrice(price, lang)}</p>}
+        <div className="mt-auto space-y-2.5 pt-3">
+          <div className="flex items-baseline gap-2">
+            <p className="whitespace-nowrap font-display text-lg font-bold text-clay">{formatPrice(effective, lang)}</p>
+            {hasDiscount && <p className="whitespace-nowrap text-xs text-ink-soft line-through">{formatPrice(price, lang)}</p>}
           </div>
           <button
             type="button"
             onClick={handleAdd}
             disabled={product.stock === 0 || isAdding}
             aria-label={`${t('add_to_cart')}: ${title}`}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-3 py-2 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-primary px-3 py-2 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {isAdding ? <Loader2 size={16} className="animate-spin" /> : <Plus size={16} />}
-            <span className="hidden sm:inline">{t('add_to_cart')}</span>
+            <span>{t('add_to_cart')}</span>
           </button>
         </div>
       </div>
