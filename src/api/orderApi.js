@@ -9,6 +9,10 @@ export const orderApi = {
     const response = await api.get('/orders/me', { params });
     return response.data;
   },
+  cancelOrder: async (orderId) => {
+    const response = await api.post(`/orders/${orderId}/cancel`);
+    return response.data;
+  },
   getOrder: async (orderId) => {
     const response = await api.get(`/orders/${orderId}`);
     return response.data;

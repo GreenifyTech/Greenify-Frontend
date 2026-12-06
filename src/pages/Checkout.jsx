@@ -1,6 +1,6 @@
 import { useContext, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Banknote, CheckCircle2, Loader2, MapPin } from 'lucide-react';
+import { CheckCircle2, Loader2, MapPin } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 import { CartContext } from '../context/CartContext';
@@ -117,7 +117,7 @@ const Checkout = () => {
           </label>
 
           <button type="submit" disabled={submitting} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90 disabled:opacity-50">
-            {submitting ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : <Banknote size={16} aria-hidden="true" />}
+            {submitting && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
             {submitting ? t('placing_order') : t('place_order')}
           </button>
         </form>
