@@ -9,6 +9,11 @@ import MainLayout from './components/common/MainLayout';
 import AdminLayout from './components/common/AdminLayout';
 import ProtectedRoute from './components/auth/ProtectedRoute';
 import AdminRoute from './components/auth/AdminRoute';
+import SellerRoute from './components/auth/SellerRoute';
+import SellerDashboard from './pages/seller/SellerDashboard';
+import SellerProducts from './pages/seller/SellerProducts';
+import SellerProductForm from './pages/seller/SellerProductForm';
+import SellerOrders from './pages/seller/SellerOrders';
 
 // Public/Customer Pages
 const Home = lazy(() => import('./pages/Home'));
@@ -85,6 +90,11 @@ function App() {
  <Route path="bouquets" element={<ProtectedRoute><BouquetBuilder /></ProtectedRoute>} />
  <Route path="ai-doctor" element={<AiDoctor />} />
  <Route path="profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+ <Route path="seller" element={<SellerRoute><SellerDashboard /></SellerRoute>} />
+ <Route path="seller/products" element={<SellerRoute><SellerProducts /></SellerRoute>} />
+ <Route path="seller/products/new" element={<SellerRoute><SellerProductForm /></SellerRoute>} />
+ <Route path="seller/products/:id/edit" element={<SellerRoute><SellerProductForm /></SellerRoute>} />
+ <Route path="seller/orders" element={<SellerRoute><SellerOrders /></SellerRoute>} />
  </Route>
 
  {/* ADMIN ROUTES */}

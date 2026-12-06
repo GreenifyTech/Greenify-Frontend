@@ -2,7 +2,7 @@ import { useContext, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ShoppingCart, User, LogOut, Menu, X, Search, Sun, Moon,
-  Languages, Shield, ArrowRight, Sprout,
+  Languages, Shield, ArrowRight, Sprout, Store,
 } from 'lucide-react';
 import { AuthContext } from '../../context/AuthContext';
 import { CartContext } from '../../context/CartContext';
@@ -23,6 +23,7 @@ const Navbar = () => {
   const [query, setQuery] = useState('');
 
   const isAdmin = user && user.is_admin;
+  const isSeller = user && (user.role === 'seller' || user.is_admin);
 
   useEffect(() => {
     document.body.style.overflow = isMobileMenuOpen ? 'hidden' : '';
@@ -129,6 +130,12 @@ const Navbar = () => {
               )}
             </Link>
 
+            {isSeller && (
+              <Link to="/seller" className={`${iconButton} hidden lg:inline-flex`} title={t('seller_hub')}>
+                <Store size={18} />
+              </Link>
+            )}
+
             {isAdmin && (
               <Link to="/admin" className={`${iconButton} hidden lg:inline-flex`} title={t('admin')}>
                 <Shield size={18} />
@@ -175,6 +182,12 @@ const Navbar = () => {
 
           <div className="space-y-3 overflow-y-auto p-4">
             {searchField()}
+            {isSeller && (
+              <Link to="/seller" onClick={closeMobileMenu} className="flex items-center justify-between rounded-xl border border-line px-4 py-3 font-semibold">
+                <span className="flex items-center gap-2"><Store size={18} /> {t('seller_hub')}</span>
+                <ArrowRight size={18} className="rtl:rotate-180" />
+              </Link>
+            )}
             {isAdmin && (
               <Link to="/admin" onClick={closeMobileMenu} className="flex items-center justify-between rounded-xl bg-primary px-4 py-3 font-semibold text-on-primary">
                 <span className="flex items-center gap-2"><Shield size={18} /> {t('admin')}</span>
