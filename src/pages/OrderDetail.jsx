@@ -175,7 +175,7 @@ const OrderDetail = () => {
                     )}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold" dir="auto">{item.item_name}</p>
+                    <p className="truncate text-sm font-semibold [unicode-bidi:plaintext]" dir="auto">{item.item_name}</p>
                     <p className="mt-0.5 text-xs text-ink-soft">
                       {t('units_line', { count: item.quantity, price: formatPrice(item.unit_price, lang) })}
                     </p>
@@ -210,7 +210,7 @@ const OrderDetail = () => {
                 <MapPin size={16} className="mt-0.5 shrink-0 text-ink-soft" aria-hidden="true" />
                 <div>
                   <p className="text-xs font-semibold text-ink-soft">{t('ship_to')}</p>
-                  <p className="mt-0.5 whitespace-pre-line" dir="auto">{order.shipping_address}</p>
+                  <p className="mt-0.5 whitespace-pre-line [unicode-bidi:plaintext]" dir="auto">{order.shipping_address}</p>
                 </div>
               </div>
               <div className="flex items-start gap-2">
@@ -225,7 +225,7 @@ const OrderDetail = () => {
                   <MessageSquare size={16} className="mt-0.5 shrink-0 text-ink-soft" aria-hidden="true" />
                   <div>
                     <p className="text-xs font-semibold text-ink-soft">{t('order_notes')}</p>
-                    <p className="mt-0.5 text-ink-soft" dir="auto">{order.notes}</p>
+                    <p className="mt-0.5 text-ink-soft [unicode-bidi:plaintext]" dir="auto">{order.notes}</p>
                   </div>
                 </div>
               ) : null}

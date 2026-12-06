@@ -121,7 +121,7 @@ const OrderHistory = () => {
                   </div>
                 </div>
 
-                <p className="mt-3 truncate border-t border-line pt-3 text-sm text-ink-soft">
+                <p className="mt-3 truncate border-t border-line pt-3 text-sm text-ink-soft [unicode-bidi:plaintext]" dir="auto">
                   {items.map((item) => `${item.quantity} x ${item.item_name}`).join(' · ')}
                 </p>
               </Link>
