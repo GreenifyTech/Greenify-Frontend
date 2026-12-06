@@ -1,143 +1,107 @@
-import React, { useState, useContext, useEffect } from 'react';
-import { Outlet, Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { 
- LayoutDashboard, Package, ShoppingCart, Users, 
- ArrowLeft, LogOut, ChevronRight, Menu, X, Tag
-} from 'lucide-react';
+import { useContext, useState } from 'react';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { ArrowLeft, LayoutDashboard, LogOut, Menu, Package, ShoppingCart, Store, Tag, Users, X } from 'lucide-react';
+
 import { AuthContext } from '../../context/AuthContext';
-import logo from '../../assets/logo.png';
+import { useLang } from '../../context/LangContext';
 
 const AdminLayout = () => {
- const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
- const location = useLocation();
- const navigate = useNavigate();
- const { logout } = useContext(AuthContext);
+  const { t } = useLang();
+  const { logout } = useContext(AuthContext);
+  const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
 
- // Close mobile menu on route change
- useEffect(() => {
- setIsMobileMenuOpen(false);
- }, [location.pathname]);
+  const items = [
+    { to: '/admin', label: t('admin_dashboard'), Icon: LayoutDashboard, end: true },
+    { to: '/admin/products', label: t('admin_products'), Icon: Package },
+    { to: '/admin/categories', label: t('admin_categories'), Icon: Tag },
+    { to: '/admin/orders', label: t('admin_orders'), Icon: ShoppingCart },
+    { to: '/admin/users', label: t('admin_users'), Icon: Users },
+  ];
 
- const menuItems = [
- { name: 'Dashboard', path: '/admin', icon: <LayoutDashboard size={20} />, end: true },
- { name: 'Categories', path: '/admin/categories', icon: <Tag size={20} /> },
- { name: 'Products', path: '/admin/products', icon: <Package size={20} /> },
- { name: 'Orders', path: '/admin/orders', icon: <ShoppingCart size={20} /> },
- { name: 'Users', path: '/admin/users', icon: <Users size={20} /> },
- ];
+  const navLink = ({ isActive }) =>
+    `flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
+      isActive ? 'bg-primary-soft text-primary' : 'text-ink-soft hover:bg-surface-2 hover:text-ink'
+    }`;
 
- const handleLogout = () => {
- logout();
- navigate('/');
- };
+  const navList = () => (
+    <nav className="space-y-1">
+      {items.map(({ to, label, Icon, end }) => (
+        <NavLink key={to} to={to} end={end} className={navLink} onClick={() => setOpen(false)}>
+          <Icon size={18} aria-hidden="true" />
+          {label}
+        </NavLink>
+      ))}
+    </nav>
+  );
 
- const SidebarContent = () => (
- <div className="h-full flex flex-col bg-white transition-colors">
- <div className="p-8">
- <Link to="/" className="flex items-center gap-3 mb-12 group">
- <img src={logo} alt="Greenify" className="h-10 w-auto group-hover:scale-105 transition-transform " />
- <span className="font-serif font-bold text-xl text-slate-900 ">Admin</span>
- </Link>
- 
- <nav className="space-y-3">
- {menuItems.map((item) => (
- <NavLink
- key={item.path}
- to={item.path}
- end={item.end}
- className={({ isActive }) => `
- flex items-center justify-between px-5 py-3.5 rounded-2xl transition-all font-bold text-sm tracking-tight
- ${isActive 
- ? 'bg-primary-700 text-white shadow-lg shadow-primary-900/20' 
- : 'text-slate-500 hover:bg-slate-50 hover:text-primary-700 '
- }
- `}
- >
- <div className="flex items-center gap-3">
- {React.cloneElement(item.icon, { size: 18 })}
- {item.name}
- </div>
- <ChevronRight size={14} className="opacity-0 group-hover:opacity-100 transition-opacity" />
- </NavLink>
- ))}
- </nav>
- </div>
- 
- <div className="mt-auto p-8 border-t border-slate-100 ">
- <button 
- onClick={handleLogout}
- className="flex items-center gap-3 text-red-600 font-bold hover:bg-red-50 w-full px-5 py-3.5 rounded-2xl transition-all text-sm tracking-tight cursor-pointer"
- >
- <LogOut size={18} /> Logout
- </button>
- </div>
- </div>
- );
+  return (
+    <div className="min-h-screen bg-page">
+      <header className="sticky top-0 z-30 border-b border-line bg-surface lg:hidden">
+        <div className="flex items-center justify-between px-4 py-3">
+          <span className="font-display text-lg font-bold">{t('admin_title')}</span>
+          <button type="button" onClick={() => setOpen(true)} className="rounded-lg p-2 text-ink-soft" aria-label={t('admin_menu')}>
+            <Menu size={20} aria-hidden="true" />
+          </button>
+        </div>
+      </header>
 
- return (
- <div className="min-h-screen bg-slate-50 flex transition-colors duration-300 relative overflow-x-hidden">
- 
- {/* MOBILE OVERLAY */}
- {isMobileMenuOpen && (
- <div 
- className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[60] lg:hidden animate-in fade-in duration-300"
- onClick={() => setIsMobileMenuOpen(false)}
- />
- )}
+      <div className="mx-auto flex max-w-7xl gap-6 px-4 py-6 sm:px-6 lg:px-8">
+        <aside className="sticky top-6 hidden h-fit w-56 shrink-0 rounded-2xl border border-line bg-surface p-4 lg:block">
+          <Link to="/" className="flex items-center gap-2 px-2 py-1 font-display text-lg font-bold">
+            <Store size={18} aria-hidden="true" className="text-primary" />
+            {t('admin_title')}
+          </Link>
+          <div className="mt-4">
+            {navList()}
+          </div>
+          <div className="mt-6 space-y-1 border-t border-line pt-4">
+            <Link to="/" className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-ink-soft hover:bg-surface-2">
+              <ArrowLeft size={18} className="rtl:rotate-180" aria-hidden="true" />
+              {t('admin_back_to_shop')}
+            </Link>
+            <button
+              type="button"
+              onClick={() => {
+                logout();
+                navigate('/');
+              }}
+              className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm text-ink-soft hover:bg-surface-2"
+            >
+              <LogOut size={18} aria-hidden="true" />
+              {t('admin_logout')}
+            </button>
+          </div>
+        </aside>
 
- {/* MOBILE DRAWER (Sidebar) */}
- <aside className={`
- fixed inset-y-0 left-0 w-72 z-[70] lg:hidden transform transition-transform duration-500 ease-spring
- ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}
- `}>
- <div className="h-full shadow-2xl relative">
- <button 
- onClick={() => setIsMobileMenuOpen(false)}
- className="absolute top-8 right-[-50px] p-2 bg-white rounded-xl text-slate-500 lg:hidden shadow-lg border border-slate-100 "
- >
- <X size={20} />
- </button>
- <SidebarContent />
- </div>
- </aside>
+        {open && (
+          <div className="fixed inset-0 z-40 lg:hidden">
+            <button
+              type="button"
+              aria-label={t('admin_close_menu')}
+              onClick={() => setOpen(false)}
+              className="absolute inset-0 bg-black/40"
+            />
+            <div className="absolute inset-y-0 start-0 w-64 bg-surface p-4">
+              <div className="flex items-center justify-between">
+                <span className="font-display text-lg font-bold">{t('admin_title')}</span>
+                <button type="button" onClick={() => setOpen(false)} className="rounded-lg p-2 text-ink-soft">
+                  <X size={18} aria-hidden="true" />
+                </button>
+              </div>
+              <div className="mt-4">
+                {navList()}
+              </div>
+            </div>
+          </div>
+        )}
 
- {/* DESKTOP SIDEBAR */}
- <aside className="w-64 border-r border-slate-100 hidden lg:flex flex-col sticky top-0 h-screen transition-colors z-30">
- <SidebarContent />
- </aside>
-
- {/* MAIN CONTENT */}
- <main className="flex-1 flex flex-col min-w-0">
- <header className="bg-white/80 backdrop-blur-md border-b border-slate-100 px-6 py-4 sticky top-0 flex items-center justify-between z-40 transition-colors">
- <div className="flex items-center gap-4">
- <button 
- onClick={() => setIsMobileMenuOpen(true)}
- className="lg:hidden p-2.5 bg-slate-50 rounded-xl text-slate-600 hover:bg-slate-100 transition-all border border-slate-100 cursor-pointer shadow-sm"
- >
- <Menu size={20} />
- </button>
- <Link to="/" className="lg:hidden flex items-center gap-2 group">
- <img src={logo} alt="Greenify" className="h-8 w-auto " />
- <span className="font-serif font-bold text-xl text-slate-900 tracking-tight">Admin</span>
- </Link>
- </div>
- 
- <div className="flex items-center gap-4">
- <Link to="/" className="text-slate-500 hover:text-primary-700 font-bold text-[10px] uppercase tracking-widest flex items-center gap-2 px-5 py-2.5 bg-slate-50 rounded-xl transition-all border border-slate-100 shadow-sm">
- <ArrowLeft size={16} /> <span className="hidden sm:inline">Store</span>
- </Link>
- <div className="w-10 h-10 rounded-2xl bg-primary-100 flex items-center justify-center font-bold text-primary-700 border border-primary-200 shadow-sm text-sm">
- AD
- </div>
- </div>
- </header>
-
- <div className="p-6 lg:p-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
- <Outlet />
- </div>
- </main>
- </div>
- );
+        <main className="min-w-0 flex-1">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  );
 };
 
 export default AdminLayout;
