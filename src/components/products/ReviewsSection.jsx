@@ -118,7 +118,9 @@ const ReviewsSection = ({ productId, onReviewed }) => {
               {data.items.map((review) => (
                 <li key={review.id} className="rounded-2xl border border-line bg-surface p-4">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-semibold" dir="auto">{review.author_name}</span>
+                    <span className="text-sm font-semibold">
+                      <bdi>{review.author_name}</bdi>
+                    </span>
                     <Stars value={review.rating} />
                     {review.verified_purchase && (
                       <span className="inline-flex items-center gap-1 rounded-full bg-sprout/15 px-2 py-0.5 text-[11px] font-semibold text-sprout">
@@ -129,11 +131,13 @@ const ReviewsSection = ({ productId, onReviewed }) => {
                     <span className="ms-auto text-xs text-ink-soft">{dateFormat(review.created_at)}</span>
                   </div>
                   {review.title ? (
-                    <p className="mt-2 text-sm font-semibold" dir="auto">{review.title}</p>
+                    <p className="mt-2 text-sm font-semibold">
+                      <bdi>{review.title}</bdi>
+                    </p>
                   ) : null}
                   {review.body ? (
-                    <p className="mt-1 whitespace-pre-line text-sm text-ink-soft [unicode-bidi:plaintext]" dir="auto">
-                      {review.body}
+                    <p className="mt-1 whitespace-pre-line text-sm text-ink-soft">
+                      <bdi>{review.body}</bdi>
                     </p>
                   ) : null}
                 </li>
