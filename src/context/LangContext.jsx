@@ -1,4 +1,5 @@
 import { createContext, useState, useContext, useEffect } from 'react';
+import { extra } from '../i18n/extra';
 
 const LangContext = createContext();
 
@@ -295,7 +296,7 @@ export const LangProvider = ({ children }) => {
  const [lang, setLang] = useState(localStorage.getItem('lang') || 'en');
 
   const t = (key, data = {}) => {
-    let text = translations[lang][key] || key;
+    let text = translations[lang]?.[key] ?? extra[lang]?.[key] ?? key;
     if (typeof text === 'string') {
       Object.keys(data).forEach(k => {
         text = text.replace(`{{${k}}}`, data[k]);
@@ -322,4 +323,5 @@ export const LangProvider = ({ children }) => {
  );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useLang = () => useContext(LangContext);

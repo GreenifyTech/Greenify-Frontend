@@ -1,10 +1,14 @@
 /**
- * Standardizes currency display across the application.
- * Currently formatted for the Egyptian market (LE).
- * @param {number|string} price 
+ * Formats a price for display. Arabic uses the local currency marker.
+ * @param {number|string} price
+ * @param {string} lang
  * @returns {string}
  */
-export const formatPrice = (price) => {
-  const numericPrice = Number(price) || 0;
-  return `LE ${numericPrice.toFixed(2)}`;
+export const formatPrice = (price, lang = 'en') => {
+  const numeric = Number(price) || 0;
+  const formatted = numeric.toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-EG', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+  return lang === 'ar' ? `${formatted} ج.م` : `LE ${formatted}`;
 };

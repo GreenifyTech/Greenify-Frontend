@@ -1,113 +1,144 @@
 @import "tailwindcss";
 
-@theme {
- --color-primary-50: #f0fdf4;
- --color-primary-100: #dcfce7;
- --color-primary-200: #bbf7d0;
- --color-primary-300: #86efac;
- --color-primary-400: #4ade80;
- --color-primary-500: #22c55e;
- --color-primary-600: #16a34a;
- --color-primary-700: #15803d;
- --color-primary-800: #166534;
- --color-primary-900: #14532d;
- --color-primary-950: #052e16;
+@custom-variant dark (&:where(.dark, .dark *));
 
- --color-bg-light: #ffffff;
- 
- --font-serif: "Playfair Display", serif;
- --font-sans: "Inter", sans-serif;
- --font-arabic: "Cairo", sans-serif;
+@theme {
+  --font-display: "Bricolage Grotesque", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", ui-sans-serif, sans-serif;
+  --font-arabic-display: "Reem Kufi", "IBM Plex Sans Arabic", ui-sans-serif, sans-serif;
+
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+  --color-clay: var(--clay);
+  --color-clay-soft: var(--clay-soft);
+  --color-wheat: var(--wheat);
+  --color-on-wheat: var(--on-wheat);
+  --color-sprout: var(--sprout);
+  --color-danger: var(--danger);
+}
+
+/* Crate Label palette: indigo ink on warm paper, clay accents, wheat + sprout stickers. */
+:root {
+  --page: #f6f4f0;
+  --surface: #ffffff;
+  --surface-2: #efeae1;
+  --ink: #1b1633;
+  --ink-soft: #5b5670;
+  --line: #ded7cb;
+  --primary: #3a2db8;
+  --primary-soft: #e8e5fb;
+  --on-primary: #ffffff;
+  --clay: #b4562f;
+  --clay-soft: #f7e5db;
+  --wheat: #e8c97a;
+  --on-wheat: #241a12;
+  --sprout: #3f7a55;
+  --danger: #b42318;
+  --tile-shadow: #1b1633;
+  --toast-bg: #ffffff;
+  --toast-color: #1b1633;
+  --toast-border: #ded7cb;
+}
+
+.dark {
+  --page: #12101f;
+  --surface: #1c1930;
+  --surface-2: #262139;
+  --ink: #f1eff8;
+  --ink-soft: #a9a3c2;
+  --line: #332e4a;
+  --primary: #9a8cff;
+  --primary-soft: #2a2450;
+  --on-primary: #12101f;
+  --clay: #e08a63;
+  --clay-soft: #3a2a26;
+  --wheat: #f0d79a;
+  --on-wheat: #241a12;
+  --sprout: #7fc59a;
+  --danger: #ff8a7a;
+  --tile-shadow: #0a0916;
+  --toast-bg: #1c1930;
+  --toast-color: #f1eff8;
+  --toast-border: #332e4a;
 }
 
 @layer base {
- :root {
- --toast-bg: #ffffff;
- --toast-color: #0f172a;
- --toast-border: #f1f5f9;
- }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
- body {
- font-family: var(--font-sans);
- -webkit-font-smoothing: antialiased;
- margin: 0;
- padding: 0;
- @apply bg-slate-50 text-slate-900;
- }
+  body {
+    margin: 0;
+    background-color: var(--page);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
 
- h1, h2, h3, h4, h5, h6 {
- font-family: var(--font-serif);
- }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
 
- /* Smooth scrolling for anchor links */
- html {
- scroll-behavior: smooth;
- }
+  html[lang="ar"] body { font-family: var(--font-arabic); }
 
- /* Native Dialog Styling (Top Layer) */
- dialog::backdrop {
- background-color: rgba(2, 6, 23, 0.2);
- backdrop-filter: blur(4px);
- animation: backdropFadeIn 0.3s ease-out forwards;
- }
+  html[lang="ar"] h1,
+  html[lang="ar"] h2,
+  html[lang="ar"] h3,
+  html[lang="ar"] h4,
+  html[lang="ar"] h5,
+  html[lang="ar"] h6 {
+    font-family: var(--font-arabic-display);
+    letter-spacing: 0;
+  }
 
- .page-root {
- padding-top: 5rem; /* 80px (Matches Navbar h-20) */
- }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  ::selection { background: var(--primary); color: var(--on-primary); }
 
- @media (max-width: 768px) {
- .page-root {
- padding-top: 5rem;
- }
- }
-
- @keyframes backdropFadeIn {
- from { opacity: 0; }
- to { opacity: 1; }
- }
+  dialog::backdrop {
+    background-color: rgb(18 16 31 / 0.45);
+    backdrop-filter: blur(2px);
+  }
 }
 
 @layer utilities {
- .shadow-card-hover {
- box-shadow: 0 10px 25px -5px rgba(21, 128, 61, 0.1), 0 8px 10px -6px rgba(21, 128, 61, 0.1);
- }
+  /* Hard offset shadow: reserved for home tiles and the buy box. */
+  .tile-shadow { box-shadow: 6px 6px 0 0 var(--tile-shadow); }
+  .tile-shadow-sm { box-shadow: 3px 3px 0 0 var(--tile-shadow); }
 
- .mobile-menu-animate {
- animation: slideInRight 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
- }
+  .animate-fade-in-up { animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
- @keyframes slideInRight {
- from { transform: translateX(100%); opacity: 0; }
- to { transform: translateX(0); opacity: 1; }
- }
-
- .animate-fade-in-up {
-  animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
- }
-
- @keyframes fadeInUp {
-  from { transform: translateY(20px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
- }
-
-  .animate-pop-in {
-    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  @keyframes fadeInUp {
+    from { transform: translateY(12px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
   }
 
-  @keyframes popIn {
-    0% { transform: scale(0) translate(-50%, 0); opacity: 0; }
-    70% { transform: scale(1.1) translate(-50%, 0); opacity: 1; }
-    100% { transform: scale(1) translate(-50%, 0); opacity: 1; }
+  .skeleton {
+    background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface) 50%, var(--surface-2) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
   }
 }
 
-/* Scrollbar Styling */
-.custom-scrollbar::-webkit-scrollbar {
- width: 6px;
-}
-.custom-scrollbar::-webkit-scrollbar-track {
- @apply bg-transparent;
-}
-.custom-scrollbar::-webkit-scrollbar-thumb {
- @apply bg-gray-200 rounded-full;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

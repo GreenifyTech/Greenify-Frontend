@@ -1,26 +1,31 @@
-import { useContext, useRef, useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { ShoppingCart, User, LogOut, Menu, X, Languages, ArrowRight, Shield } from 'lucide-react';
+import { useContext, useEffect, useRef, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import {
+  ShoppingCart, User, LogOut, Menu, X, Search, Sun, Moon,
+  Languages, Shield, ArrowRight, Sprout,
+} from 'lucide-react';
 import { AuthContext } from '../../context/AuthContext';
 import { CartContext } from '../../context/CartContext';
 import { useLang } from '../../context/LangContext';
-import logo from '../../assets/logo.png';
+import { useTheme } from '../../context/ThemeContext';
+
+const iconButton =
+  'inline-flex items-center justify-center rounded-xl p-2 text-ink-soft transition-colors hover:bg-surface-2 hover:text-ink';
 
 const Navbar = () => {
   const { user, logout } = useContext(AuthContext);
   const { itemCount } = useContext(CartContext);
   const { lang, toggleLang, t } = useLang();
+  const { theme, toggleTheme } = useTheme();
+  const navigate = useNavigate();
   const mobileMenuRef = useRef(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [query, setQuery] = useState('');
 
   const isAdmin = user && user.is_admin;
 
   useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = isMobileMenuOpen ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
   }, [isMobileMenuOpen]);
 
@@ -34,186 +39,179 @@ const Navbar = () => {
     setIsMobileMenuOpen(false);
   };
 
+  const submitSearch = (event) => {
+    event.preventDefault();
+    const trimmed = query.trim();
+    closeMobileMenu();
+    navigate(trimmed ? `/products?q=${encodeURIComponent(trimmed)}` : '/products');
+  };
+
   const navLinks = [
-    { name: t('shop'), path: '/products' },
+    { name: t('shop_all'), path: '/products' },
     { name: t('bouquets'), path: '/bouquets' },
     { name: t('ai_doctor'), path: '/ai-doctor' },
     { name: t('care_tips'), path: '/plant-tips' },
-    { name: t('medicines'), path: '/plant-medicines' },
   ];
+
+  const searchField = (autoFocus = false) => (
+    <form onSubmit={submitSearch} role="search" className="relative w-full">
+      <label htmlFor="nav-search" className="sr-only">{t('search_label')}</label>
+      <Search
+        size={16}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 start-3 my-auto text-ink-soft"
+      />
+      <input
+        id="nav-search"
+        type="search"
+        value={query}
+        autoFocus={autoFocus}
+        onChange={(event) => setQuery(event.target.value)}
+        placeholder={t('search_placeholder')}
+        className="w-full rounded-xl border border-line bg-page py-2 ps-9 pe-3 text-sm text-ink placeholder:text-ink-soft/70 focus:border-primary focus:outline-none"
+      />
+    </form>
+  );
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 h-16 bg-white border-b border-slate-100 z-[100] transition-all backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
-          <div className="flex justify-between items-center h-full">
+      <header className="fixed inset-x-0 top-0 z-[100] border-b border-line bg-surface/95 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6 lg:px-8">
+          <Link to="/" className="flex shrink-0 items-center gap-2" aria-label="Greenify">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-soft text-primary">
+              <Sprout size={20} aria-hidden="true" />
+            </span>
+            <span className="font-display text-lg font-extrabold tracking-tight text-ink">Greenify</span>
+          </Link>
 
-            {/* LOGO */}
-            <Link to="/" className="flex items-center gap-2 cursor-pointer">
-              <img src={logo} alt="Greenify" className="h-9 w-auto" />
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+            {navLinks.map((link) => (
+              <Link
+                key={link.path}
+                to={link.path}
+                className="rounded-lg px-3 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-surface-2 hover:text-ink"
+              >
+                {link.name}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="ms-auto hidden w-64 md:block">{searchField()}</div>
+
+          <div className="ms-auto flex items-center gap-1 md:ms-0">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className={iconButton}
+              aria-label={t('theme_toggle')}
+              title={t('theme_toggle')}
+            >
+              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleLang}
+              className={`${iconButton} text-xs font-semibold uppercase tracking-wide`}
+              aria-label={t('language_toggle')}
+              title={t('language_toggle')}
+            >
+              <Languages size={16} className="me-1" />
+              {lang === 'en' ? 'AR' : 'EN'}
+            </button>
+
+            <Link to="/cart" className={`${iconButton} relative`} aria-label={t('cart')}>
+              <ShoppingCart size={18} />
+              {itemCount > 0 && (
+                <span className="absolute -end-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-clay px-1 text-[10px] font-bold text-white">
+                  {itemCount}
+                </span>
+              )}
             </Link>
 
-            {/* DESKTOP NAV */}
-            <nav className="hidden md:flex items-center gap-1">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  className="px-4 py-2 rounded-lg text-[11px] font-bold uppercase tracking-widest text-slate-900 hover:text-primary-700 hover:bg-primary-50 transition-colors cursor-pointer"
-                >
-                  {link.name}
-                </Link>
-              ))}
-            </nav>
-
-            {/* DESKTOP ACTIONS */}
-            <div className="hidden md:flex items-center gap-1">
-              {isAdmin && (
-                <Link
-                  to="/admin"
-                  className="flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg text-[11px] font-bold uppercase tracking-widest transition-colors cursor-pointer mr-1 shadow-sm"
-                >
-                  <Shield size={14} className="text-white" />
-                  <span className="text-white">{t('admin')}</span>
-                </Link>
-              )}
-
-              <button
-                onClick={toggleLang}
-                className="p-2 text-slate-900 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer text-[10px] font-bold uppercase tracking-widest"
-              >
-                {lang === 'en' ? 'AR' : 'EN'}
-              </button>
-
-              <Link to="/cart" className="relative p-2 text-slate-900 hover:text-primary-700 hover:bg-primary-50 rounded-lg transition-colors cursor-pointer">
-                <ShoppingCart size={18} />
-                {itemCount > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 bg-primary-700 text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
-                    {itemCount}
-                  </span>
-                )}
+            {isAdmin && (
+              <Link to="/admin" className={`${iconButton} hidden lg:inline-flex`} title={t('admin')}>
+                <Shield size={18} />
               </Link>
+            )}
 
-              <div className="w-px h-6 bg-slate-200 mx-1"></div>
+            {user ? (
+              <>
+                <Link to="/profile" className={`${iconButton} hidden sm:inline-flex`} title={t('profile')}>
+                  <User size={18} />
+                </Link>
+                <button type="button" onClick={logout} className={`${iconButton} hidden sm:inline-flex hover:text-danger`} title={t('logout')}>
+                  <LogOut size={18} />
+                </button>
+              </>
+            ) : (
+              <Link
+                to="/login"
+                className="ms-1 hidden rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90 sm:inline-flex"
+              >
+                {t('login')}
+              </Link>
+            )}
 
-              {user ? (
-                <>
-                  <Link to="/profile" className="p-2 text-slate-900 hover:text-primary-700 rounded-lg transition-colors cursor-pointer" title={t('profile')}>
-                    <User size={18} />
-                  </Link>
-                  <button
-                    onClick={logout}
-                    className="p-2 text-red-500 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
-                    title={t('logout')}
-                  >
-                    <LogOut size={18} />
-                  </button>
-                </>
-              ) : (
-                <>
-                  <Link to="/login" className="px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-slate-900 hover:text-primary-700 transition-colors cursor-pointer">
-                    {t('login')}
-                  </Link>
-                  <Link to="/register" className="px-4 py-2 bg-primary-700 text-white rounded-lg text-[11px] font-bold uppercase tracking-widest hover:bg-primary-800 transition-colors cursor-pointer">
-                    {t('signup')}
-                  </Link>
-                </>
-              )}
-            </div>
-
-            {/* MOBILE HAMBURGER */}
-            <button
-              onClick={openMobileMenu}
-              className="md:hidden p-2 text-slate-900 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
-            >
-              <Menu size={24} />
+            <button type="button" onClick={openMobileMenu} className={`${iconButton} lg:hidden`} aria-label="Menu">
+              <Menu size={22} />
             </button>
           </div>
         </div>
       </header>
 
-      {/* MOBILE MENU */}
       <dialog
         ref={mobileMenuRef}
-        className="fixed inset-0 m-0 w-full h-[100dvh] max-w-full max-h-[100dvh] bg-white p-0 outline-none"
-        onClick={(e) => e.target === mobileMenuRef.current && closeMobileMenu()}
+        className="fixed inset-0 m-0 h-[100dvh] max-h-[100dvh] w-full max-w-full bg-surface p-0 text-ink outline-none"
+        onClick={(event) => event.target === mobileMenuRef.current && closeMobileMenu()}
       >
-        <div className="flex flex-col h-full">
-          <div className="flex items-center justify-between h-16 px-4 border-b border-slate-200">
-            <Link to="/" onClick={closeMobileMenu} className="flex items-center gap-2 cursor-pointer">
-              <img src={logo} alt="Greenify" className="h-8 w-auto" />
-              <span className="font-serif font-bold text-lg text-slate-900">Greenify</span>
-            </Link>
-            <button
-              onClick={closeMobileMenu}
-              className="p-2 text-slate-400 hover:text-slate-900 rounded-lg transition-colors cursor-pointer"
-            >
-              <X size={24} />
+        <div className="flex h-full flex-col">
+          <div className="flex h-16 items-center justify-between border-b border-line px-4">
+            <span className="font-display text-lg font-extrabold">Greenify</span>
+            <button type="button" onClick={closeMobileMenu} className={iconButton} aria-label="Close">
+              <X size={22} />
             </button>
           </div>
 
-          <div className="flex-grow overflow-y-auto p-4 space-y-2">
+          <div className="space-y-3 overflow-y-auto p-4">
+            {searchField()}
             {isAdmin && (
-              <Link
-                to="/admin"
-                onClick={closeMobileMenu}
-                className="flex items-center justify-between p-4 rounded-xl bg-green-600 text-white font-bold cursor-pointer mb-4"
-              >
-                <span className="flex items-center gap-3"><Shield size={20} /> {t('admin')}</span>
-                <ArrowRight size={20} />
+              <Link to="/admin" onClick={closeMobileMenu} className="flex items-center justify-between rounded-xl bg-primary px-4 py-3 font-semibold text-on-primary">
+                <span className="flex items-center gap-2"><Shield size={18} /> {t('admin')}</span>
+                <ArrowRight size={18} className="rtl:rotate-180" />
               </Link>
             )}
-
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
                 onClick={closeMobileMenu}
-                className="flex items-center justify-between p-4 rounded-xl bg-slate-50 text-slate-900 font-bold hover:bg-primary-50 transition-colors cursor-pointer"
+                className="flex items-center justify-between rounded-xl bg-surface-2 px-4 py-3 font-semibold text-ink"
               >
                 {link.name}
-                <ArrowRight size={18} className="text-slate-300" />
+                <ArrowRight size={18} className="text-ink-soft rtl:rotate-180" />
               </Link>
             ))}
-
-            <div className="flex items-center gap-2 pt-4 border-t border-slate-100 mt-4">
-              <button onClick={toggleLang} className="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl bg-slate-50 text-slate-600 font-bold text-sm cursor-pointer">
-                <Languages size={18} />
-                {lang === 'en' ? 'العربية' : 'English'}
-              </button>
-              <Link to="/cart" onClick={closeMobileMenu} className="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl bg-slate-50 text-slate-900 font-bold text-sm cursor-pointer">
-                <ShoppingCart size={18} />
-                {t('cart') || 'Cart'} {itemCount > 0 && `(${itemCount})`}
-              </Link>
-            </div>
           </div>
 
-          <div className="p-4 border-t border-slate-200">
+          <div className="mt-auto border-t border-line p-4">
             {user ? (
               <div className="flex gap-3">
-                <Link
-                  to="/profile"
-                  onClick={closeMobileMenu}
-                  className="flex-1 flex items-center justify-center gap-2 p-3 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 text-sm cursor-pointer"
-                >
+                <Link to="/profile" onClick={closeMobileMenu} className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-line px-3 py-3 text-sm font-semibold">
                   <User size={18} /> {t('profile')}
                 </Link>
                 <button
+                  type="button"
                   onClick={() => { logout(); closeMobileMenu(); }}
-                  className="flex-1 flex items-center justify-center gap-2 p-3 bg-red-50 text-red-600 rounded-xl font-bold text-sm cursor-pointer"
+                  className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-surface-2 px-3 py-3 text-sm font-semibold text-danger"
                 >
                   <LogOut size={18} /> {t('logout')}
                 </button>
               </div>
             ) : (
-              <div className="flex gap-3">
-                <Link to="/login" onClick={closeMobileMenu} className="flex-1 p-3 bg-slate-50 border border-slate-200 rounded-xl font-bold text-center text-slate-900 text-sm cursor-pointer">
-                  {t('login')}
-                </Link>
-                <Link to="/register" onClick={closeMobileMenu} className="flex-1 p-3 bg-primary-700 text-white rounded-xl font-bold text-center text-sm cursor-pointer">
-                  {t('signup')}
-                </Link>
-              </div>
+              <Link to="/login" onClick={closeMobileMenu} className="flex items-center justify-center rounded-xl bg-primary px-3 py-3 text-sm font-semibold text-on-primary">
+                {t('login')}
+              </Link>
             )}
           </div>
         </div>

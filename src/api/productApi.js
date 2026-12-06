@@ -30,3 +30,8 @@ export const productApi = {
     return response.data;
   }
 };
+
+export const getFacets = async (params) => {
+  const response = await api.get('/products/facets', { params });
+  return response.data;
+};

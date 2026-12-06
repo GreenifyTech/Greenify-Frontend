@@ -44,27 +44,22 @@ function App() {
  <AuthProvider>
  <CartProvider>
  <BrowserRouter>
- <Toaster 
- position="top-center"
- toastOptions={{
- duration: 3000,
- style: {
- background: 'var(--toast-bg, #fff)',
- color: 'var(--toast-color, #0f172a)',
- boxShadow: '0 10px 25px -5px rgba(21, 128, 61, 0.1), 0 8px 10px -6px rgba(21, 128, 61, 0.1)',
- borderRadius: '1.25rem',
- border: '1px solid var(--toast-border, #f1f5f9)',
- padding: '16px 24px',
- fontWeight: '600'
- },
- success: {
- iconTheme: {
- primary: '#15803d',
- secondary: '#fff',
- },
- },
- }}
- />
+ <Toaster
+          position="top-center"
+          toastOptions={{
+            duration: 3000,
+            style: {
+              background: 'var(--toast-bg)',
+              color: 'var(--toast-color)',
+              border: '1px solid var(--toast-border)',
+              borderRadius: '0.75rem',
+              padding: '12px 16px',
+              fontWeight: 500,
+            },
+            success: { iconTheme: { primary: 'var(--sprout)', secondary: 'var(--surface)' } },
+            error: { iconTheme: { primary: 'var(--danger)', secondary: 'var(--surface)' } },
+          }}
+        />
  <Suspense fallback={<div className="p-10 text-center text-slate-500">Loading…</div>}>
  <Routes>
  {/* PUBLIC STORE ROUTES */}

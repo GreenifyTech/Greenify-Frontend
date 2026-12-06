@@ -1,119 +1,107 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Loader2, Plus, Sprout, Star } from 'lucide-react';
 import { useLang } from '../../context/LangContext';
 import { formatPrice } from '../../utils/formatCurrency';
 
 const ProductCard = ({ product, onAddToCart }) => {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [isAdding, setIsAdding] = useState(false);
-  const hasDiscount = product.discount_price && Number(product.discount_price) < Number(product.price);
-  
-  const handleAddToCart = async (e) => {
-    e.preventDefault();
-    e.stopPropagation();
 
+  const price = Number(product.price);
+  const discount = product.discount_price ? Number(product.discount_price) : null;
+  const hasDiscount = discount !== null && discount < price;
+  const effective = hasDiscount ? discount : price;
+  const off = hasDiscount ? Math.round(((price - effective) / price) * 100) : 0;
+
+  const title = lang === 'ar' && product.name_ar ? product.name_ar : product.name;
+  const categoryName =
+    lang === 'ar' && product.category?.name_ar ? product.category.name_ar : product.category?.name;
+  const rating = Number(product.rating_avg) || 0;
+  const ratingCount = Number(product.rating_count) || 0;
+
+  const handleAdd = async (event) => {
+    event.preventDefault();
+    event.stopPropagation();
     if (product.stock === 0 || isAdding) return;
-
     setIsAdding(true);
     try {
       await onAddToCart(product);
-    } catch (error) {
-      console.error("Cart addition failed", error);
     } finally {
       setIsAdding(false);
     }
   };
 
   return (
-    <div className="bg-white rounded-2xl overflow-hidden border border-slate-100 hover:shadow-xl transition-all duration-300 flex flex-col group shadow-sm">
-      {/* IMAGE */}
-      <Link to={`/products/${product.id}`} className="block relative">
-        <div className="aspect-[4/3] overflow-hidden bg-slate-50 relative">
-          <img
-            src={product.image_url || 'https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&q=80&w=600'}
-            alt={product.name}
-            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-          />
-          
-          {/* DISCOUNT BADGE */}
-          {hasDiscount && (
-            <div className="absolute top-3 right-3 bg-red-500 text-white text-[10px] font-black px-2.5 py-1 rounded-lg z-10 shadow-lg shadow-red-500/20 uppercase tracking-widest">
-              -{Math.round(((Number(product.price) - Number(product.discount_price)) / Number(product.price)) * 100)}%
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-shadow hover:shadow-lg">
+      <Link to={`/products/${product.id}`} className="relative block">
+        <div className="aspect-[4/3] overflow-hidden bg-surface-2">
+          {product.image_url ? (
+            <img
+              src={product.image_url}
+              alt={title}
+              loading="lazy"
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center bg-primary-soft text-primary">
+              <Sprout size={40} aria-hidden="true" />
             </div>
           )}
         </div>
+
+        {hasDiscount && (
+          <span className="absolute end-3 top-3 rounded-lg bg-clay px-2 py-1 text-[11px] font-bold text-white">
+            -{off}%
+          </span>
+        )}
+        {product.stock === 0 && (
+          <span className="absolute start-3 top-3 rounded-lg bg-ink px-2 py-1 text-[11px] font-semibold text-page">
+            {t('out_of_stock')}
+          </span>
+        )}
       </Link>
 
-      {/* CONTENT */}
-      <div className="p-6 flex flex-col flex-grow">
-        <div className="flex justify-between items-start mb-2">
-          <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-widest px-2 py-0.5 bg-emerald-50 rounded-md">
-            {t(product.category?.name?.toUpperCase()) || product.category?.name || 'Botanical'}
+      <div className="flex flex-grow flex-col gap-2 p-4">
+        <div className="flex items-center justify-between gap-2 text-xs text-ink-soft">
+          <span className="truncate rounded-md bg-surface-2 px-2 py-0.5 font-medium">
+            {categoryName || t('shop_all')}
           </span>
-          <div className="text-[10px] font-bold uppercase tracking-widest">
-            {product.stock > 5 ? (
-              <span className="text-emerald-600 ">{t('in_stock', { count: product.stock })}</span>
-            ) : product.stock > 0 ? (
-              <span className="text-orange-500 animate-pulse">{t('low_stock', { count: product.stock })}</span>
-            ) : (
-              <span className="text-red-500">{t('out_of_stock')}</span>
-            )}
-          </div>
+          {ratingCount > 0 && (
+            <span className="inline-flex shrink-0 items-center gap-1" aria-label={t('reviews_short', { count: ratingCount })}>
+              <Star size={13} className="fill-wheat text-wheat" aria-hidden="true" />
+              <span className="font-semibold text-ink">{rating.toFixed(1)}</span>
+              <span>({ratingCount})</span>
+            </span>
+          )}
         </div>
 
-        <Link to={`/products/${product.id}`}>
-          <h3 className="text-xl font-bold mb-4 text-slate-900 group-hover:text-emerald-700 transition-colors cursor-pointer line-clamp-1">
-            {product.name}
-          </h3>
+        <Link to={`/products/${product.id}`} className="line-clamp-2 text-base font-semibold leading-snug text-ink hover:text-primary">
+          {title}
         </Link>
 
-        <div className="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between gap-4">
-          <div className="flex flex-col">
-            {hasDiscount ? (
-              <>
-                <span className="text-2xl font-serif font-bold text-red-600 ">
-                  {formatPrice(product.discount_price)}
-                </span>
-                <span className="text-xs line-through text-slate-400 font-bold">
-                  {formatPrice(product.price)}
-                </span>
-              </>
-            ) : (
-              <p className="text-2xl font-serif font-bold text-slate-900 ">
-                {formatPrice(product.price)}
-              </p>
-            )}
+        {product.seller?.full_name && (
+          <p className="text-xs text-ink-soft">{t('by_seller', { name: product.seller.full_name })}</p>
+        )}
+
+        <div className="mt-auto flex items-end justify-between gap-3 pt-3">
+          <div>
+            <p className="font-display text-lg font-bold text-clay">{formatPrice(effective, lang)}</p>
+            {hasDiscount && <p className="text-xs text-ink-soft line-through">{formatPrice(price, lang)}</p>}
           </div>
-          
           <button
-            onClick={handleAddToCart}
+            type="button"
+            onClick={handleAdd}
             disabled={product.stock === 0 || isAdding}
-            className={`flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-bold transition-all duration-300 ${
-              product.stock === 0
-                ? 'opacity-50 cursor-not-allowed bg-stone-200 text-stone-500'
-                : isAdding
-                ? 'bg-emerald-500 text-white opacity-90 cursor-wait'
-                : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-md hover:shadow-lg shadow-emerald-200'
-            }`}
+            aria-label={`${t('add_to_cart')}: ${title}`}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-3 py-2 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
           >
-            {isAdding ? (
-              <>
-                <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-                <span className="text-sm">{t('adding')}</span>
-              </>
-            ) : (
-              <>
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
-                <span>{product.stock === 0 ? t('out_of_stock') : t('add')}</span>
-              </>
-            )}
+            {isAdding ? <Loader2 size={16} className="animate-spin" /> : <Plus size={16} />}
+            <span className="hidden sm:inline">{t('add_to_cart')}</span>
           </button>
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 
