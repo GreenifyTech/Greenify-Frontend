@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Loader2, Mail, Phone, Search, Shield, ShieldOff, UserCheck, UserX } from 'lucide-react';
+import { Loader2, MapPin, Phone, Search, Shield, ShieldOff, UserCheck, UserX } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 import { adminApi } from '../../api/adminApi';
@@ -138,8 +138,8 @@ const AdminUsers = () => {
                             <bdi dir="auto">{user.phone || '—'}</bdi>
                           </div>
                           <div className="flex items-center gap-1.5">
-                            <Mail size={12} aria-hidden="true" />
-                            <bdi dir="auto">{user.email}</bdi>
+                            <MapPin size={12} aria-hidden="true" />
+                            <bdi dir="auto">{user.address || '—'}</bdi>
                           </div>
                         </div>
                       </td>

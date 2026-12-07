@@ -223,8 +223,8 @@ const AdminProducts = () => {
                 <tr className="border-b border-line text-xs font-semibold text-ink-soft">
                   <th className="px-4 py-3 text-start">{t('adm_col_product')}</th>
                   <th className="px-4 py-3 text-start">{t('adm_col_category')}</th>
-                  <th className="px-4 py-3 text-start">{t('adm_col_price')}</th>
-                  <th className="px-4 py-3 text-start">{t('adm_col_stock')}</th>
+                  <th className="px-4 py-3 text-end">{t('adm_col_price')}</th>
+                  <th className="px-4 py-3 text-end">{t('adm_col_stock')}</th>
                   <th className="px-4 py-3 text-start">{t('adm_col_status')}</th>
                   <th className="px-4 py-3 text-end">{t('adm_col_actions')}</th>
                 </tr>
@@ -253,8 +253,10 @@ const AdminProducts = () => {
                     <td className="px-4 py-3 text-ink-soft" dir="auto">
                       <bdi>{categoryName(product.category_id)}</bdi>
                     </td>
-                    <td className="px-4 py-3 font-semibold">{formatPrice(product.price, lang)}</td>
-                    <td className="px-4 py-3">{stockChip(product.stock)}</td>
+                    <td className="px-4 py-3 text-end font-semibold tabular-nums">{formatPrice(product.price, lang)}</td>
+                    <td className="px-4 py-3 text-end">
+                      <span className="inline-flex justify-end tabular-nums">{stockChip(product.stock)}</span>
+                    </td>
                     <td className="px-4 py-3">
                       <span
                         className={`rounded-full px-2.5 py-1 text-xs font-semibold ${

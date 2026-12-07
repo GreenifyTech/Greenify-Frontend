@@ -85,7 +85,7 @@ const AdminSellers = () => {
               <thead>
                 <tr className="border-b border-line text-xs font-semibold text-ink-soft">
                   <th className="px-4 py-3 text-start">{t('adm_col_seller')}</th>
-                  <th className="px-4 py-3 text-start">{t('adm_col_products')}</th>
+                  <th className="px-4 py-3 text-end">{t('adm_col_products')}</th>
                   <th className="px-4 py-3 text-start">{t('adm_col_access')}</th>
                   <th className="px-4 py-3 text-end">{t('adm_col_actions')}</th>
                 </tr>
@@ -108,7 +108,9 @@ const AdminSellers = () => {
                         </span>
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-ink-soft">{t('adm_products_count', { count: seller.product_count })}</td>
+                    <td className="px-4 py-3 text-end tabular-nums text-ink-soft">
+                      {t('adm_products_count', { count: seller.product_count })}
+                    </td>
                     <td className="px-4 py-3">
                       <span className={`text-xs font-semibold ${seller.is_active ? 'text-sprout' : 'text-clay'}`}>
                         {seller.is_active ? t('adm_active_state') : t('adm_inactive_state')}

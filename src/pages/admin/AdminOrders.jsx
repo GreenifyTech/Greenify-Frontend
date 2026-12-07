@@ -109,7 +109,7 @@ const AdminOrders = () => {
                 <tr className="border-b border-line text-xs font-semibold text-ink-soft">
                   <th className="px-4 py-3 text-start">{t('adm_col_order')}</th>
                   <th className="px-4 py-3 text-start">{t('adm_col_date')}</th>
-                  <th className="px-4 py-3 text-start">{t('adm_col_total')}</th>
+                  <th className="px-4 py-3 text-end">{t('adm_col_total')}</th>
                   <th className="px-4 py-3 text-start">{t('adm_col_payment')}</th>
                   <th className="px-4 py-3 text-start">{t('adm_col_fulfilment')}</th>
                   <th className="px-4 py-3 text-end">{t('adm_col_actions')}</th>
@@ -135,7 +135,7 @@ const AdminOrders = () => {
                         year: 'numeric',
                       })}
                     </td>
-                    <td className="px-4 py-3 font-semibold">{formatPrice(order.total_amount, lang)}</td>
+                    <td className="px-4 py-3 text-end font-semibold tabular-nums">{formatPrice(order.total_amount, lang)}</td>
                     <td className="px-4 py-3">
                       <span className="text-xs font-semibold text-ink-soft">
                         {order.payment_status === 'paid' ? t('adm_paid') : t('adm_unpaid')}
