@@ -1,5 +1,7 @@
+import { adminStrings } from './admin';
+
 // Strings for the marketplace shell, home and search screens (EN/AR).
-export const extra = {
+const base = {
   en: {
     shop_all: 'Shop all',
     sellers: 'Sellers',
@@ -442,4 +444,9 @@ export const extra = {
     included: 'مشمول',
     cancelled_note: 'ملغي. لم يُحصّل أي مبلغ.',
   },
+};
+
+export const extra = {
+  en: { ...base.en, ...adminStrings.en },
+  ar: { ...base.ar, ...adminStrings.ar },
 };

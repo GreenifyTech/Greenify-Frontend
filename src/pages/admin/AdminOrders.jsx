@@ -1,153 +1,174 @@
-import { useState, useEffect } from 'react';
-import { 
-  ShoppingBag, Clock, CheckCircle2, Truck, XCircle, 
-  Loader2, Filter, ChevronRight, CreditCard, AlertCircle
-} from 'lucide-react';
-import { adminApi } from '../../api/adminApi';
+import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Loader2 } from 'lucide-react';
 import toast from 'react-hot-toast';
+
+import { adminApi } from '../../api/adminApi';
+import { useLang } from '../../context/LangContext';
 import { formatPrice } from '../../utils/formatCurrency';
 
+const STATUSES = ['pending', 'processing', 'shipped', 'delivered', 'cancelled'];
+
+const TONE = {
+  pending: 'bg-wheat text-on-wheat',
+  processing: 'bg-primary-soft text-primary',
+  shipped: 'bg-primary-soft text-primary',
+  delivered: 'bg-sprout/15 text-sprout',
+  cancelled: 'bg-clay-soft text-clay',
+};
+
 const AdminOrders = () => {
+  const { t, lang } = useLang();
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState('');
+  const [busyId, setBusyId] = useState(null);
 
   useEffect(() => {
-    fetchOrders();
-  }, [filter]);
+    let alive = true;
+    adminApi
+      .getOrders({ status: filter || undefined })
+      .then((data) => {
+        if (alive) setOrders(Array.isArray(data) ? data : data?.items || []);
+      })
+      .catch(() => toast.error(t('adm_load_failed')))
+      .finally(() => {
+        if (alive) setLoading(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [filter, t]);
 
-  const fetchOrders = async () => {
-    try {
-      const data = await adminApi.getOrders({ status: filter || undefined });
-      setOrders(data);
-    } catch (error) {
-      console.error("Failed to fetch orders", error);
-      toast.error("Could not load orders");
-    } finally {
-      setLoading(false);
-    }
-  };
+  const shown = useMemo(
+    () => (filter ? orders.filter((order) => order.status === filter) : orders),
+    [orders, filter],
+  );
 
-  const handleStatusChange = async (orderId, newStatus) => {
-    const toastId = toast.loading("Updating status...");
+  const changeStatus = async (order, status) => {
+    if (status === order.status) return;
+    setBusyId(order.id);
     try {
-      await adminApi.updateOrderStatus(orderId, newStatus);
-      setOrders(orders.map(o => o.id === orderId ? { ...o, status: newStatus } : o));
-      toast.success("Order status updated", { id: toastId });
+      await adminApi.updateOrderStatus(order.id, status);
+      setOrders((current) => current.map((row) => (row.id === order.id ? { ...row, status } : row)));
+      toast.success(t('adm_status_saved'));
     } catch {
-      toast.error("Failed to update status", { id: toastId });
-    }
-  };
-
-  const getStatusConfig = (status) => {
-    switch (status.toLowerCase()) {
-      case 'pending': return { icon: <Clock size={16} />, color: 'bg-amber-50 text-amber-700 border-amber-100 ' };
-      case 'processing': return { icon: <Loader2 size={16} className="animate-spin" />, color: 'bg-blue-50 text-blue-700 border-blue-100 ' };
-      case 'shipped': return { icon: <Truck size={16} />, color: 'bg-indigo-50 text-indigo-700 border-indigo-100 ' };
-      case 'delivered': return { icon: <CheckCircle2 size={16} />, color: 'bg-green-50 text-green-700 border-green-100 ' };
-      case 'cancelled': return { icon: <XCircle size={16} />, color: 'bg-red-50 text-red-700 border-red-100 ' };
-      default: return { icon: <ShoppingBag size={16} />, color: 'bg-slate-50 text-slate-700 border-slate-100 ' };
+      toast.error(t('adm_status_failed'));
+    } finally {
+      setBusyId(null);
     }
   };
 
   if (loading && orders.length === 0) {
     return (
-      <div className="flex-grow flex flex-col items-center justify-center py-16 md:py-32 bg-white ">
-        <Loader2 size={48} className="animate-spin text-emerald-600 mb-4" />
-        <p className="text-slate-400 font-bold uppercase tracking-widest text-[10px]">Fetching logistics journal...</p>
+      <div>
+        <div className="skeleton h-8 w-40 rounded-lg" aria-hidden="true" />
+        <div className="skeleton mt-6 h-72 rounded-2xl" aria-hidden="true" />
       </div>
     );
   }
 
   return (
-    <div className="w-full flex-grow bg-white transition-colors duration-300 antialiased">
-      <div className="flex flex-wrap items-center justify-between gap-6 mb-8 md:mb-12">
-        <div>
-          <h1 className="text-xl md:text-3xl lg:text-4xl font-serif font-bold text-slate-900 mb-2">Order Management</h1>
-          <p className="text-slate-500 text-xs md:text-medium font-medium">Track fulfillment pipeline and customer transactions.</p>
-        </div>
-        
-        <div className="flex items-center gap-3 bg-slate-50 px-4 py-2.5 md:px-6 md:py-3 rounded-2xl border border-slate-100 shadow-sm">
-          <Filter size={18} md:size={18} className="text-slate-400" />
-          <select 
-            value={filter}
-            onChange={(e) => setFilter(e.target.value)}
-            className="text-[10px] md:text-xs font-bold text-slate-700 bg-transparent outline-none cursor-pointer uppercase tracking-widest"
+    <div>
+      <header>
+        <h1 className="text-3xl font-bold">{t('admin_orders')}</h1>
+        <p className="mt-1 text-sm text-ink-soft">{t('adm_orders_sub')}</p>
+      </header>
+
+      <div className="mt-5 flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={() => setFilter('')}
+          className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+            filter === '' ? 'bg-ink text-page' : 'border border-line bg-surface text-ink-soft hover:text-ink'
+          }`}
+        >
+          {t('adm_all_statuses')}
+        </button>
+        {STATUSES.map((status) => (
+          <button
+            key={status}
+            type="button"
+            onClick={() => setFilter(status)}
+            className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+              filter === status ? 'bg-ink text-page' : 'border border-line bg-surface text-ink-soft hover:text-ink'
+            }`}
           >
-            <option value="">All Statuses</option>
-            <option value="pending">Pending</option>
-            <option value="processing">Processing</option>
-            <option value="shipped">Shipped</option>
-            <option value="delivered">Delivered</option>
-            <option value="cancelled">Cancelled</option>
-          </select>
-        </div>
+            {t(`status_${status}`)}
+          </button>
+        ))}
       </div>
 
-      <div className="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden transition-all">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="bg-slate-50/50 border-b border-slate-100 ">
-                <th className="px-4 py-4 md:px-8 md:py-6 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Transaction ID</th>
-                <th className="px-4 py-4 md:px-8 md:py-6 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Entry Date</th>
-                <th className="px-4 py-4 md:px-8 md:py-6 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Valuation</th>
-                <th className="px-4 py-4 md:px-8 md:py-6 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Payment</th>
-                <th className="px-4 py-4 md:px-8 md:py-6 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Fulfillment</th>
-                <th className="px-4 py-4 md:px-8 md:py-6 text-[10px] font-bold text-slate-400 uppercase tracking-widest text-right">Workflow</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-50 ">
-              {orders.map((order) => {
-                const status = getStatusConfig(order.status);
-                return (
-                  <tr key={order.id} className="hover:bg-slate-50/50 transition-colors group">
-                    <td className="px-4 py-4 md:px-8 md:py-6">
-                      <p className="font-bold text-slate-900 text-base md:text-lg tracking-tight">#{order.id}</p>
+      <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-surface">
+        {shown.length === 0 ? (
+          <p className="p-8 text-center text-sm text-ink-soft">{t('adm_no_orders')}</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-line text-xs font-semibold text-ink-soft">
+                  <th className="px-4 py-3 text-start">{t('adm_col_order')}</th>
+                  <th className="px-4 py-3 text-start">{t('adm_col_date')}</th>
+                  <th className="px-4 py-3 text-start">{t('adm_col_total')}</th>
+                  <th className="px-4 py-3 text-start">{t('adm_col_payment')}</th>
+                  <th className="px-4 py-3 text-start">{t('adm_col_fulfilment')}</th>
+                  <th className="px-4 py-3 text-end">{t('adm_col_actions')}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {shown.map((order) => (
+                  <tr key={order.id}>
+                    <td className="px-4 py-3">
+                      <Link to={`/orders/${order.id}`} className="font-semibold text-primary hover:underline">
+                        {t('order_number', { id: order.id })}
+                      </Link>
+                      {order.user?.full_name ? (
+                        <p className="mt-0.5 text-xs text-ink-soft" dir="auto">
+                          <bdi>{order.user.full_name}</bdi>
+                        </p>
+                      ) : null}
                     </td>
-                    <td className="px-4 py-4 md:px-8 md:py-6 text-[10px] md:text-sm font-medium text-slate-500 ">
-                      {new Date(order.created_at).toLocaleDateString(undefined, { dateStyle: 'medium' })}
+                    <td className="px-4 py-3 text-ink-soft">
+                      {new Date(order.created_at).toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', {
+                        day: '2-digit',
+                        month: 'short',
+                        year: 'numeric',
+                      })}
                     </td>
-                    <td className="px-4 py-4 md:px-8 md:py-6 font-serif font-bold text-slate-900 text-base md:text-lg">{formatPrice(order.total_amount)}</td>
-                    <td className="px-8 py-6">
-                      <div className="flex items-center gap-2">
-                        {order.payment_status === 'paid' ? (
-                          <CheckCircle2 size={16} className="text-emerald-500" />
-                        ) : (
-                          <AlertCircle size={16} className="text-amber-500" />
-                        )}
-                        <span className={`text-[10px] font-black uppercase tracking-widest ${order.payment_status === 'paid' ? 'text-emerald-600 ' : 'text-amber-600 '}`}>
-                          {order.payment_status}
-                        </span>
-                      </div>
+                    <td className="px-4 py-3 font-semibold">{formatPrice(order.total_amount, lang)}</td>
+                    <td className="px-4 py-3">
+                      <span className="text-xs font-semibold text-ink-soft">
+                        {order.payment_status === 'paid' ? t('adm_paid') : t('adm_unpaid')}
+                      </span>
                     </td>
-                    <td className="px-4 py-4 md:px-8 md:py-6">
-                      <div className={`inline-flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 rounded-full text-[10px] font-bold border uppercase tracking-widest shadow-sm ${status.color}`}>
-                        {status.icon}
-                        {order.status}
-                      </div>
+                    <td className="px-4 py-3">
+                      <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${TONE[order.status] || 'bg-surface-2 text-ink-soft'}`}>
+                        {t(`status_${order.status}`)}
+                      </span>
                     </td>
-                    <td className="px-4 py-4 md:px-8 md:py-6 text-right">
-                      <div className="flex justify-end">
-                        <select 
+                    <td className="px-4 py-3">
+                      <div className="flex items-center justify-end gap-2">
+                        {busyId === order.id ? <Loader2 size={14} className="animate-spin text-ink-soft" aria-hidden="true" /> : null}
+                        <select
                           value={order.status}
-                          onChange={(e) => handleStatusChange(order.id, e.target.value)}
-                          className="text-[10px] font-bold bg-white border-2 border-slate-100 rounded-lg md:rounded-xl px-3 py-2 md:px-4 md:py-2.5 outline-none focus:border-emerald-400 transition-all cursor-pointer uppercase tracking-widest text-slate-700 shadow-sm"
+                          onChange={(event) => changeStatus(order, event.target.value)}
+                          aria-label={t('adm_col_fulfilment')}
+                          className="rounded-lg border border-line bg-surface px-2 py-1.5 text-xs font-semibold text-ink outline-none focus:border-primary"
                         >
-                          <option value="pending">Pending</option>
-                          <option value="processing">Processing</option>
-                          <option value="shipped">Shipped</option>
-                          <option value="delivered">Delivered</option>
-                          <option value="cancelled">Cancelled</option>
+                          {STATUSES.map((status) => (
+                            <option key={status} value={status}>
+                              {t(`status_${status}`)}
+                            </option>
+                          ))}
                         </select>
                       </div>
                     </td>
                   </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
     </div>
   );
