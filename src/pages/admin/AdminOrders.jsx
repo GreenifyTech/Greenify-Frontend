@@ -18,7 +18,7 @@ const TONE = {
 };
 
 const AdminOrders = () => {
-  const { t, lang } = useLang();
+  const { t, tCount, lang } = useLang();
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState('');
@@ -85,6 +85,7 @@ const AdminOrders = () => {
         >
           {t('adm_all_statuses')}
         </button>
+        <span className="self-center text-xs font-semibold text-ink-soft ms-auto">{tCount('adm_orders_count', shown.length)}</span>
         {STATUSES.map((status) => (
           <button
             key={status}
@@ -155,7 +156,8 @@ const AdminOrders = () => {
                           aria-label={t('adm_col_fulfilment')}
                           className="rounded-lg border border-line bg-surface px-2 py-1.5 text-xs font-semibold text-ink outline-none focus:border-primary"
                         >
-                          {STATUSES.map((status) => (
+                          <span className="self-center text-xs font-semibold text-ink-soft ms-auto">{tCount('adm_orders_count', shown.length)}</span>
+        {STATUSES.map((status) => (
                             <option key={status} value={status}>
                               {t(`status_${status}`)}
                             </option>

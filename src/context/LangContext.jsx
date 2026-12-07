@@ -1,5 +1,6 @@
 import { createContext, useState, useContext, useEffect } from 'react';
 import { extra } from '../i18n/extra';
+import { pluralForm } from '../i18n/plural';
 
 const LangContext = createContext();
 
@@ -305,6 +306,14 @@ export const LangProvider = ({ children }) => {
     return text;
   };
 
+  // Counted nouns: pick the form the language wants for this number.
+  const tCount = (key, count) => {
+    const form = pluralForm(lang, count);
+    const dict = { ...(translations[lang] || {}), ...(extra[lang] || {}) };
+    const text = dict[`${key}_${form}`] ?? dict[`${key}_other`] ?? dict[key] ?? key;
+    return typeof text === 'string' ? text.replace('{{count}}', count) : text;
+  };
+
  const toggleLang = () => {
  const newLang = lang === 'en' ? 'ar' : 'en';
  setLang(newLang);
@@ -317,7 +326,7 @@ export const LangProvider = ({ children }) => {
  }, [lang]);
 
  return (
- <LangContext.Provider value={{ lang, t, toggleLang }}>
+ <LangContext.Provider value={{ lang, t, tCount, toggleLang }}>
  {children}
  </LangContext.Provider>
  );

@@ -10,7 +10,7 @@ const field =
 const label = 'mb-1 block text-xs font-semibold text-ink-soft';
 
 const AdminCategories = () => {
-  const { t, lang } = useLang();
+  const { t, tCount, lang } = useLang();
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState('');
@@ -160,7 +160,7 @@ const AdminCategories = () => {
                 className={`${field} ps-9`}
               />
             </div>
-            <span className="text-xs font-semibold text-ink-soft">{t('adm_categories_count', { count: shown.length })}</span>
+            <span className="text-xs font-semibold text-ink-soft">{tCount('adm_categories_count', shown.length)}</span>
           </div>
 
           {shown.length === 0 ? (

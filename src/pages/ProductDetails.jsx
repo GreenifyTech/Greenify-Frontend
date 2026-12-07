@@ -21,7 +21,7 @@ const Stars = ({ value }) => (
 const ProductDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { t, lang } = useLang();
+  const { t, tCount, lang } = useLang();
   const { user } = useContext(AuthContext);
   const { addItem } = useContext(CartContext);
 
@@ -157,7 +157,7 @@ const ProductDetails = () => {
           <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-ink-soft">
             <Stars value={rating} />
             <span className="font-semibold text-ink">{rating.toFixed(1)}</span>
-            <span>{t('reviews', { count: ratingCount })}</span>
+            <span>({tCount('reviews_short', ratingCount)})</span>
             {product.seller?.full_name && (
               <span className="rounded-md bg-surface-2 px-2 py-0.5">
                 {t('seller_label')}: {product.seller.full_name}

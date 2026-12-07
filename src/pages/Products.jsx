@@ -121,7 +121,7 @@ const FilterPanel = ({ facets, category, rating, stock, onCategory, onRating, on
 };
 
 const Products = () => {
-  const { t, lang } = useLang();
+  const { t, tCount, lang } = useLang();
   const { user } = useContext(AuthContext);
   const { addItem } = useContext(CartContext);
   const navigate = useNavigate();
@@ -243,7 +243,7 @@ const Products = () => {
           {q ? `${t('results_for')} "${q}"` : t('shop_by_crate')}
         </h1>
         <p className="mt-1 text-sm text-ink-soft">
-          {loading ? t('loading_products') : t('products_count', { count: total })}
+          {loading ? t('loading_products') : tCount('products_count', total)}
         </p>
       </header>
 

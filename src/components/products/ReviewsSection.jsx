@@ -34,7 +34,7 @@ const Stars = ({ value }) => (
 );
 
 const ReviewsSection = ({ productId, onReviewed }) => {
-  const { t, lang } = useLang();
+  const { t, tCount, lang } = useLang();
   const { user } = useContext(AuthContext);
   const [data, setData] = useState({ items: [], count: 0, average: 0 });
   const [loading, setLoading] = useState(true);
@@ -95,7 +95,7 @@ const ReviewsSection = ({ productId, onReviewed }) => {
   return (
     <section className="mt-12 border-t border-line pt-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <h2 className="text-xl font-bold">{t('reviews_count', { count: data.count })}</h2>
+        <h2 className="text-xl font-bold">{tCount('reviews_count', data.count)}</h2>
         {data.count > 0 && (
           <div className="flex items-center gap-2 text-sm text-ink-soft">
             <Stars value={Number(data.average)} />

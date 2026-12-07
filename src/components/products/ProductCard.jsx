@@ -5,7 +5,7 @@ import { useLang } from '../../context/LangContext';
 import { formatPrice } from '../../utils/formatCurrency';
 
 const ProductCard = ({ product, onAddToCart }) => {
-  const { t, lang } = useLang();
+  const { t, tCount, lang } = useLang();
   const [isAdding, setIsAdding] = useState(false);
 
   const price = Number(product.price);
@@ -68,7 +68,7 @@ const ProductCard = ({ product, onAddToCart }) => {
             {categoryName || t('shop_all')}
           </span>
           {ratingCount > 0 && (
-            <span className="inline-flex shrink-0 items-center gap-1" aria-label={t('reviews_short', { count: ratingCount })}>
+            <span className="inline-flex shrink-0 items-center gap-1" aria-label={tCount('reviews_short', ratingCount)}>
               <Star size={13} className="fill-wheat text-wheat" aria-hidden="true" />
               <span className="font-semibold text-ink">{rating.toFixed(1)}</span>
               <span>({ratingCount})</span>

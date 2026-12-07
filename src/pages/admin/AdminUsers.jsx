@@ -8,7 +8,7 @@ import { useLang } from '../../context/LangContext';
 const ROOT_ADMIN_ID = 1;
 
 const AdminUsers = () => {
-  const { t } = useLang();
+  const { t, tCount } = useLang();
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState('');
@@ -84,7 +84,9 @@ const AdminUsers = () => {
         <p className="mt-1 text-sm text-ink-soft">{t('adm_users_sub')}</p>
       </header>
 
-      <div className="relative mt-5 w-full max-w-xs">
+      <p className="mt-5 text-xs font-semibold text-ink-soft">{tCount('adm_users_count', shown.length)}</p>
+
+      <div className="relative mt-3 w-full max-w-xs">
         <Search size={16} className="pointer-events-none absolute top-1/2 -translate-y-1/2 text-ink-soft start-3" aria-hidden="true" />
         <input
           type="search"

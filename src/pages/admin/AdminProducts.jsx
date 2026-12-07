@@ -24,7 +24,7 @@ const field =
 const label = 'mb-1 block text-xs font-semibold text-ink-soft';
 
 const AdminProducts = () => {
-  const { t, lang } = useLang();
+  const { t, tCount, lang } = useLang();
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -210,7 +210,7 @@ const AdminProducts = () => {
             className={`${field} ps-9`}
           />
         </div>
-        <span className="text-xs font-semibold text-ink-soft">{t('adm_products_count', { count: shown.length })}</span>
+        <span className="text-xs font-semibold text-ink-soft">{tCount('adm_products_count', shown.length)}</span>
       </div>
 
       <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-surface">

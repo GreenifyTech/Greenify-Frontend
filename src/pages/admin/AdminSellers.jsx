@@ -6,7 +6,7 @@ import { adminApi } from '../../api/adminApi';
 import { useLang } from '../../context/LangContext';
 
 const AdminSellers = () => {
-  const { t } = useLang();
+  const { t, tCount } = useLang();
   const [sellers, setSellers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState('');
@@ -109,7 +109,7 @@ const AdminSellers = () => {
                       </div>
                     </td>
                     <td className="px-4 py-3 text-end tabular-nums text-ink-soft">
-                      {t('adm_products_count', { count: seller.product_count })}
+                      {tCount('adm_listings_count', seller.product_count)}
                     </td>
                     <td className="px-4 py-3">
                       <span className={`text-xs font-semibold ${seller.is_active ? 'text-sprout' : 'text-clay'}`}>
