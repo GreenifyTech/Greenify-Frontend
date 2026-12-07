@@ -21,6 +21,7 @@ const Checkout = () => {
   const [form, setForm] = useState({
     governorate: 'Cairo',
     area: '',
+    name: user?.full_name || '',
     phone: user?.phone || '',
     notes: '',
   });
@@ -33,7 +34,7 @@ const Checkout = () => {
 
   const submit = async (event) => {
     event.preventDefault();
-    if (!form.area.trim() || !form.phone.trim()) {
+    if (!form.area.trim() || !form.phone.trim() || !form.name.trim()) {
       toast.error(t('required_field'));
       return;
     }
@@ -43,6 +44,8 @@ const Checkout = () => {
         items: cartItems.map((item) => ({ product_id: item.product_id, quantity: item.quantity })),
         payment_method: 'cash_on_delivery',
         shipping_address: `${form.governorate}, ${form.area}`,
+        contact_name: form.name.trim(),
+        contact_phone: form.phone.trim(),
         notes: form.notes,
       });
       setPlaced(order);
@@ -98,6 +101,17 @@ const Checkout = () => {
                   <option key={gov} value={gov}>{gov}</option>
                 ))}
               </select>
+            </label>
+
+            <label className="block text-sm">
+              <span className="mb-1 block font-medium text-ink">{t('checkout_name')}</span>
+              <input
+                value={form.name}
+                onChange={update('name')}
+                autoComplete="name"
+                className={fieldClass}
+                dir="auto"
+              />
             </label>
 
             <label className="block text-sm">
