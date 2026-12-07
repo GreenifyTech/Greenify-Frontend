@@ -16,6 +16,7 @@ const AdminLayout = () => {
     { to: '/admin/products', label: t('admin_products'), Icon: Package },
     { to: '/admin/categories', label: t('admin_categories'), Icon: Tag },
     { to: '/admin/orders', label: t('admin_orders'), Icon: ShoppingCart },
+    { to: '/admin/sellers', label: t('admin_sellers'), Icon: Store },
     { to: '/admin/users', label: t('admin_users'), Icon: Users },
   ];
 

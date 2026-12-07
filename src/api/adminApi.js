@@ -27,6 +27,23 @@ export const adminApi = {
     return response.data;
   },
 
+  setProductActive: async (id, isActive) => {
+    const response = await api.patch(`/admin/products/${id}/active`, { is_active: isActive });
+    return response.data;
+  },
+  getOrderLines: async (params) => {
+    const response = await api.get('/admin/order-lines', { params });
+    return response.data;
+  },
+  getSellers: async () => {
+    const response = await api.get('/admin/sellers');
+    return response.data;
+  },
+  deleteReview: async (id) => {
+    const response = await api.delete(`/admin/reviews/${id}`);
+    return response.data;
+  },
+
   // Orders
   getOrders: async (params) => {
     const response = await api.get('/admin/orders', { params });

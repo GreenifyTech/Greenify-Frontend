@@ -1,0 +1,141 @@
+import { useEffect, useState } from 'react';
+import { Loader2, Search, Store, UserCheck, UserX } from 'lucide-react';
+import toast from 'react-hot-toast';
+
+import { adminApi } from '../../api/adminApi';
+import { useLang } from '../../context/LangContext';
+
+const AdminSellers = () => {
+  const { t } = useLang();
+  const [sellers, setSellers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [query, setQuery] = useState('');
+  const [busyId, setBusyId] = useState(null);
+
+  useEffect(() => {
+    let alive = true;
+    adminApi
+      .getSellers()
+      .then((data) => {
+        if (alive) setSellers(Array.isArray(data) ? data : []);
+      })
+      .catch(() => toast.error(t('adm_load_failed')))
+      .finally(() => {
+        if (alive) setLoading(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [t]);
+
+  const toggle = async (seller) => {
+    setBusyId(seller.id);
+    try {
+      await adminApi.toggleUserActive(seller.id);
+      setSellers((current) =>
+        current.map((row) => (row.id === seller.id ? { ...row, is_active: !row.is_active } : row)),
+      );
+      toast.success(t('adm_user_updated'));
+    } catch (error) {
+      toast.error(error?.response?.data?.detail || t('adm_user_failed'));
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  if (loading) {
+    return (
+      <div>
+        <div className="skeleton h-8 w-40 rounded-lg" aria-hidden="true" />
+        <div className="skeleton mt-6 h-56 rounded-2xl" aria-hidden="true" />
+      </div>
+    );
+  }
+
+  const needle = query.trim().toLowerCase();
+  const shown = needle
+    ? sellers.filter((seller) => `${seller.full_name} ${seller.email}`.toLowerCase().includes(needle))
+    : sellers;
+
+  return (
+    <div>
+      <header>
+        <h1 className="text-3xl font-bold">{t('admin_sellers')}</h1>
+        <p className="mt-1 text-sm text-ink-soft">{t('adm_sellers_sub')}</p>
+      </header>
+
+      <div className="relative mt-5 w-full max-w-xs">
+        <Search size={16} className="pointer-events-none absolute top-1/2 -translate-y-1/2 text-ink-soft start-3" aria-hidden="true" />
+        <input
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder={t('adm_search_sellers')}
+          aria-label={t('adm_search_sellers')}
+          className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink outline-none ps-9 focus:border-primary"
+        />
+      </div>
+
+      <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-surface">
+        {shown.length === 0 ? (
+          <p className="p-8 text-center text-sm text-ink-soft">{t('adm_no_sellers')}</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-line text-xs font-semibold text-ink-soft">
+                  <th className="px-4 py-3 text-start">{t('adm_col_seller')}</th>
+                  <th className="px-4 py-3 text-start">{t('adm_col_products')}</th>
+                  <th className="px-4 py-3 text-start">{t('adm_col_access')}</th>
+                  <th className="px-4 py-3 text-end">{t('adm_col_actions')}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {shown.map((seller) => (
+                  <tr key={seller.id}>
+                    <td className="px-4 py-3">
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
+                          <Store size={15} aria-hidden="true" />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block font-semibold" dir="auto">
+                            <bdi>{seller.full_name}</bdi>
+                          </span>
+                          <span className="block text-xs text-ink-soft" dir="auto">
+                            <bdi>{seller.email}</bdi>
+                          </span>
+                        </span>
+                      </div>
+                    </td>
+                    <td className="px-4 py-3 text-ink-soft">{t('adm_products_count', { count: seller.product_count })}</td>
+                    <td className="px-4 py-3">
+                      <span className={`text-xs font-semibold ${seller.is_active ? 'text-sprout' : 'text-clay'}`}>
+                        {seller.is_active ? t('adm_active_state') : t('adm_inactive_state')}
+                      </span>
+                    </td>
+                    <td className="px-4 py-3">
+                      <div className="flex items-center justify-end gap-1.5">
+                        {busyId === seller.id ? <Loader2 size={14} className="animate-spin text-ink-soft" aria-hidden="true" /> : null}
+                        <button
+                          type="button"
+                          onClick={() => toggle(seller)}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-line px-2.5 py-1.5 text-xs font-semibold text-ink-soft transition-colors hover:border-clay hover:text-clay"
+                        >
+                          {seller.is_active ? <UserX size={13} aria-hidden="true" /> : <UserCheck size={13} aria-hidden="true" />}
+                          {seller.is_active ? t('adm_deactivate') : t('adm_activate')}
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default AdminSellers;

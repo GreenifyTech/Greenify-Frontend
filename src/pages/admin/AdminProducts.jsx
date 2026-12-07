@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ImagePlus, Loader2, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
+import { Eye, EyeOff, ImagePlus, Loader2, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 import { adminApi } from '../../api/adminApi';
@@ -34,6 +34,7 @@ const AdminProducts = () => {
   const [form, setForm] = useState(emptyForm);
   const [imageFile, setImageFile] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [busyId, setBusyId] = useState(null);
   const fileRef = useRef(null);
 
   useEffect(() => {
@@ -127,6 +128,22 @@ const AdminProducts = () => {
     } finally {
       toast.dismiss('upload');
       setBusy(false);
+    }
+  };
+
+  const toggleListed = async (product) => {
+    const next = product.is_active === false;
+    setBusyId(product.id);
+    try {
+      await adminApi.setProductActive(product.id, next);
+      setProducts((current) =>
+        current.map((row) => (row.id === product.id ? { ...row, is_active: next } : row)),
+      );
+      toast.success(t('adm_product_saved'));
+    } catch (error) {
+      toast.error(error?.response?.data?.detail || t('adm_save_failed'));
+    } finally {
+      setBusyId(null);
     }
   };
 
@@ -256,6 +273,16 @@ const AdminProducts = () => {
                           className="rounded-lg p-2 text-ink-soft transition-colors hover:bg-surface-2 hover:text-primary"
                         >
                           <Pencil size={16} aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          disabled={busyId === product.id}
+                          onClick={() => toggleListed(product)}
+                          aria-label={product.is_active === false ? t('adm_active') : t('adm_inactive')}
+                          title={product.is_active === false ? t('adm_active') : t('adm_inactive')}
+                          className="rounded-lg p-2 text-ink-soft transition-colors hover:bg-surface-2 hover:text-primary disabled:opacity-40"
+                        >
+                          {product.is_active === false ? <Eye size={16} aria-hidden="true" /> : <EyeOff size={16} aria-hidden="true" />}
                         </button>
                         <button
                           type="button"
