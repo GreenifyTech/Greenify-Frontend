@@ -2,8 +2,8 @@ import { Link } from 'react-router-dom';
 import { useLang } from '../../context/LangContext';
 
 const TAGLINE = {
-  en: 'A market for independent Egyptian nurseries. Cash on delivery across Egypt.',
-  ar: 'سوق المشاتل المصرية المستقلة. الدفع عند الاستلام في كل مصر.',
+  en: 'Plants from Egyptian sellers, delivered to your door. Pay cash when it arrives.',
+  ar: 'نباتات من بائعين مصريين، توصيل إلى بابك. ادفع نقداً عند الاستلام.',
 };
 
 const Footer = () => {
