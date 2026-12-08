@@ -1,7 +1,7 @@
 import { useState, useContext } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { Leaf, Loader2 } from 'lucide-react';
+import { Eye, EyeOff, Leaf, Loader2 } from 'lucide-react';
 
 import { AuthContext } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
@@ -18,11 +18,15 @@ const Register = () => {
     full_name: '',
     email: '',
     password: '',
+    confirm: '',
     phone: '',
     governorate: '',
     area: '',
   });
   const [submitting, setSubmitting] = useState(false);
+  // One toggle for both password fields: hiding one while the other is shown is
+  // how people mistype a confirmation.
+  const [shown, setShown] = useState(false);
 
   const update = (field) => (event) => setForm((prev) => ({ ...prev, [field]: event.target.value }));
 
@@ -34,6 +38,10 @@ const Register = () => {
     }
     if (form.password.length < 8) {
       toast.error(t('register_password_short'));
+      return;
+    }
+    if (form.password !== form.confirm) {
+      toast.error(t('pw_reset_mismatch'));
       return;
     }
     if (form.area.trim() && !form.governorate) {
@@ -90,17 +98,32 @@ const Register = () => {
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block text-sm">
               <span className="mb-1 block font-medium text-ink">{t('register_password')}</span>
-              <input type="password" value={form.password} onChange={update('password')} autoComplete="new-password" dir="ltr" className={fieldClass} />
+              <span className="relative block">
+                <input type={shown ? 'text' : 'password'} value={form.password} onChange={update('password')} autoComplete="new-password" dir="ltr" className={`${fieldClass} pe-11`} />
+                <button
+                  type="button"
+                  onClick={() => setShown((value) => !value)}
+                  aria-label={shown ? t('pw_hide') : t('pw_show')}
+                  aria-pressed={shown}
+                  className="absolute end-2 top-1/2 -translate-y-1/2 rounded p-1.5 text-ink-soft hover:text-ink"
+                >
+                  {shown ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </span>
               {/* The hint belongs to the field it describes, not to the row below it. */}
               <span className="mt-1 block text-xs font-normal text-ink-soft">{t('register_password_short')}</span>
             </label>
             <label className="block text-sm">
-              <span className="mb-1 block font-medium text-ink">{t('register_phone')}</span>
-              <input value={form.phone} onChange={update('phone')} inputMode="tel" autoComplete="tel" placeholder="01xxxxxxxxx" dir="ltr" className={fieldClass} />
+              <span className="mb-1 block font-medium text-ink">{t('pw_confirm')}</span>
+              <input type={shown ? 'text' : 'password'} value={form.confirm} onChange={update('confirm')} autoComplete="new-password" dir="ltr" className={fieldClass} />
             </label>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
+            <label className="block text-sm">
+              <span className="mb-1 block font-medium text-ink">{t('register_phone')}</span>
+              <input value={form.phone} onChange={update('phone')} inputMode="tel" autoComplete="tel" placeholder="01xxxxxxxxx" dir="ltr" className={fieldClass} />
+            </label>
             <label className="block text-sm">
               <span className="mb-1 block font-medium text-ink">{t('governorate')}</span>
               <select
@@ -114,7 +137,7 @@ const Register = () => {
                 ))}
               </select>
             </label>
-            <label className="block text-sm">
+            <label className="block text-sm sm:col-span-2">
               <span className="mb-1 block font-medium text-ink">{t('area')}</span>
               <input value={form.area} onChange={update('area')} autoComplete="street-address" dir="auto" className={fieldClass} />
             </label>
