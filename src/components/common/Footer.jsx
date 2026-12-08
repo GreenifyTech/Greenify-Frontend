@@ -37,7 +37,7 @@ const Footer = () => {
           {column(t('shop'), [
             { to: '/products', label: t('full_collection') },
             { to: '/products?sort=newest', label: t('newest') },
-            { to: '/bouquets', label: t('bouquet_designer') },
+            { to: '/bouquets', label: t('bouquets') },
           ])}
 
           {column(t('ecosystem'), [
@@ -64,9 +64,10 @@ const Footer = () => {
         </div>
 
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-line pt-6 md:flex-row">
-          <p className="text-xs text-ink-soft">
-            <span dir="ltr">&copy; {new Date().getFullYear()} Greenify Botanical Tech.</span>{' '}
-            {t('all_rights_reserved')}
+          {/* One sentence per language: a Latin run dropped into an Arabic
+              sentence gets pushed to the wrong end by bidi. */}
+          <p className="text-xs text-ink-soft" dir="auto">
+            {t('copyright_line', { year: new Date().getFullYear() })}
           </p>
           <div className="flex gap-6 text-xs font-medium text-ink-soft">
             <Link to="/terms" className="transition-colors hover:text-primary">{t('terms')}</Link>
