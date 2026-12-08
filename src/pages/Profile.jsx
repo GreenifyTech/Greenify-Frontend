@@ -149,9 +149,9 @@ const Profile = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center pt-20 transition-colors duration-300">
-        <Loader2 size={48} className="animate-spin text-emerald-600 mb-4" />
-        <p className="text-slate-500 font-bold uppercase tracking-widest text-xs">Botanical identity loading...</p>
+      <div className="min-h-screen bg-surface-2 flex flex-col items-center justify-center pt-20 transition-colors duration-300">
+        <Loader2 size={48} className="animate-spin text-primary mb-4" />
+        <p className="text-ink-soft font-bold uppercase tracking-widest text-xs">Botanical identity loading...</p>
       </div>
     );
   }
@@ -167,13 +167,13 @@ const Profile = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors duration-300 pb-20 antialiased">
+    <div className="min-h-screen bg-surface-2 text-ink transition-colors duration-300 pb-20 antialiased">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* TOP HEADER CARD */}
-        <div className="bg-white shadow-sm rounded-3xl p-6 md:p-8 mb-8 border border-slate-200 flex flex-col md:flex-row items-center gap-6 md:gap-8 mt-10">
+        <div className="bg-surface shadow-sm rounded-3xl p-6 md:p-8 mb-8 border border-line flex flex-col md:flex-row items-center gap-6 md:gap-8 mt-10">
           <div className="relative">
-            <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden bg-slate-50 flex items-center justify-center text-emerald-600 text-3xl md:text-4xl font-bold border-4 border-white shadow-xl">
+            <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden bg-surface-2 flex items-center justify-center text-primary text-3xl md:text-4xl font-bold border-4 border-white shadow-xl">
               {profile.profile_image ? (
                 <img src={profile.profile_image} alt={profile.full_name} className="w-full h-full object-cover" />
               ) : (
@@ -181,7 +181,7 @@ const Profile = () => {
               )}
             </div>
             {isEditing && (
-              <label className="absolute bottom-1 right-1 p-2 bg-emerald-600 text-white rounded-xl cursor-pointer hover:bg-emerald-700 transition-all shadow-lg hover:scale-110 active:scale-95">
+              <label className="absolute bottom-1 right-1 p-2 bg-emerald-600 text-white rounded-xl cursor-pointer hover:bg-primary transition-all shadow-lg hover:scale-110 active:scale-95">
                 <Camera size={18} />
                 <input type="file" className="hidden" onChange={handleImageUpload} accept="image/*" />
               </label>
@@ -189,8 +189,8 @@ const Profile = () => {
           </div>
           
           <div className="flex-grow text-center md:text-left">
-            <h1 className="text-2xl md:text-3xl font-bold text-slate-900 mb-1">{profile.full_name || 'Anonymous Plant Lover'}</h1>
-            <p className="text-slate-500 font-medium mb-4">{user?.email}</p>
+            <h1 className="text-2xl md:text-3xl font-bold text-ink mb-1">{profile.full_name || 'Anonymous Plant Lover'}</h1>
+            <p className="text-ink-soft font-medium mb-4">{user?.email}</p>
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
               <span className="px-4 py-1 bg-blue-50 text-blue-700 rounded-full text-[10px] font-bold uppercase tracking-widest border border-blue-200 ">
                 Customer
@@ -207,14 +207,14 @@ const Profile = () => {
             {!isEditing && (
               <button 
                 onClick={() => setIsEditing(true)}
-                className="px-6 py-3 bg-emerald-600 text-white rounded-2xl font-bold text-sm flex items-center gap-2 hover:bg-emerald-700 transition-all cursor-pointer shadow-lg shadow-emerald-900/20"
+                className="px-6 py-3 bg-emerald-600 text-white rounded-2xl font-bold text-sm flex items-center gap-2 hover:bg-primary transition-all cursor-pointer shadow-lg shadow-emerald-900/20"
               >
                 <Settings size={18} /> Edit Profile
               </button>
             )}
             <button 
               onClick={() => { logout(); navigate('/login'); }}
-              className="px-6 py-3 bg-red-50 text-red-600 rounded-2xl font-bold text-sm flex items-center gap-2 hover:bg-red-100 transition-all cursor-pointer border border-red-100 "
+              className="px-6 py-3 bg-surface-2 text-error rounded-2xl font-bold text-sm flex items-center gap-2 hover:bg-red-100 transition-all cursor-pointer border border-red-100 "
             >
               <LogOut size={18} /> Logout
             </button>
@@ -226,15 +226,15 @@ const Profile = () => {
           
           {/* SIDEBAR */}
           <div className="md:col-span-1 space-y-4">
-            <div className="bg-white rounded-3xl p-4 shadow-sm border border-slate-200 ">
+            <div className="bg-surface rounded-3xl p-4 shadow-sm border border-line ">
               {menuItems.map((item) => (
                 <button
                   key={item.id}
                   onClick={() => setActiveTab(item.id)}
                   className={`w-full flex items-center gap-4 px-6 py-4 rounded-2xl text-sm font-bold transition-all mb-1 cursor-pointer ${
                     activeTab === item.id
-                      ? 'bg-emerald-50 text-emerald-700 shadow-sm border border-emerald-100 '
-                      : 'text-slate-500 hover:bg-slate-50 '
+                      ? 'bg-primary-soft text-primary shadow-sm border border-line '
+                      : 'text-ink-soft hover:bg-surface-2 '
                   }`}
                 >
                   {item.icon}
@@ -246,14 +246,14 @@ const Profile = () => {
 
           {/* CONTENT AREA */}
           <div className="md:col-span-3">
-            <div className="bg-white rounded-[2.5rem] p-6 md:p-12 shadow-sm border border-slate-200 min-h-[500px]">
+            <div className="bg-surface rounded-[2.5rem] p-6 md:p-12 shadow-sm border border-line min-h-[500px]">
               
               {activeTab === 'personal' && (
                 <div className="space-y-10">
                   <div className="flex justify-between items-start">
                     <div>
-                      <h2 className="text-2xl font-serif font-bold text-slate-900 mb-2">Personal Information</h2>
-                      <p className="text-slate-500 text-sm font-medium">Update your identity and shipping preferences.</p>
+                      <h2 className="text-2xl font-serif font-bold text-ink mb-2">Personal Information</h2>
+                      <p className="text-ink-soft text-sm font-medium">Update your identity and shipping preferences.</p>
                     </div>
                   </div>
                   
@@ -261,7 +261,7 @@ const Profile = () => {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                       {/* FULL NAME */}
                       <div className="md:col-span-2">
-                        <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 ml-1">Full Name</label>
+                        <label className="block text-[10px] font-bold text-ink-soft uppercase tracking-widest mb-3 ml-1">Full Name</label>
                         <div className="relative">
                           {isEditing ? (
                             <input
@@ -269,20 +269,20 @@ const Profile = () => {
                               name="full_name"
                               value={profile.full_name}
                               onChange={handleChange}
-                              className="w-full pl-14 pr-4 py-4 bg-slate-50 border-2 border-slate-200 rounded-2xl focus:border-emerald-500 outline-none transition-all text-slate-900 font-bold"
+                              className="w-full pl-14 pr-4 py-4 bg-surface-2 border-2 border-line rounded-2xl focus:border-primary outline-none transition-all text-ink font-bold"
                               placeholder="Enter your name"
                               required
                             />
                           ) : (
-                            <p className="w-full pl-14 pr-4 py-4 bg-slate-50/50 border-2 border-transparent rounded-2xl text-slate-900 font-bold">{profile.full_name || 'Not specified'}</p>
+                            <p className="w-full pl-14 pr-4 py-4 bg-surface-2/50 border-2 border-transparent rounded-2xl text-ink font-bold">{profile.full_name || 'Not specified'}</p>
                           )}
-                          <User size={20} className="absolute left-5 top-4.5 text-emerald-600 " />
+                          <User size={20} className="absolute left-5 top-4.5 text-primary " />
                         </div>
                       </div>
 
                       {/* PHONE NUMBER */}
                       <div>
-                        <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 ml-1">Phone Number</label>
+                        <label className="block text-[10px] font-bold text-ink-soft uppercase tracking-widest mb-3 ml-1">Phone Number</label>
                         <div className="relative">
                           {isEditing ? (
                             <input
@@ -290,28 +290,28 @@ const Profile = () => {
                               name="phone"
                               value={profile.phone}
                               onChange={handleChange}
-                              className="w-full pl-14 pr-4 py-4 bg-slate-50 border-2 border-slate-200 rounded-2xl focus:border-emerald-500 outline-none transition-all text-slate-900 font-bold"
+                              className="w-full pl-14 pr-4 py-4 bg-surface-2 border-2 border-line rounded-2xl focus:border-primary outline-none transition-all text-ink font-bold"
                               placeholder="+20 1..."
                             />
                           ) : (
-                            <p className="w-full pl-14 pr-4 py-4 bg-slate-50/50 border-2 border-transparent rounded-2xl text-slate-900 font-bold">{profile.phone || 'Not specified'}</p>
+                            <p className="w-full pl-14 pr-4 py-4 bg-surface-2/50 border-2 border-transparent rounded-2xl text-ink font-bold">{profile.phone || 'Not specified'}</p>
                           )}
-                          <Phone size={20} className="absolute left-5 top-4.5 text-emerald-600 " />
+                          <Phone size={20} className="absolute left-5 top-4.5 text-primary " />
                         </div>
                       </div>
 
                       {/* EMAIL (Read-only) */}
                       <div>
-                        <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 ml-1">Email (Read-only)</label>
+                        <label className="block text-[10px] font-bold text-ink-soft uppercase tracking-widest mb-3 ml-1">Email (Read-only)</label>
                         <div className="relative">
-                          <p className="w-full pl-14 pr-4 py-4 bg-slate-100 border-2 border-transparent rounded-2xl text-slate-400 font-bold">{user?.email}</p>
-                          <Mail size={20} className="absolute left-5 top-4.5 text-slate-400 " />
+                          <p className="w-full pl-14 pr-4 py-4 bg-surface-2 border-2 border-transparent rounded-2xl text-ink-soft font-bold">{user?.email}</p>
+                          <Mail size={20} className="absolute left-5 top-4.5 text-ink-soft " />
                         </div>
                       </div>
 
                       {/* DATE OF BIRTH */}
                       <div>
-                        <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 ml-1">Date of Birth</label>
+                        <label className="block text-[10px] font-bold text-ink-soft uppercase tracking-widest mb-3 ml-1">Date of Birth</label>
                         <div className="relative">
                           {isEditing ? (
                             <input
@@ -319,40 +319,40 @@ const Profile = () => {
                               name="date_of_birth"
                               value={profile.date_of_birth}
                               onChange={handleChange}
-                              className="w-full pl-14 pr-4 py-4 bg-slate-50 border-2 border-slate-200 rounded-2xl focus:border-emerald-500 outline-none transition-all cursor-pointer text-slate-900 font-bold"
+                              className="w-full pl-14 pr-4 py-4 bg-surface-2 border-2 border-line rounded-2xl focus:border-primary outline-none transition-all cursor-pointer text-ink font-bold"
                             />
                           ) : (
-                            <p className="w-full pl-14 pr-4 py-4 bg-slate-50/50 border-2 border-transparent rounded-2xl text-slate-900 font-bold">{profile.date_of_birth || 'Not specified'}</p>
+                            <p className="w-full pl-14 pr-4 py-4 bg-surface-2/50 border-2 border-transparent rounded-2xl text-ink font-bold">{profile.date_of_birth || 'Not specified'}</p>
                           )}
-                          <Clock size={20} className="absolute left-5 top-4.5 text-emerald-600 " />
+                          <Clock size={20} className="absolute left-5 top-4.5 text-primary " />
                         </div>
                       </div>
 
                       {/* GENDER */}
                       <div>
-                        <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 ml-1">Gender</label>
+                        <label className="block text-[10px] font-bold text-ink-soft uppercase tracking-widest mb-3 ml-1">Gender</label>
                         <div className="relative">
                           {isEditing ? (
                             <select
                               name="gender"
                               value={profile.gender}
                               onChange={handleChange}
-                              className="w-full pl-14 pr-4 py-4 bg-slate-50 border-2 border-slate-200 rounded-2xl focus:border-emerald-500 outline-none transition-all appearance-none cursor-pointer text-slate-900 font-bold"
+                              className="w-full pl-14 pr-4 py-4 bg-surface-2 border-2 border-line rounded-2xl focus:border-primary outline-none transition-all appearance-none cursor-pointer text-ink font-bold"
                             >
                               <option value="">Select Gender</option>
                               <option value="male">Male</option>
                               <option value="female">Female</option>
                             </select>
                           ) : (
-                            <p className="w-full pl-14 pr-4 py-4 bg-slate-50/50 border-2 border-transparent rounded-2xl text-slate-900 font-bold capitalize">{profile.gender || 'Not specified'}</p>
+                            <p className="w-full pl-14 pr-4 py-4 bg-surface-2/50 border-2 border-transparent rounded-2xl text-ink font-bold capitalize">{profile.gender || 'Not specified'}</p>
                           )}
-                          <User size={20} className="absolute left-5 top-4.5 text-emerald-600 " />
+                          <User size={20} className="absolute left-5 top-4.5 text-primary " />
                         </div>
                       </div>
 
                       {/* ADDRESS */}
                       <div className="md:col-span-2">
-                        <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 ml-1">Shipping Address</label>
+                        <label className="block text-[10px] font-bold text-ink-soft uppercase tracking-widest mb-3 ml-1">Shipping Address</label>
                         <div className="relative">
                           {isEditing ? (
                             <input
@@ -360,19 +360,19 @@ const Profile = () => {
                               name="address"
                               value={profile.address}
                               onChange={handleChange}
-                              className="w-full pl-14 pr-4 py-4 bg-slate-50 border-2 border-slate-200 rounded-2xl focus:border-emerald-500 outline-none transition-all text-slate-900 font-bold"
+                              className="w-full pl-14 pr-4 py-4 bg-surface-2 border-2 border-line rounded-2xl focus:border-primary outline-none transition-all text-ink font-bold"
                               placeholder="Street name, building number"
                             />
                           ) : (
-                            <p className="w-full pl-14 pr-4 py-4 bg-slate-50/50 border-2 border-transparent rounded-2xl text-slate-900 font-bold">{profile.address || 'Not specified'}</p>
+                            <p className="w-full pl-14 pr-4 py-4 bg-surface-2/50 border-2 border-transparent rounded-2xl text-ink font-bold">{profile.address || 'Not specified'}</p>
                           )}
-                          <MapPin size={20} className="absolute left-5 top-4.5 text-emerald-600 " />
+                          <MapPin size={20} className="absolute left-5 top-4.5 text-primary " />
                         </div>
                       </div>
 
                       {/* CITY */}
                       <div>
-                        <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 ml-1">City</label>
+                        <label className="block text-[10px] font-bold text-ink-soft uppercase tracking-widest mb-3 ml-1">City</label>
                         <div className="relative">
                           {isEditing ? (
                             <input
@@ -380,19 +380,19 @@ const Profile = () => {
                               name="city"
                               value={profile.city}
                               onChange={handleChange}
-                              className="w-full pl-14 pr-4 py-4 bg-slate-50 border-2 border-slate-200 rounded-2xl focus:border-emerald-500 outline-none transition-all text-slate-900 font-bold"
+                              className="w-full pl-14 pr-4 py-4 bg-surface-2 border-2 border-line rounded-2xl focus:border-primary outline-none transition-all text-ink font-bold"
                               placeholder="e.g. Cairo"
                             />
                           ) : (
-                            <p className="w-full pl-14 pr-4 py-4 bg-slate-50/50 border-2 border-transparent rounded-2xl text-slate-900 font-bold">{profile.city || 'Not specified'}</p>
+                            <p className="w-full pl-14 pr-4 py-4 bg-surface-2/50 border-2 border-transparent rounded-2xl text-ink font-bold">{profile.city || 'Not specified'}</p>
                           )}
-                          <Globe size={20} className="absolute left-5 top-4.5 text-emerald-600 " />
+                          <Globe size={20} className="absolute left-5 top-4.5 text-primary " />
                         </div>
                       </div>
 
                       {/* POSTAL CODE */}
                       <div>
-                        <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 ml-1">Postal Code</label>
+                        <label className="block text-[10px] font-bold text-ink-soft uppercase tracking-widest mb-3 ml-1">Postal Code</label>
                         <div className="relative">
                           {isEditing ? (
                             <input
@@ -400,13 +400,13 @@ const Profile = () => {
                               name="postal_code"
                               value={profile.postal_code}
                               onChange={handleChange}
-                              className="w-full pl-14 pr-4 py-4 bg-slate-50 border-2 border-slate-200 rounded-2xl focus:border-emerald-500 outline-none transition-all text-slate-900 font-bold"
+                              className="w-full pl-14 pr-4 py-4 bg-surface-2 border-2 border-line rounded-2xl focus:border-primary outline-none transition-all text-ink font-bold"
                               placeholder="12345"
                             />
                           ) : (
-                            <p className="w-full pl-14 pr-4 py-4 bg-slate-50/50 border-2 border-transparent rounded-2xl text-slate-900 font-bold">{profile.postal_code || 'Not specified'}</p>
+                            <p className="w-full pl-14 pr-4 py-4 bg-surface-2/50 border-2 border-transparent rounded-2xl text-ink font-bold">{profile.postal_code || 'Not specified'}</p>
                           )}
-                          <CreditCard size={20} className="absolute left-5 top-4.5 text-emerald-600 " />
+                          <CreditCard size={20} className="absolute left-5 top-4.5 text-primary " />
                         </div>
                       </div>
                     </div>
@@ -416,14 +416,14 @@ const Profile = () => {
                         <button
                           type="button"
                           onClick={() => setIsEditing(false)}
-                          className="px-10 py-4 rounded-2xl font-bold text-slate-600 hover:bg-slate-100 transition-all cursor-pointer"
+                          className="px-10 py-4 rounded-2xl font-bold text-slate-600 hover:bg-surface-2 transition-all cursor-pointer"
                         >
                           Cancel
                         </button>
                         <button
                           type="submit"
                           disabled={isSaving}
-                          className="bg-emerald-700 text-white px-12 py-4 rounded-2xl font-bold hover:bg-emerald-800 transition-all flex items-center gap-3 shadow-lg shadow-emerald-900/10 active:scale-95 disabled:opacity-50 cursor-pointer"
+                          className="bg-primary text-white px-12 py-4 rounded-2xl font-bold hover:bg-primary/90 transition-all flex items-center gap-3 shadow-lg shadow-emerald-900/10 active:scale-95 disabled:opacity-50 cursor-pointer"
                         >
                           {isSaving ? <Loader2 size={24} className="animate-spin" /> : <><Save size={24} /> Save Changes</>}
                         </button>
@@ -436,14 +436,14 @@ const Profile = () => {
               {activeTab === 'orders' && (
                 <div className="space-y-8">
                   <div>
-                    <h2 className="text-2xl font-serif font-bold text-slate-900 mb-2">Order History</h2>
-                    <p className="text-slate-500 text-sm font-medium">Track and manage your botanical acquisitions.</p>
+                    <h2 className="text-2xl font-serif font-bold text-ink mb-2">Order History</h2>
+                    <p className="text-ink-soft text-sm font-medium">Track and manage your botanical acquisitions.</p>
                   </div>
                   
                   {loadingData ? (
                     <div className="flex flex-col items-center justify-center py-20">
-                      <Loader2 size={32} className="animate-spin text-emerald-600 mb-4" />
-                      <p className="text-slate-400 text-xs font-bold uppercase tracking-widest">Fetching orders...</p>
+                      <Loader2 size={32} className="animate-spin text-primary mb-4" />
+                      <p className="text-ink-soft text-xs font-bold uppercase tracking-widest">Fetching orders...</p>
                     </div>
                   ) : orders.length > 0 ? (
                     <div className="space-y-4">
@@ -451,15 +451,15 @@ const Profile = () => {
                         <Link 
                           to={`/orders/${order.id}`} 
                           key={order.id}
-                          className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-6 bg-slate-50 border border-slate-200 rounded-3xl hover:border-emerald-400 transition-all group shadow-sm"
+                          className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-6 bg-surface-2 border border-line rounded-3xl hover:border-emerald-400 transition-all group shadow-sm"
                         >
                           <div className="flex items-center gap-5 mb-4 sm:mb-0">
-                            <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-emerald-600 shadow-sm border border-slate-100 ">
+                            <div className="w-12 h-12 bg-surface rounded-xl flex items-center justify-center text-primary shadow-sm border border-line ">
                               <Package size={24} />
                             </div>
                             <div>
-                              <p className="font-bold text-slate-900 ">Order #{order.id}</p>
-                              <p className="text-xs text-slate-400 font-bold uppercase tracking-widest mt-0.5">
+                              <p className="font-bold text-ink ">Order #{order.id}</p>
+                              <p className="text-xs text-ink-soft font-bold uppercase tracking-widest mt-0.5">
                                 {new Date(order.created_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
                               </p>
                             </div>
@@ -467,7 +467,7 @@ const Profile = () => {
                           
                           <div className="flex items-center justify-between w-full sm:w-auto gap-8">
                             <div className="text-right">
-                              <p className="font-serif font-bold text-slate-900 text-lg">{formatPrice(order.total_amount)}</p>
+                              <p className="font-serif font-bold text-ink text-lg">{formatPrice(order.total_amount)}</p>
                               <span className={`text-[10px] font-bold uppercase tracking-widest ${
                                 order.status === 'delivered' ? 'text-emerald-500' : 
                                 order.status === 'cancelled' ? 'text-red-500' : 'text-amber-500'
@@ -475,19 +475,19 @@ const Profile = () => {
                                 {order.status}
                               </span>
                             </div>
-                            <ChevronRight size={20} className="text-slate-300 group-hover:text-emerald-600 transition-colors" />
+                            <ChevronRight size={20} className="text-muted group-hover:text-primary transition-colors" />
                           </div>
                         </Link>
                       ))}
                     </div>
                   ) : (
                     <div className="flex flex-col items-center justify-center py-24 text-center">
-                      <div className="bg-slate-50 p-8 rounded-full mb-6 border border-slate-100 ">
-                        <ShoppingBag size={48} className="text-slate-300 " />
+                      <div className="bg-surface-2 p-8 rounded-full mb-6 border border-line ">
+                        <ShoppingBag size={48} className="text-muted " />
                       </div>
-                      <h3 className="text-2xl font-bold text-slate-900 mb-2">No orders yet</h3>
-                      <p className="text-slate-500 max-w-xs mb-8 font-medium">You haven't placed any orders yet. Start your collection today!</p>
-                      <Link to="/products" className="bg-emerald-700 text-white px-10 py-3.5 rounded-2xl font-bold hover:bg-emerald-800 transition-all shadow-lg shadow-emerald-900/10 active:scale-95">
+                      <h3 className="text-2xl font-bold text-ink mb-2">No orders yet</h3>
+                      <p className="text-ink-soft max-w-xs mb-8 font-medium">You haven't placed any orders yet. Start your collection today!</p>
+                      <Link to="/products" className="bg-primary text-white px-10 py-3.5 rounded-2xl font-bold hover:bg-primary/90 transition-all shadow-lg shadow-emerald-900/10 active:scale-95">
                         Start Shopping
                       </Link>
                     </div>
@@ -498,44 +498,44 @@ const Profile = () => {
               {activeTab === 'bouquets' && (
                 <div className="space-y-8">
                   <div>
-                    <h2 className="text-2xl font-serif font-bold text-slate-900 mb-2">My Custom Bouquets</h2>
-                    <p className="text-slate-500 text-sm font-medium">Your unique botanical creations.</p>
+                    <h2 className="text-2xl font-serif font-bold text-ink mb-2">My Custom Bouquets</h2>
+                    <p className="text-ink-soft text-sm font-medium">Your unique botanical creations.</p>
                   </div>
                   
                   {loadingData ? (
                     <div className="flex flex-col items-center justify-center py-20">
-                      <Loader2 size={32} className="animate-spin text-emerald-600 mb-4" />
-                      <p className="text-slate-400 text-xs font-bold uppercase tracking-widest">Fetching bouquets...</p>
+                      <Loader2 size={32} className="animate-spin text-primary mb-4" />
+                      <p className="text-ink-soft text-xs font-bold uppercase tracking-widest">Fetching bouquets...</p>
                     </div>
                   ) : bouquets.length > 0 ? (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                       {bouquets.map((bouquet) => (
-                        <div key={bouquet.id} className="bg-slate-50 border border-slate-200 rounded-3xl p-6 hover:shadow-xl transition-all group shadow-sm">
-                          <div className="w-full aspect-square bg-white rounded-2xl flex items-center justify-center mb-6 text-emerald-200 overflow-hidden relative border border-slate-100 ">
+                        <div key={bouquet.id} className="bg-surface-2 border border-line rounded-3xl p-6 hover:shadow-xl transition-all group shadow-sm">
+                          <div className="w-full aspect-square bg-surface rounded-2xl flex items-center justify-center mb-6 text-muted overflow-hidden relative border border-line ">
                             <Flower2 size={64} className="group-hover:scale-110 transition-transform duration-700" />
-                            <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/40 to-transparent flex items-end p-6 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <div className="absolute inset-0 bg-gradient-to-t from-deep/50 to-transparent flex items-end p-6 opacity-0 group-hover:opacity-100 transition-opacity">
                               <span className="text-white text-xs font-bold uppercase tracking-widest">View Design</span>
                             </div>
                           </div>
                           <div className="flex items-start justify-between gap-2 mb-2">
-                            <h4 className="text-lg font-bold text-slate-900">Bouquet #{bouquet.id}</h4>
-                            <span className="shrink-0 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
+                            <h4 className="text-lg font-bold text-ink">Bouquet #{bouquet.id}</h4>
+                            <span className="shrink-0 rounded-full border border-line bg-primary-soft px-2.5 py-0.5 text-[11px] font-bold text-primary">
                               {t(`bq_status_${bouquet.status}`)}
                             </span>
                           </div>
-                          <p className="text-sm text-slate-500 mb-3" dir="auto">{listText(bouquet.flower_types, lang)}</p>
-                          <div className="flex justify-between items-center pt-4 border-t border-slate-100 ">
-                            <p className="text-xl font-serif font-bold text-emerald-600 ">{formatPrice(bouquet.estimated_price)}</p>
-                            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                          <p className="text-sm text-ink-soft mb-3" dir="auto">{listText(bouquet.flower_types, lang)}</p>
+                          <div className="flex justify-between items-center pt-4 border-t border-line ">
+                            <p className="text-xl font-serif font-bold text-primary ">{formatPrice(bouquet.estimated_price)}</p>
+                            <span className="text-[10px] font-bold text-ink-soft uppercase tracking-widest">
                               {bouquet.total_quantity} {t('bq_stems')}
                             </span>
                           </div>
                           {bouquet.admin_note && (
-                            <div className="mt-4 rounded-2xl border border-emerald-200 bg-white p-4">
-                              <p className="text-[10px] font-bold uppercase tracking-widest text-emerald-700 mb-1">{t('bq_note_title')}</p>
-                              <p className="text-sm text-slate-700 whitespace-pre-line" dir="auto">{bouquet.admin_note}</p>
+                            <div className="mt-4 rounded-2xl border border-line bg-surface p-4">
+                              <p className="text-[10px] font-bold uppercase tracking-widest text-primary mb-1">{t('bq_note_title')}</p>
+                              <p className="text-sm text-ink whitespace-pre-line" dir="auto">{bouquet.admin_note}</p>
                               {bouquet.admin_replied_at && (
-                                <p className="mt-2 text-[11px] text-slate-400" dir="auto">
+                                <p className="mt-2 text-[11px] text-ink-soft" dir="auto">
                                   {new Date(bouquet.admin_replied_at).toLocaleString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
                                 </p>
                               )}
@@ -546,12 +546,12 @@ const Profile = () => {
                     </div>
                   ) : (
                     <div className="flex flex-col items-center justify-center py-24 text-center">
-                      <div className="bg-slate-50 p-8 rounded-full mb-6 border border-slate-100 ">
-                        <Flower2 size={48} className="text-slate-300 " />
+                      <div className="bg-surface-2 p-8 rounded-full mb-6 border border-line ">
+                        <Flower2 size={48} className="text-muted " />
                       </div>
-                      <h3 className="text-2xl font-bold text-slate-900 mb-2">No bouquets yet</h3>
-                      <p className="text-slate-500 max-w-xs mb-8 font-medium">You haven't built any custom bouquets yet. Release your inner florist!</p>
-                      <Link to="/bouquets" className="bg-emerald-700 text-white px-10 py-3.5 rounded-2xl font-bold hover:bg-emerald-800 transition-all shadow-lg shadow-emerald-900/10 active:scale-95">
+                      <h3 className="text-2xl font-bold text-ink mb-2">No bouquets yet</h3>
+                      <p className="text-ink-soft max-w-xs mb-8 font-medium">You haven't built any custom bouquets yet. Release your inner florist!</p>
+                      <Link to="/bouquets" className="bg-primary text-white px-10 py-3.5 rounded-2xl font-bold hover:bg-primary/90 transition-all shadow-lg shadow-emerald-900/10 active:scale-95">
                         Build a Bouquet
                       </Link>
                     </div>
