@@ -98,12 +98,12 @@ const ProductCard = ({ product, onAddToCart }) => {
             type="button"
             onClick={handleAdd}
             disabled={soldOut || isAdding}
-            aria-label={`${t('add_to_cart')}: ${title}`}
+            aria-label={soldOut ? `${t('out_of_stock')}: ${title}` : `${t('add_to_cart')}: ${title}`}
             aria-busy={isAdding}
             className="btn2 w-full whitespace-nowrap"
           >
-            <Plus size={16} aria-hidden="true" />
-            <span>{isAdding ? t('adding') : t('add_to_cart')}</span>
+            {!soldOut && <Plus size={16} aria-hidden="true" />}
+            <span>{soldOut ? t('out_of_stock') : isAdding ? t('adding') : t('add_to_cart')}</span>
           </button>
         </div>
       </div>
