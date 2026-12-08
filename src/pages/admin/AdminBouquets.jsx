@@ -11,7 +11,7 @@ import { listText } from '../../utils/bouquetText';
 const STATUSES = ['ordered', 'in_review', 'accepted', 'declined', 'ready'];
 
 const TONE = {
-  ordered: 'bg-surface-muted text-ink-soft border-line',
+  ordered: 'bg-surface-2 text-ink-soft border-line',
   in_review: 'bg-amber-500/10 text-amber-600 border-amber-500/30',
   accepted: 'bg-primary/10 text-primary border-primary/30',
   declined: 'bg-red-500/10 text-red-500 border-red-500/30',
@@ -95,14 +95,14 @@ const AdminBouquets = () => {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={t('adm_bouquet_search')}
-              className="w-full rounded-xl border border-line bg-surface-muted px-3 py-2 text-sm text-ink placeholder:text-ink-soft focus:border-primary focus:outline-none"
+              className="w-full rounded-xl border border-line bg-surface-2 px-3 py-2 text-sm text-ink placeholder:text-ink-soft focus:border-primary focus:outline-none"
             />
             <div className="flex flex-wrap gap-1.5">
               <button
                 type="button"
                 onClick={() => setStatus('')}
                 className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
-                  status === '' ? 'border-primary bg-primary text-white' : 'border-line bg-surface-muted text-ink-soft hover:border-primary'
+                  status === '' ? 'border-primary bg-primary text-white' : 'border-line bg-surface-2 text-ink-soft hover:border-primary'
                 }`}
               >
                 {t('adm_bouquet_all')}
@@ -113,7 +113,7 @@ const AdminBouquets = () => {
                   type="button"
                   onClick={() => setStatus(value)}
                   className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
-                    status === value ? 'border-primary bg-primary text-white' : 'border-line bg-surface-muted text-ink-soft hover:border-primary'
+                    status === value ? 'border-primary bg-primary text-white' : 'border-line bg-surface-2 text-ink-soft hover:border-primary'
                   }`}
                 >
                   {statusLabel(value)}
@@ -136,7 +136,7 @@ const AdminBouquets = () => {
                   type="button"
                   onClick={() => open(row.id)}
                   className={`w-full rounded-xl border p-3 text-start transition ${
-                    selected?.id === row.id ? 'border-primary bg-primary/5' : 'border-line bg-surface-muted hover:border-primary/40'
+                    selected?.id === row.id ? 'border-primary bg-primary/5' : 'border-line bg-surface-2 hover:border-primary/40'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -199,7 +199,7 @@ const AdminBouquets = () => {
                 </div>
               </dl>
 
-              <div className="mt-4 rounded-xl border border-line bg-surface-muted p-3">
+              <div className="mt-4 rounded-xl border border-line bg-surface-2 p-3">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-soft">{t('adm_bouquet_notes')}</p>
                 <p className="mt-1 whitespace-pre-line text-sm text-ink" dir="auto">
                   {selected.notes || t('adm_bouquet_no_notes')}
@@ -224,7 +224,7 @@ const AdminBouquets = () => {
                     disabled={busy}
                     onClick={() => move(value)}
                     className={`rounded-full border px-3 py-1 text-xs font-semibold transition disabled:opacity-50 ${
-                      selected.status === value ? 'border-primary bg-primary text-white' : 'border-line bg-surface-muted text-ink-soft hover:border-primary'
+                      selected.status === value ? 'border-primary bg-primary text-white' : 'border-line bg-surface-2 text-ink-soft hover:border-primary'
                     }`}
                   >
                     {statusLabel(value)}
@@ -232,7 +232,7 @@ const AdminBouquets = () => {
                 ))}
               </div>
 
-              <div className="mt-4 rounded-xl border border-line bg-surface-muted p-3">
+              <div className="mt-4 rounded-xl border border-line bg-surface-2 p-3">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-soft">{t('adm_bouquet_last_note')}</p>
                 {selected.admin_note ? (
                   <>
@@ -254,7 +254,7 @@ const AdminBouquets = () => {
                   onChange={(event) => setNote(event.target.value)}
                   rows={4}
                   placeholder={t('adm_bouquet_note_ph')}
-                  className="mt-1 w-full rounded-xl border border-line bg-surface-muted px-3 py-2 text-sm text-ink placeholder:text-ink-soft focus:border-primary focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-line bg-surface-2 px-3 py-2 text-sm text-ink placeholder:text-ink-soft focus:border-primary focus:outline-none"
                 />
                 <div className="mt-2 flex justify-end">
                   <button
