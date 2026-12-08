@@ -27,6 +27,8 @@ const AdminDashboard = () => {
   const { t, lang } = useLang();
   const [params, setParams] = useSearchParams();
   const windowKey = WINDOWS.includes(params.get('window')) ? params.get('window') : '30d';
+  // Off unless it is asked for: the figures are the shop's real trade by default.
+  const includeSample = params.get('sample') === '1';
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -34,14 +36,14 @@ const AdminDashboard = () => {
     let alive = true;
     setLoading(true);
     dashboardApi
-      .get(windowKey)
+      .get(windowKey, includeSample)
       .then((payload) => alive && setData(payload))
       .catch(() => toast.error(t('dash_load_failed')))
       .finally(() => alive && setLoading(false));
     return () => {
       alive = false;
     };
-  }, [windowKey, t]);
+  }, [windowKey, includeSample, t]);
 
   const name = (row) => (lang === 'ar' ? row.name_ar || row.name : row.name);
   const count = (value) => Number(value || 0).toLocaleString('en-US');
@@ -141,11 +143,30 @@ const AdminDashboard = () => {
         </div>
       </header>
 
-      {data.sample && (
-        <p className="border-s-2 border-accent bg-surface px-4 py-3 text-[14px] font-semibold text-ink">
-          {t('dash_sample_on')}
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-y border-line py-2.5">
+        <p className="text-[13px] text-ink-soft">
+          {data.sample.included ? t('dash_sample_on') : t('dash_sample_off')}
         </p>
-      )}
+        <button
+          type="button"
+          role="switch"
+          aria-checked={data.sample.included}
+          onClick={() => {
+            const next = new URLSearchParams(params);
+            if (includeSample) next.delete('sample');
+            else next.set('sample', '1');
+            setParams(next, { replace: true });
+          }}
+          className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[12px] font-semibold transition ${
+            data.sample.included ? 'border-accent bg-accent/10 text-ink' : 'border-line bg-surface-2 text-ink-soft hover:border-primary'
+          }`}
+        >
+          <span className={`h-3.5 w-6 rounded-full ${data.sample.included ? 'bg-accent' : 'bg-line'}`}>
+            <span className={`block h-3 w-3 translate-y-[1px] rounded-full bg-white transition ${data.sample.included ? 'translate-x-[13px]' : 'translate-x-[2px]'}`} />
+          </span>
+          {t('dash_sample_toggle')}
+        </button>
+      </div>
 
       {/* Today's facts, not period metrics. */}
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-line py-3 text-[14px]">
@@ -219,7 +240,11 @@ const AdminDashboard = () => {
             <p className="mt-1 h-[18px] text-[12px] leading-[18px] text-ink-soft">{sub}</p>
             <p className="mt-1 text-[12px] font-semibold text-accent">{t('dash_state')}: {t(`dash_state_${state}`)}</p>
             <div className="mt-3 flex h-44 flex-col">
-              {state === 'empty' && <p className="m-auto text-[13px] text-muted">{t('dash_trend_none')}</p>}
+              {state === 'empty' && (
+                <p className="m-auto max-w-sm text-center text-[13px] text-muted">
+                  {data.sample.rows_available > 0 ? t('dash_trend_none') : t('dash_trend_none_real')}
+                </p>
+              )}
               {state === 'list' && (
                 <div className="flex h-full flex-col">
                   <ul className="divide-y divide-line text-[13px]">

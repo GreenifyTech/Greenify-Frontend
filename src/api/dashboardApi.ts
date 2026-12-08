@@ -18,12 +18,14 @@ export interface DashboardData {
   mix: { name: string; name_ar: string | null; revenue: number; share: number }[];
   movers: { top: { name: string; name_ar: string | null; units: number }[]; slow: { name: string; name_ar: string | null; units: number }[]; ranked: boolean };
   thresholds: Record<string, number>;
-  sample: boolean;
+  sample: { included: boolean; rows_in_window: number; rows_available: number };
 }
 
 export const dashboardApi = {
-  get: async (window: string): Promise<DashboardData> => {
-    const response = await api.get<DashboardData>('/admin/dashboard', { params: { window } });
+  get: async (window: string, includeSample = false): Promise<DashboardData> => {
+    const response = await api.get<DashboardData>('/admin/dashboard', {
+      params: { window, include_sample: includeSample },
+    });
     return response.data;
   },
 };
