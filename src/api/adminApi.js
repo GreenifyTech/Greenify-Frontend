@@ -63,8 +63,8 @@ export const adminApi = {
     const response = await api.get('/admin/users');
     return response.data;
   },
-  toggleUserActive: async (userId) => {
-    const response = await api.put(`/admin/users/${userId}/toggle-active`);
+  setUserActive: async (userId, isActive) => {
+    const response = await api.patch(`/admin/users/${userId}/active`, { is_active: isActive });
     return response.data;
   },
   updateUserRole: async (userId, role) => {

@@ -226,6 +226,9 @@ const base = {
     delivery: 'Delivery',
     included: 'Included',
     cancelled_note: 'Cancelled. Nothing was charged.',
+    line_cancelled: 'Cancelled',
+    cancelled_items: 'Cancelled items',
+    total_due: 'Total due',
   },
   ar: {
     shop_all: 'تسوق الكل',
@@ -463,6 +466,9 @@ const base = {
     delivery: 'التوصيل',
     included: 'مشمول',
     cancelled_note: 'ملغي. لم يُحصّل أي مبلغ.',
+    line_cancelled: 'ملغي',
+    cancelled_items: 'أصناف ملغاة',
+    total_due: 'الإجمالي المستحق',
   },
 };
 

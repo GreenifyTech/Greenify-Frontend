@@ -1,14 +1,14 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useContext, useEffect, useMemo, useState } from 'react';
 import { Loader2, MapPin, Phone, Search, Shield, ShieldOff, UserCheck, UserX } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 import { adminApi } from '../../api/adminApi';
+import { AuthContext } from '../../context/AuthContext';
 import { useLang } from '../../context/LangContext';
-
-const ROOT_ADMIN_ID = 1;
 
 const AdminUsers = () => {
   const { t, tCount } = useLang();
+  const { user: me } = useContext(AuthContext);
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState('');
@@ -42,7 +42,7 @@ const AdminUsers = () => {
   const toggleActive = async (user) => {
     setBusyId(user.id);
     try {
-      await adminApi.toggleUserActive(user.id);
+      await adminApi.setUserActive(user.id, !user.is_active);
       setUsers((current) => current.map((row) => (row.id === user.id ? { ...row, is_active: !row.is_active } : row)));
       toast.success(t('adm_user_updated'));
     } catch (error) {
@@ -115,7 +115,10 @@ const AdminUsers = () => {
               </thead>
               <tbody className="divide-y divide-line">
                 {shown.map((user) => {
-                  const locked = user.id === ROOT_ADMIN_ID;
+                  // The server refuses to change your own access, and a shop's
+                  // account is handled on the sellers screen.
+                  const locked = user.id === me?.id;
+                  const shop = user.role === 'seller';
                   return (
                     <tr key={user.id}>
                       <td className="px-4 py-3">
@@ -163,6 +166,10 @@ const AdminUsers = () => {
                       <td className="px-4 py-3">
                         <div className="flex flex-wrap items-center justify-end gap-1.5">
                           {busyId === user.id ? <Loader2 size={14} className="animate-spin text-ink-soft" aria-hidden="true" /> : null}
+                          {shop ? (
+                            <span className="text-xs text-ink-soft">{t('adm_managed_sellers')}</span>
+                          ) : (
+                          <>
                           <button
                             type="button"
                             disabled={locked}
@@ -183,6 +190,8 @@ const AdminUsers = () => {
                             {user.is_active ? <UserX size={13} aria-hidden="true" /> : <UserCheck size={13} aria-hidden="true" />}
                             {user.is_active ? t('adm_deactivate') : t('adm_activate')}
                           </button>
+                          </>
+                          )}
                         </div>
                       </td>
                     </tr>

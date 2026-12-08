@@ -31,7 +31,7 @@ const AdminSellers = () => {
   const toggle = async (seller) => {
     setBusyId(seller.id);
     try {
-      await adminApi.toggleUserActive(seller.id);
+      await adminApi.setUserActive(seller.id, !seller.is_active);
       setSellers((current) =>
         current.map((row) => (row.id === seller.id ? { ...row, is_active: !row.is_active } : row)),
       );

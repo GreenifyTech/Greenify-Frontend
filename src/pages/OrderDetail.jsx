@@ -100,6 +100,10 @@ const OrderDetail = () => {
   const cancelled = order.status === 'cancelled';
   const canCancel = ['pending', 'confirmed'].includes(order.status);
   const items = order.items || [];
+  // A nursery can cancel its own line after the order was placed, so what the
+  // buyer owes can be less than the order they first saw.
+  const due = Number(order.amount_due ?? order.total_amount);
+  const removed = Number(order.total_amount) - due;
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
@@ -160,9 +164,11 @@ const OrderDetail = () => {
               {t('order_items')}
             </h2>
             <ul className="mt-4 divide-y divide-line">
-              {items.map((item) => (
+              {items.map((item) => {
+                const gone = item.status === 'cancelled';
+                return (
                 <li key={item.id} className="flex items-center gap-4 py-3 first:pt-0 last:pb-0">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-surface-2 text-ink-soft">
+                  <div className={`flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-surface-2 text-ink-soft${gone ? ' opacity-50' : ''}`}>
                     {item.product?.image_url ? (
                       <img
                         src={item.product.image_url}
@@ -175,14 +181,16 @@ const OrderDetail = () => {
                     )}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold [unicode-bidi:plaintext]" dir="auto">{item.item_name}</p>
+                    <p className={`truncate text-sm font-semibold [unicode-bidi:plaintext]${gone ? ' text-ink-soft line-through' : ''}`} dir="auto">{item.item_name}</p>
                     <p className="mt-0.5 text-xs text-ink-soft">
                       {t('units_line', { count: item.quantity, price: formatPrice(item.unit_price, lang) })}
+                      {gone ? ` · ${t('line_cancelled')}` : ''}
                     </p>
                   </div>
-                  <p className="text-sm font-semibold">{formatPrice(item.subtotal, lang)}</p>
+                  <p className={`text-sm font-semibold${gone ? ' text-ink-soft line-through' : ''}`}>{formatPrice(item.subtotal, lang)}</p>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           </section>
         </div>
@@ -195,13 +203,19 @@ const OrderDetail = () => {
                 <dt className="text-ink-soft">{t('subtotal')}</dt>
                 <dd>{formatPrice(order.total_amount, lang)}</dd>
               </div>
+              {removed > 0 ? (
+                <div className="flex justify-between">
+                  <dt className="text-ink-soft">{t('cancelled_items')}</dt>
+                  <dd className="text-ink-soft" dir="ltr">−{formatPrice(removed, lang)}</dd>
+                </div>
+              ) : null}
               <div className="flex justify-between">
                 <dt className="text-ink-soft">{t('delivery')}</dt>
                 <dd>{t('included')}</dd>
               </div>
               <div className="flex justify-between border-t border-line pt-2 text-base font-bold">
-                <dt>{t('total')}</dt>
-                <dd>{formatPrice(order.total_amount, lang)}</dd>
+                <dt>{removed > 0 ? t('total_due') : t('total')}</dt>
+                <dd>{formatPrice(due, lang)}</dd>
               </div>
             </dl>
 

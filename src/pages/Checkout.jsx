@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { CheckCircle2, Loader2, MapPin } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -10,11 +10,21 @@ import { EGYPT_GOVERNORATES } from '../constants/egypt';
 import { useLang } from '../context/LangContext';
 import { formatPrice } from '../utils/formatCurrency';
 
+const newCheckoutKey = () => (
+  typeof crypto !== 'undefined' && crypto.randomUUID
+    ? crypto.randomUUID()
+    : `chk-${Date.now()}-${Math.random().toString(16).slice(2)}`
+);
+
 const Checkout = () => {
   const { cartItems, cart, clearCart } = useContext(CartContext);
   const { user } = useContext(AuthContext);
   const { t, lang } = useLang();
   const navigate = useNavigate();
+
+  // One key per checkout attempt: a double-tap or a retried request returns the
+  // order already placed instead of placing a second one.
+  const attemptKey = useRef(null);
 
   const [placed, setPlaced] = useState(null);
   const [submitting, setSubmitting] = useState(false);
@@ -38,6 +48,7 @@ const Checkout = () => {
       toast.error(t('required_field'));
       return;
     }
+    if (!attemptKey.current) attemptKey.current = newCheckoutKey();
     setSubmitting(true);
     try {
       const order = await orderApi.placeOrder({
@@ -47,6 +58,7 @@ const Checkout = () => {
         contact_name: form.name.trim(),
         contact_phone: form.phone.trim(),
         notes: form.notes,
+        idempotency_key: attemptKey.current,
       });
       setPlaced(order);
       await clearCart();
