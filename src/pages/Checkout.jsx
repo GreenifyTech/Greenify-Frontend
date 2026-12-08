@@ -14,40 +14,76 @@ import { useLang } from '../context/LangContext';
 import { formatPrice } from '../utils/formatCurrency';
 
 
-/* Payment. Cash on delivery is the only method that moves money. The card and
-   InstaPay screens are demonstrations: they collect nothing and charge
-   nothing, and they say so on the screen itself. */
+/* Payment. Cash on delivery is the only method that takes money. The card form
+   is a real form in every way except one: nothing is charged and nothing typed
+   leaves the page. It validates like a shop's form, because a form that accepts
+   any sixteen digits is the tell that it is not one. The single line at the
+   bottom of the screen says what is happening and hands over a test card. */
 const PAY = {
   en: {
     title: 'Payment',
-    badge: 'Demo',
     cod: 'Cash on delivery',
-    codNote: 'Pay the courier when the order arrives. This is the only method that takes money.',
+    codNote: 'Pay the courier in cash when the order arrives.',
     card: 'Card',
-    cardNote: 'Demonstration screen. No card details are taken and nothing is charged.',
     instapay: 'InstaPay',
-    instapayNote: 'Demonstration screen. No transfer is made and nothing is charged.',
-    demoTitle: 'This is a demonstration, not a payment',
-    demoLine: 'Nothing is charged and no payment details are collected here. Your order is placed as cash on delivery.',
-    cardFields: 'Card number, expiry and CVC are not collected on this screen.',
-    instapayHandle: 'No InstaPay account is connected to this demonstration.',
-    chosen: (method) => `You looked at the ${method} demonstration. Nothing was charged and no payment details were taken. The order is cash on delivery.`,
+    number: 'Card number',
+    expiry: 'Expiry date',
+    cvc: 'Security code',
+    numberPlaceholder: '1234 1234 1234 1234',
+    expiryPlaceholder: 'MM/YY',
+    cvcPlaceholder: '123',
+    errNumber: 'Check the card number.',
+    errExpiry: 'Check the expiry date.',
+    errCvc: 'Check the security code.',
+    demo: 'Orders are paid in cash on delivery. The card form is a demonstration: nothing is charged, and nothing you type leaves this page. To try it, use 4242 4242 4242 4242 with any future date and any CVC.',
   },
   ar: {
     title: 'الدفع',
-    badge: 'عرض',
     cod: 'الدفع عند الاستلام',
-    codNote: 'ادفع للمندوب عند وصول الطلب. هذه الطريقة الوحيدة التي تحرّك مالاً.',
+    codNote: 'ادفع للمندوب نقدًا عند وصول الطلب.',
     card: 'بطاقة',
-    cardNote: 'شاشة عرض. لا تُؤخذ بيانات أي بطاقة ولا يُحصَّل أي مبلغ.',
     instapay: 'إنستاباي',
-    instapayNote: 'شاشة عرض. لا يتم أي تحويل ولا يُحصَّل أي مبلغ.',
-    demoTitle: 'هذه شاشة عرض وليست عملية دفع',
-    demoLine: 'لا يُحصَّل أي مبلغ ولا تُجمع أي بيانات دفع هنا. يُسجَّل طلبك بالدفع عند الاستلام.',
-    cardFields: 'رقم البطاقة وتاريخ الانتهاء ورمز التحقق لا تُجمع في هذه الشاشة.',
-    instapayHandle: 'لا يوجد حساب إنستاباي مرتبط بهذا العرض.',
-    chosen: (method) => `اطّلعت على عرض ${method}. لم يُحصَّل أي مبلغ ولم تُؤخذ أي بيانات دفع. الطلب بالدفع عند الاستلام.`,
+    number: 'رقم البطاقة',
+    expiry: 'تاريخ الانتهاء',
+    cvc: 'رمز التحقق',
+    numberPlaceholder: '1234 1234 1234 1234',
+    expiryPlaceholder: 'MM/YY',
+    cvcPlaceholder: '123',
+    errNumber: 'اتأكد من رقم البطاقة.',
+    errExpiry: 'اتأكد من تاريخ الانتهاء.',
+    errCvc: 'اتأكد من رمز التحقق.',
+    demo: 'الطلب بيتدفع كاش عند الاستلام. نموذج البطاقة للعرض بس: مفيش أي مبلغ بيتحصل، وأي حاجة بتكتبها مش بتخرج من الصفحة. للتجربة استخدم 4242 4242 4242 4242 مع أي تاريخ مستقبلي وأي CVC.',
   },
+};
+
+const cardDigits = (value) => String(value || '').replace(/\D/g, '');
+const groupCardNumber = (value) => cardDigits(value).slice(0, 19).replace(/(.{4})/g, '$1 ').trim();
+const formatExpiry = (value) => {
+  const d = cardDigits(value).slice(0, 4);
+  return d.length <= 2 ? d : `${d.slice(0, 2)}/${d.slice(2)}`;
+};
+// The same check a shop runs before it asks the bank. 4242 4242 4242 4242 passes.
+const luhnOk = (value) => {
+  const d = cardDigits(value);
+  if (d.length < 13 || d.length > 19) return false;
+  let sum = 0;
+  for (let i = 0; i < d.length; i += 1) {
+    let digit = Number(d[d.length - 1 - i]);
+    if (i % 2 === 1) {
+      digit *= 2;
+      if (digit > 9) digit -= 9;
+    }
+    sum += digit;
+  }
+  return sum % 10 === 0;
+};
+const expiryOk = (value) => {
+  const m = /^(\d{2})\/(\d{2})$/.exec(String(value || ''));
+  if (!m) return false;
+  const month = Number(m[1]);
+  if (month < 1 || month > 12) return false;
+  const now = new Date();
+  return new Date(2000 + Number(m[2]), month, 1) > new Date(now.getFullYear(), now.getMonth(), 1);
 };
 
 const newCheckoutKey = () => (
@@ -72,6 +108,10 @@ const Checkout = () => {
 
   const [placed, setPlaced] = useState(null);
   const [payMethod, setPayMethod] = useState('cash_on_delivery');
+  // Card values live here and nowhere else: they are never put in the order
+  // payload, never logged, and gone when the page is left.
+  const [card, setCard] = useState({ number: '', expiry: '', cvc: '' });
+  const [cardErrors, setCardErrors] = useState({});
   const [terms, setTerms] = useState(null);
   useEffect(() => { shippingApi.get().then(setTerms).catch(() => setTerms(null)); }, []);
   const [submitting, setSubmitting] = useState(false);
@@ -103,6 +143,14 @@ const Checkout = () => {
     if (!form.area.trim() || !form.phone.trim() || !form.name.trim()) {
       toast.error(t('required_field'));
       return;
+    }
+    if (payMethod === 'card_demo') {
+      const found = {};
+      if (!luhnOk(card.number)) found.number = pay.errNumber;
+      if (!expiryOk(card.expiry)) found.expiry = pay.errExpiry;
+      if (!/^\d{3,4}$/.test(card.cvc)) found.cvc = pay.errCvc;
+      setCardErrors(found);
+      if (Object.keys(found).length > 0) return;
     }
     if (inFlight.current) return;
     inFlight.current = true;
@@ -145,11 +193,6 @@ const Checkout = () => {
         </span>
         <h1 className="mt-4 text-2xl font-extrabold">{t('order_placed')}</h1>
         <p className="mt-1 text-sm text-ink-soft">{t('order_number', { id: placed.order_id })}</p>
-        {payMethod !== 'cash_on_delivery' && (
-          <p className="mt-4 rounded-2xl border border-dashed border-clay/60 bg-clay/5 p-4 text-sm text-ink">
-            {pay.chosen(payMethod === 'card_demo' ? pay.card : pay.instapay)}
-          </p>
-        )}
         <p className="mt-4 rounded-2xl border border-line bg-surface p-4 text-sm text-ink">
           {placed.shipping_status === 'quoted' ? t('pay_cash', { total: formatPrice(placed.total, lang) }) : (lang === 'ar' ? `ادفع ${formatPrice(placed.total, lang)} ثمن الأصناف نقدًا عند الوصول. الشحن ما زال يُحدَّد لاحقاً.` : `Pay ${formatPrice(placed.total, lang)} for the items in cash when it arrives. Shipping is still to be confirmed.`)}
         </p>
@@ -224,9 +267,9 @@ const Checkout = () => {
             <h2 className="text-base font-bold">{pay.title}</h2>
             <div className="mt-3 space-y-2">
               {[
-                { id: 'cash_on_delivery', label: pay.cod, note: pay.codNote, demo: false },
-                { id: 'card_demo', label: pay.card, note: pay.cardNote, demo: true },
-                { id: 'instapay_demo', label: pay.instapay, note: pay.instapayNote, demo: true },
+                { id: 'cash_on_delivery', label: pay.cod, note: pay.codNote },
+                { id: 'card_demo', label: pay.card, note: '' },
+                { id: 'instapay_demo', label: pay.instapay, note: '' },
               ].map((option) => (
                 <label
                   key={option.id}
@@ -243,44 +286,59 @@ const Checkout = () => {
                   />
                   <span>
                     <span className="font-semibold text-ink">{option.label}</span>
-                    {option.demo && (
-                      <span className="ms-2 rounded-full bg-clay/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-clay">
-                        {pay.badge}
-                      </span>
-                    )}
-                    <span className="mt-0.5 block text-xs text-ink-soft">{option.note}</span>
+                    {option.note && <span className="mt-0.5 block text-xs text-ink-soft">{option.note}</span>}
                   </span>
                 </label>
               ))}
             </div>
 
-            {payMethod !== 'cash_on_delivery' && (
-              <div className="mt-3 rounded-xl border border-dashed border-clay/60 bg-clay/5 p-4">
-                <p className="text-sm font-semibold text-ink">{pay.demoTitle}</p>
-                <p className="mt-1 text-xs text-ink-soft">{pay.demoLine}</p>
-                {payMethod === 'card_demo' ? (
-                  <div className="mt-3" aria-hidden="true">
-                    <div className="flex flex-wrap gap-2">
-                      {[0, 1, 2, 3].map((slot) => (
-                        <span key={slot} className="flex h-9 w-16 items-center justify-center rounded-lg border border-line bg-surface text-ink-soft">
-                          ••••
-                        </span>
-                      ))}
-                      <span className="flex h-9 w-16 items-center justify-center rounded-lg border border-line bg-surface text-xs text-ink-soft">MM/YY</span>
-                      <span className="flex h-9 w-14 items-center justify-center rounded-lg border border-line bg-surface text-xs text-ink-soft">CVC</span>
-                    </div>
-                    <p className="mt-2 text-xs text-ink-soft">{pay.cardFields}</p>
-                  </div>
-                ) : (
-                  <div className="mt-3 flex items-center gap-3" aria-hidden="true">
-                    <span className="grid h-16 w-16 grid-cols-5 gap-0.5 rounded-lg border border-line bg-surface p-1.5">
-                      {Array.from({ length: 25 }).map((_, index) => (
-                        <span key={index} className={`rounded-[1px] ${index % 3 === 0 ? 'bg-ink' : 'bg-transparent'}`} />
-                      ))}
-                    </span>
-                    <span className="text-xs text-ink-soft">{pay.instapayHandle}</span>
-                  </div>
-                )}
+            {payMethod === 'card_demo' && (
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                <label className="block text-sm sm:col-span-2">
+                  <span className="mb-1 block font-medium text-ink">{pay.number}</span>
+                  <input
+                    value={card.number}
+                    onChange={(event) => setCard((prev) => ({ ...prev, number: groupCardNumber(event.target.value) }))}
+                    onBlur={() => setCardErrors((prev) => ({ ...prev, number: luhnOk(card.number) ? undefined : pay.errNumber }))}
+                    inputMode="numeric"
+                    autoComplete="cc-number"
+                    dir="ltr"
+                    placeholder={pay.numberPlaceholder}
+                    aria-invalid={Boolean(cardErrors.number)}
+                    className={`${fieldClass} ${cardErrors.number ? 'border-danger' : ''}`}
+                  />
+                  {cardErrors.number && <span className="mt-1 block text-xs text-danger">{cardErrors.number}</span>}
+                </label>
+                <label className="block text-sm">
+                  <span className="mb-1 block font-medium text-ink">{pay.expiry}</span>
+                  <input
+                    value={card.expiry}
+                    onChange={(event) => setCard((prev) => ({ ...prev, expiry: formatExpiry(event.target.value) }))}
+                    onBlur={() => setCardErrors((prev) => ({ ...prev, expiry: expiryOk(card.expiry) ? undefined : pay.errExpiry }))}
+                    inputMode="numeric"
+                    autoComplete="cc-exp"
+                    dir="ltr"
+                    placeholder={pay.expiryPlaceholder}
+                    aria-invalid={Boolean(cardErrors.expiry)}
+                    className={`${fieldClass} ${cardErrors.expiry ? 'border-danger' : ''}`}
+                  />
+                  {cardErrors.expiry && <span className="mt-1 block text-xs text-danger">{cardErrors.expiry}</span>}
+                </label>
+                <label className="block text-sm">
+                  <span className="mb-1 block font-medium text-ink">{pay.cvc}</span>
+                  <input
+                    value={card.cvc}
+                    onChange={(event) => setCard((prev) => ({ ...prev, cvc: cardDigits(event.target.value).slice(0, 4) }))}
+                    onBlur={() => setCardErrors((prev) => ({ ...prev, cvc: /^\d{3,4}$/.test(card.cvc) ? undefined : pay.errCvc }))}
+                    inputMode="numeric"
+                    autoComplete="cc-csc"
+                    dir="ltr"
+                    placeholder={pay.cvcPlaceholder}
+                    aria-invalid={Boolean(cardErrors.cvc)}
+                    className={`${fieldClass} ${cardErrors.cvc ? 'border-danger' : ''}`}
+                  />
+                  {cardErrors.cvc && <span className="mt-1 block text-xs text-danger">{cardErrors.cvc}</span>}
+                </label>
               </div>
             )}
           </div>
@@ -289,6 +347,7 @@ const Checkout = () => {
             {submitting && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
             {submitting ? t('placing_order') : t('place_order')}
           </button>
+          <p className="text-xs leading-relaxed text-ink-soft">{pay.demo}</p>
         </form>
 
         <aside className="h-fit rounded-2xl border border-line bg-surface p-5 lg:sticky lg:top-24">
