@@ -58,6 +58,8 @@ const OrderDetail = () => {
   const [loading, setLoading] = useState(true);
   const [confirming, setConfirming] = useState(false);
   const [cancelling, setCancelling] = useState(false);
+  const [lastChecked, setLastChecked] = useState(null);
+  const [justMoved, setJustMoved] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -76,6 +78,36 @@ const OrderDetail = () => {
       alive = false;
     };
   }, [id, t]);
+
+  // The status moves without a reload. While the order can still change, the
+  // page re-reads it every 30 seconds, pauses while the tab is hidden so a
+  // background tab costs nothing, and stops for good once the order is
+  // delivered or cancelled. A failed check is not the buyer's problem: it is
+  // skipped silently and the next one tries again.
+  const liveStatus = order ? ['delivered', 'cancelled'].includes(order.status) : true;
+  useEffect(() => {
+    if (!order || liveStatus) return undefined;
+    let alive = true;
+    const tick = async () => {
+      if (document.visibilityState !== 'visible') return;
+      try {
+        const fresh = await orderApi.getOrder(id);
+        if (!alive) return;
+        setOrder((current) => {
+          if (current && fresh.status !== current.status) setJustMoved(true);
+          return fresh;
+        });
+        setLastChecked(new Date());
+      } catch {
+        // A dropped check leaves the page as it was; the next tick retries.
+      }
+    };
+    const timer = setInterval(tick, 30000);
+    return () => {
+      alive = false;
+      clearInterval(timer);
+    };
+  }, [id, liveStatus]);
 
   const cancel = async () => {
     setCancelling(true);
@@ -141,9 +173,19 @@ const OrderDetail = () => {
             {t('ordered_on', { date: formatDate(order.created_at, lang) })}
           </p>
         </div>
-        <span className={`rounded-full px-3 py-1.5 text-xs font-semibold ${tone}`}>
-          {t(`status_${order.status}`)}
-        </span>
+        <div className="text-end">
+          <span className={`rounded-full px-3 py-1.5 text-xs font-semibold ${tone}`}>
+            {t(`status_${order.status}`)}
+          </span>
+          {!liveStatus && (
+            <p className="mt-1.5 text-[11px] text-muted">
+              {justMoved ? `${t('order_live_moved')} ` : ''}
+              {lastChecked
+                ? t('order_live_checked', { time: lastChecked.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) })
+                : t('order_live_note')}
+            </p>
+          )}
+        </div>
       </header>
 
       <div className="mt-6 grid gap-4 lg:grid-cols-3">
