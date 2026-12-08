@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Plus, Sprout, Star } from 'lucide-react';
+import { Plus, Star } from 'lucide-react';
 import { useLang } from '../../context/LangContext';
 import { formatPrice } from '../../utils/formatCurrency';
+import ProductIllustration from './ProductIllustration';
 
 const ProductCard = ({ product, onAddToCart }) => {
   const { t, tCount, lang } = useLang();
@@ -40,8 +41,8 @@ const ProductCard = ({ product, onAddToCart }) => {
           {product.image_url ? (
             <img src={product.image_url} alt={title} loading="lazy" className="h-full w-full object-cover" />
           ) : (
-            <div className="flex h-full w-full items-center justify-center">
-              <Sprout size={56} strokeWidth={1.25} className="text-brand opacity-40" aria-hidden="true" />
+            <div className="flex h-full w-full items-center justify-center px-6 py-5">
+              <ProductIllustration slug={product.slug} className="h-full w-full text-ink/70" />
             </div>
           )}
         </div>
