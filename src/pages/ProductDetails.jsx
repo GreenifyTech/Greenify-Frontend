@@ -137,14 +137,26 @@ const ProductDetails = () => {
       </Link>
 
       <div className="mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <div className="overflow-hidden rounded-[6px] border border-line bg-surface-2 lg:sticky lg:top-24">
-          {product.image_url ? (
-            <img src={product.image_url} alt={title} className="aspect-[4/3] w-full object-cover lg:aspect-auto lg:h-[740px]" />
-          ) : (
-            <div className="flex aspect-[4/3] w-full items-center justify-center px-12 py-10 lg:aspect-auto lg:h-[740px]">
-              <ProductIllustration slug={product.slug} className="h-full w-full max-w-[340px] text-ink/70" />
-            </div>
-          )}
+        <div>
+          <div className="overflow-hidden rounded-[6px] border border-line bg-surface-2">
+            {product.image_url ? (
+              <img src={product.image_url} alt={title} className="aspect-[4/3] w-full object-cover" />
+            ) : (
+              <div className="flex aspect-[4/3] w-full items-center justify-center p-6">
+                <ProductIllustration slug={product.slug} className="h-full w-full text-ink/80" />
+              </div>
+            )}
+          </div>
+
+          <ReviewsSection
+            productId={product.id}
+            onReviewed={() =>
+              productApi
+                .getProductById(id)
+                .then(setProduct)
+                .catch(() => {})
+            }
+          />
         </div>
 
         <div>
@@ -257,16 +269,6 @@ const ProductDetails = () => {
           </div>
         </div>
       </div>
-
-      <ReviewsSection
-        productId={product.id}
-        onReviewed={() =>
-          productApi
-            .getProductById(id)
-            .then(setProduct)
-            .catch(() => {})
-        }
-      />
     </div>
   );
 };

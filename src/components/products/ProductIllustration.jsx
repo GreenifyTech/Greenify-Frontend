@@ -141,6 +141,147 @@ const shapes = {
       <path d="M100 92h22" />
     </>
   ),
+
+  // Pothos: heart leaves on a trailing vine.
+  // Pothos: three heart leaves on a trailing vine.
+  // Pothos: heart leaves alternating down a trailing vine.
+  'pothos': (
+    <>
+      <path d="M74 132C84 112 92 96 102 84C110 74 116 64 118 54" />
+      <path transform="translate(84 104) rotate(-32)" d="M0 12C-12 10-19 2-17-7C-15-14-6-16 0-10C6-16 15-14 17-7C19 2 12 10 0 12Z" />
+      <path transform="translate(110 88) rotate(24)" d="M0 12C-12 10-19 2-17-7C-15-14-6-16 0-10C6-16 15-14 17-7C19 2 12 10 0 12Z" />
+      <path transform="translate(112 60) rotate(-18)" d="M0 12C-12 10-19 2-17-7C-15-14-6-16 0-10C6-16 15-14 17-7C19 2 12 10 0 12Z" />
+    </>
+  ),
+
+  // ZZ plant: upright stems with paired leaflets.
+  'zz': (
+    <>
+      <path d="M86 132c-2-24 0-46 4-66" />
+      <path d="M112 132c2-20 4-38 6-54" />
+      <path d="M90 100c-10-2-16-8-18-16 10-2 16 4 18 16ZM90 100c10-2 16-8 18-16-10-2-16 4-18 16Z" />
+      <path d="M88 82c-9-2-14-8-15-15 9-1 14 5 15 15ZM88 82c9-2 14-8 15-15-9-1-14 5-15 15Z" />
+      <path d="M90 66c-8-2-13-7-14-13 8-1 13 4 14 13ZM90 66c8-2 13-7 14-13-8-1-13 4-14 13Z" />
+      <path d="M118 106c-9-2-14-7-15-14 9-1 14 4 15 14ZM118 106c9-2 14-7 15-14-9-1-14 4-15 14Z" />
+      <path d="M118 90c-8-2-13-7-14-13 8-1 13 4 14 13ZM118 90c8-2 13-7 14-13-8-1-13 4-14 13Z" />
+    </>
+  ),
+
+  // Peace lily: a spathe and spadix above broad leaves.
+  // Peace lily: two broad leaves under a spathe on its own stem.
+  'peace-lily': (
+    <>
+      <path d="M96 132C96 110 100 90 106 72" />
+      <path d="M96 132C78 128 66 114 64 96C82 98 94 112 96 132Z" />
+      <path d="M96 132C112 126 122 112 124 96C108 100 98 114 96 132Z" />
+      <path d="M106 72C118 60 132 56 140 60C140 74 130 86 112 84C108 80 106 76 106 72Z" />
+      <path d="M112 76L126 68" />
+    </>
+  ),
+
+  // Fiddle leaf fig: a violin-shaped leaf on a stem.
+  // Fiddle leaf fig: one large leaf with a waist, veined.
+  // Fiddle leaf fig: the violin leaf, narrow at the base, waisted, pointed.
+  'fiddle-leaf': (
+    <>
+      <path d="M100 132V114" />
+      <path d="M100 116C116 114 126 104 126 92C126 83 114 77 108 73C118 67 124 59 124 50C124 31 114 14 100 14C86 14 76 31 76 50C76 59 82 67 92 73C86 77 74 83 74 92C74 104 84 114 100 116Z" />
+      <path d="M100 116V14" />
+      <path d="M100 96C90 94 84 88 82 80M100 96C110 94 116 88 118 80" />
+      <path d="M100 62C90 60 84 54 82 46M100 62C110 60 116 54 118 46" />
+      <path d="M100 34C94 33 90 30 88 26M100 34C106 33 110 30 112 26" />
+    </>
+  ),
+
+  // Cactus: a ribbed barrel with spines and a flower.
+  'cactus': (
+    <>
+      <path d="M100 132c-16 0-26-14-26-34s10-36 26-36 26 16 26 36-10 34-26 34Z" />
+      <path d="M100 62v70M88 66c-4 20-4 44 0 64M112 66c4 20 4 44 0 64" />
+      <path d="M74 88h-6M74 104h-6M132 88h6M132 104h6M88 60l-4-6M112 60l4-6" />
+      <path d="M100 62c-4-8-2-14 4-16 4 6 2 12-4 16Z" />
+    </>
+  ),
+
+  // Rose: an open bloom on a stem with two leaves.
+  'rose': (
+    <>
+      <path d="M100 132V86" />
+      <path d="M100 108c-12 2-20-4-22-14 12-2 20 4 22 14Z" />
+      <path d="M100 122c12 2 20-4 22-14-12-2-20 4-22 14Z" />
+      <path d="M100 86c-14 0-24-10-24-22s10-22 24-22 24 10 24 22-10 22-24 22Z" />
+      <path d="M100 78c-8 0-14-6-14-14s6-14 14-14 14 6 14 14-6 14-14 14Z" />
+      <path d="M100 70c-4 0-7-3-7-6s3-6 7-6 7 3 7 6-3 6-7 6Z" />
+    </>
+  ),
+
+  // Calathea: patterned paddle leaves on their own petioles.
+  // Calathea: three broad patterned leaves on their petioles.
+  'calathea': (
+    <>
+      <path d="M100 132C96 120 92 108 89 101" />
+      <path d="M100 132V92" />
+      <path d="M100 132C104 120 108 108 111 101" />
+      <path transform="translate(72 76) rotate(-35)" d="M0 -30C9 -30 15 -18 15 0C15 18 9 30 0 30C-9 30 -15 18 -15 0C-15 -18 -9 -30 0 -30Z" />
+      <path transform="translate(72 76) rotate(-35)" d="M0 -26V26M0 -8L-9 -16M0 4L-9 -4" />
+      <path transform="translate(100 62)" d="M0 -30C9 -30 15 -18 15 0C15 18 9 30 0 30C-9 30 -15 18 -15 0C-15 -18 -9 -30 0 -30Z" />
+      <path transform="translate(100 62)" d="M0 -26V26M0 -8L-9 -16M0 4L-9 -4" />
+      <path transform="translate(128 76) rotate(35)" d="M0 -30C9 -30 15 -18 15 0C15 18 9 30 0 30C-9 30 -15 18 -15 0C-15 -18 -9 -30 0 -30Z" />
+      <path transform="translate(128 76) rotate(35)" d="M0 -26V26M0 -8L-9 -16M0 4L-9 -4" />
+    </>
+  ),
+
+  // Dracaena: a bare trunk under a crown of long leaves.
+  // Dracaena: a ringed trunk under a crown of tapered blades.
+  'dracaena': (
+    <>
+      <path d="M96 132V92M104 132V92" />
+      <path d="M96 104H104M96 116H104M96 126H104" />
+      <path d="M100 92C92 80 84 66 82 50C92 62 100 78 100 92Z" />
+      <path d="M100 92C98 76 98 60 100 44C104 60 104 78 100 92Z" />
+      <path d="M100 92C108 80 116 66 118 50C108 62 100 78 100 92Z" />
+      <path d="M100 92C88 90 76 84 66 74C80 78 92 84 100 92Z" />
+      <path d="M100 92C112 90 124 84 134 74C120 78 108 84 100 92Z" />
+    </>
+  ),
+
+  // Palm: a fan of fronds drooping from one point.
+  // Palm: six tapered fronds fanning from one point.
+  'palm': (
+    <>
+      <path d="M100 132V88" />
+      <path d="M100 88C116 90 130 98 140 110C126 108 110 100 100 88Z" />
+      <path d="M100 88C118 84 132 84 146 88C132 94 116 94 100 88Z" />
+      <path d="M100 88C112 74 122 64 136 56C128 72 116 82 100 88Z" />
+      <path d="M100 88C88 74 78 64 64 56C72 72 84 82 100 88Z" />
+      <path d="M100 88C82 84 68 84 54 88C68 94 84 94 100 88Z" />
+      <path d="M100 88C84 90 70 98 60 110C74 108 90 100 100 88Z" />
+    </>
+  ),
+
+  // Spider plant: arching blades with a plantlet on its runner.
+  // Spider plant: arching tapered blades.
+  'spider-plant': (
+    <>
+      <path d="M100 130C88 120 76 104 68 86C82 96 94 112 100 130Z" />
+      <path d="M100 130C92 116 84 98 80 78C88 88 96 108 100 130Z" />
+      <path d="M100 130C100 114 100 96 98 74C104 94 104 114 100 130Z" />
+      <path d="M100 130C108 116 116 98 120 78C112 88 104 108 100 130Z" />
+      <path d="M100 130C112 120 124 104 132 86C118 96 106 112 100 130Z" />
+      <path d="M100 128C110 126 116 120 118 112" />
+    </>
+  ),
+
+  // Philodendron: heart leaves up a stem, with an aerial root.
+  'philodendron': (
+    <>
+      <path d="M100 132V62" />
+      <path d="M100 122C110 120 116 112 116 102" />
+      <path transform="translate(86 108) rotate(-30)" d="M0 13C-13 11-21 2-19-8C-17-15-7-17 0-11C7-17 17-15 19-8C21 2 13 11 0 13Z" />
+      <path transform="translate(114 90) rotate(32)" d="M0 13C-13 11-21 2-19-8C-17-15-7-17 0-11C7-17 17-15 19-8C21 2 13 11 0 13Z" />
+      <path transform="translate(88 70) rotate(-30)" d="M0 13C-13 11-21 2-19-8C-17-15-7-17 0-11C7-17 17-15 19-8C21 2 13 11 0 13Z" />
+    </>
+  ),
 };
 
 // Aliases so a renamed slug does not silently drop to the fallback.

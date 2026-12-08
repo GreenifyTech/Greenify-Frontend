@@ -57,7 +57,7 @@ const FilterPanel = ({ facets, category, stock, onCategory, onStock, onPrice, on
         </ul>
       </div>
 
-      <form onSubmit={submitPrice}>
+      <form id="price-filter" onSubmit={submitPrice}>
         <h3 className="mb-2 lab">{t('price')}</h3>
         <div className="flex items-center gap-2">
           <input
@@ -82,9 +82,6 @@ const FilterPanel = ({ facets, category, stock, onCategory, onStock, onPrice, on
             className="field h-10 w-full text-sm"
           />
         </div>
-        <button type="submit" className="btn mt-2 h-10 w-full">
-          {t('apply_filters')}
-        </button>
       </form>
 
       <label className="flex items-center gap-2 text-sm text-ink">
@@ -102,6 +99,10 @@ const FilterPanel = ({ facets, category, stock, onCategory, onStock, onPrice, on
           {clearLabel}
         </button>
       ) : null}
+
+      <button type="submit" form="price-filter" className="btn h-11 w-full">
+        {t('apply_filters')}
+      </button>
     </div>
   );
 };
