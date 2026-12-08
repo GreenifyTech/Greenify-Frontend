@@ -46,6 +46,8 @@ const Footer = () => {
             { to: '/plant-tips', label: t('care_tips') },
             { to: '/plant-medicines', label: t('medicine_cabinet') },
             { to: '/support', label: t('support_hub') },
+            { to: '/faq', label: lang === 'ar' ? 'الأسئلة الشائعة' : 'FAQ' },
+            { to: '/shipping', label: lang === 'ar' ? 'الشحن' : 'Shipping' },
           ])}
 
           <div className="col-span-2 text-start lg:col-span-1">

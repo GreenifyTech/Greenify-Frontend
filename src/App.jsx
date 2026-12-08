@@ -36,6 +36,8 @@ const Security = lazy(() => import('./pages/Security'));
 const Terms = lazy(() => import('./pages/Terms'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Support = lazy(() => import('./pages/Support'));
+const Faq = lazy(() => import('./pages/Faq'));
+const Shipping = lazy(() => import('./pages/Shipping'));
 const SupportTicket = lazy(() => import('./pages/SupportTicket'));
 
 // Admin Pages
@@ -114,6 +116,8 @@ function App() {
  <Route path="plant-tips" element={<PlantTips />} />
  <Route path="plant-medicines" element={<PlantMedicines />} />
  <Route path="support" element={<Support />} />
+ <Route path="faq" element={<Faq />} />
+ <Route path="shipping" element={<Shipping />} />
  <Route path="terms" element={<Terms />} />
  <Route path="privacy" element={<Privacy />} />
  <Route path="security" element={<Security />} />
