@@ -51,9 +51,7 @@ const Footer = () => {
           <div className="text-start">
             <h4 className="lab mb-3">{t('academic_context')}</h4>
             <div className="border border-line bg-surface p-4">
-              <p className="text-[14px] leading-[1.5] text-muted">
-                Project Greenify V2 | BIDT #15 | Helwan National University 2026
-              </p>
+              <p className="text-[14px] leading-[1.5] text-muted">{t('pg_footer_line')}</p>
               <div className="mt-3 flex gap-2" aria-hidden="true">
                 <span className="h-2 w-2 rounded-full bg-brand" />
                 <span className="h-2 w-2 rounded-full bg-accent" />

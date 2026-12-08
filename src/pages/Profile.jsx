@@ -189,15 +189,15 @@ const Profile = () => {
           </div>
           
           <div className="flex-grow text-center md:text-left">
-            <h1 className="text-2xl md:text-3xl font-bold text-ink mb-1">{profile.full_name || 'Anonymous Plant Lover'}</h1>
+            <h1 className="text-2xl md:text-3xl font-bold text-ink mb-1">{profile.full_name || t('prf_anonymous')}</h1>
             <p className="text-ink-soft font-medium mb-4">{user?.email}</p>
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
-              <span className="px-4 py-1 bg-blue-50 text-blue-700 rounded-full text-[10px] font-bold uppercase tracking-widest border border-blue-200 ">
-                Customer
+              <span className="px-4 py-1 bg-primary-soft text-primary rounded-full text-[10px] font-bold uppercase tracking-widest border border-line">
+                {t('prf_role_customer')}
               </span>
               {user?.is_admin && (
-                <span className="px-4 py-1 bg-amber-50 text-amber-700 rounded-full text-[10px] font-bold uppercase tracking-widest border border-amber-200 ">
-                  Admin
+                <span className="px-4 py-1 bg-primary-soft text-primary rounded-full text-[10px] font-bold uppercase tracking-widest border border-line">
+                  {t('prf_role_admin')}
                 </span>
               )}
             </div>

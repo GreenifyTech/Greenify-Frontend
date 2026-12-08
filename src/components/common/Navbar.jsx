@@ -76,7 +76,7 @@ const Navbar = () => {
             <span className="wordmark">Greenify<span className="seed" aria-hidden="true" /></span>
           </Link>
 
-          <nav aria-label="Main" className="order-4 hidden w-full flex-wrap items-center gap-x-4 sm:flex lg:order-none lg:w-auto">
+          <nav aria-label={t('pg_nav_main')} className="order-4 hidden w-full flex-wrap items-center gap-x-4 sm:flex lg:order-none lg:w-auto">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
