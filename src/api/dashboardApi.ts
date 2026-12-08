@@ -31,7 +31,11 @@ export interface DashboardReports {
   window: string;
   searches: ReportBlock<{ query: string; count: number }>;
   products: ReportBlock<{ name: string; name_ar: string | null; units: number }>;
-  diagnoses: ReportBlock<{ asked: string; answer: string; at: string | null }> & { total: number };
+  questions: {
+    total: number;
+    groups: { condition: string; no_match: boolean; count: number; share: number; example: string }[];
+    reason: string | null;
+  };
 }
 
 export const dashboardApi = {
