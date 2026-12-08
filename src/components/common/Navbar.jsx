@@ -128,7 +128,7 @@ const Navbar = () => {
           </nav>
 
           <div className="ms-auto flex shrink-0 items-center justify-end gap-1">
-            <div className="hidden w-28 xl:block">{searchField('nav-search')}</div>
+            <div className="hidden w-40 xl:block">{searchField('nav-search')}</div>
 
             <Chip type="button" onClick={toggleTheme} icon={theme === 'dark' ? Sun : Moon} label={themeLabel} aria-label={themeLabel} className="hidden sm:inline-flex" />
             <Chip type="button" onClick={toggleLang} icon={Globe} label={langLabel} aria-label={t('language_toggle')} className="hidden sm:inline-flex" />
