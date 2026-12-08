@@ -6,6 +6,7 @@ import toast from 'react-hot-toast';
 import { CartContext } from '../context/CartContext';
 import { AuthContext } from '../context/AuthContext';
 import { orderApi } from '../api/orderApi';
+import { track } from '../utils/analytics';
 import { EGYPT_GOVERNORATES, governorateLabel } from '../constants/egypt';
 import { useLang } from '../context/LangContext';
 import { formatPrice } from '../utils/formatCurrency';
@@ -43,6 +44,11 @@ const Checkout = () => {
     if (!placed && cartItems.length === 0) navigate('/cart');
   }, [cartItems, placed, navigate]);
 
+  // Reaching checkout with something in the cart is the step before the order.
+  useEffect(() => {
+    if (!placed && cartItems.length > 0) track('checkout_started');
+  }, [placed, cartItems.length]);
+
   const update = (field) => (event) => setForm((prev) => ({ ...prev, [field]: event.target.value }));
 
   const submit = async (event) => {
@@ -71,6 +77,7 @@ const Checkout = () => {
         idempotency_key: attemptKey.current,
       });
       setPlaced(order);
+      track('order_placed', { orderId: order.order_id });
       // The server already emptied the cart. Refreshing it here is housekeeping,
       // and a failure must not read as a failed order.
       clearCart().catch(() => {});

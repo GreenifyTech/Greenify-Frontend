@@ -3,6 +3,7 @@ import { cartApi } from '../api/cartApi';
 import { AuthContext } from './AuthContext';
 import type { Cart } from '../types/api';
 import toast from 'react-hot-toast';
+import { track } from '../utils/analytics';
 
 interface CartContextValue {
   cartItems: Cart['items'];
@@ -59,6 +60,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     }
     try {
       await cartApi.addItem(productId, quantity);
+      track('add_to_cart', { productId });
       await fetchCart();
     } catch (error) {
       console.error('Failed to add item', error);

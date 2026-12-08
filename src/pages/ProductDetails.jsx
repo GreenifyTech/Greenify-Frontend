@@ -4,6 +4,7 @@ import { ArrowLeft, Banknote, Loader2, Minus, Plus, Sprout, Star } from 'lucide-
 import toast from 'react-hot-toast';
 
 import { productApi } from '../api/productApi';
+import { track } from '../utils/analytics';
 import { CartContext } from '../context/CartContext';
 import { AuthContext } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
@@ -54,6 +55,11 @@ const ProductDetails = () => {
     load();
     return () => { active = false; };
   }, [id]);
+
+  // One view per product, on the page that shows it.
+  useEffect(() => {
+    if (product?.id) track('product_view', { productId: product.id, categoryId: product.category_id });
+  }, [product?.id, product?.category_id]);
 
   useEffect(() => {
     let active = true;
