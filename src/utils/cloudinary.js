@@ -7,6 +7,8 @@
  * VITE_CLOUDINARY_UPLOAD_PRESET=your_unsigned_preset
  */
 
+import { downscaleImage } from './image';
+
 // Access environment variables using Vite's import.meta.env
 const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
 const UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
@@ -35,8 +37,11 @@ export const uploadImageToCloudinary = async (file) => {
     throw new Error(errorMsg);
   }
 
+  // Shrink big camera photos first: hosted uploads reject large bodies.
+  const prepared = await downscaleImage(file);
+
   const formData = new FormData();
-  formData.append('file', file);
+  formData.append('file', prepared);
   formData.append('upload_preset', UPLOAD_PRESET);
 
   try {

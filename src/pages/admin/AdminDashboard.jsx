@@ -1,262 +1,99 @@
-import React, { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
- TrendingUp, Users, ShoppingBag, DollarSign,
- ArrowUpRight, Package, Loader2, Calendar,
- Clock, CheckCircle2, AlertCircle, XCircle
-} from 'lucide-react';
-import { adminApi } from '../../api/adminApi';
+import { Banknote, Boxes, Clock, ShoppingCart, Users } from 'lucide-react';
 import toast from 'react-hot-toast';
 
-// Currency formatter
-const formatCurrency = (value) => {
- return new Intl.NumberFormat('en-US', {
- style: 'currency',
- currency: 'USD',
- minimumFractionDigits: 2,
- }).format(value || 0);
-};
-
-// Relative time formatter
-const timeAgo = (dateStr) => {
- if (!dateStr) return '';
- const diff = Date.now() - new Date(dateStr).getTime();
- const mins = Math.floor(diff / 60000);
- if (mins < 1) return 'Just now';
- if (mins < 60) return `${mins}m ago`;
- const hours = Math.floor(mins / 60);
- if (hours < 24) return `${hours}h ago`;
- const days = Math.floor(hours / 24);
- return `${days}d ago`;
-};
-
-// Status styling
-const getStatusConfig = (status) => {
- const s = status?.toLowerCase();
- switch (s) {
- case 'delivered':
- return { label: 'Delivered', icon: <CheckCircle2 size={14} />, cls: 'bg-green-100 text-green-700 ' };
- case 'confirmed':
- case 'shipped':
- return { label: s === 'confirmed' ? 'Confirmed' : 'Shipped', icon: <TrendingUp size={14} />, cls: 'bg-blue-100 text-blue-700 ' };
- case 'cancelled':
- return { label: 'Cancelled', icon: <XCircle size={14} />, cls: 'bg-red-100 text-red-700 ' };
- default:
- return { label: 'Pending', icon: <Clock size={14} />, cls: 'bg-amber-100 text-amber-700 ' };
- }
-};
-
-// Skeleton loader for stat cards
-const StatSkeleton = () => (
- <div className="bg-white rounded-2xl p-6 border border-slate-200 animate-pulse">
- <div className="flex justify-between items-start mb-4">
- <div className="w-12 h-12 rounded-xl bg-slate-100 "></div>
- </div>
- <div className="h-3 w-20 bg-slate-100 rounded mb-3"></div>
- <div className="h-8 w-28 bg-slate-100 rounded"></div>
- </div>
-);
-
-// Skeleton loader for transactions
-const TransactionSkeleton = () => (
- <div className="flex items-center gap-4 animate-pulse">
- <div className="w-10 h-10 rounded-xl bg-slate-100 flex-shrink-0"></div>
- <div className="flex-grow">
- <div className="h-3 w-32 bg-slate-100 rounded mb-2"></div>
- <div className="h-2.5 w-20 bg-slate-100 rounded"></div>
- </div>
- <div className="h-4 w-16 bg-slate-100 rounded"></div>
- </div>
-);
-
-const StatCard = ({ title, value, icon, colorClass, loading }) => {
- if (loading) return <StatSkeleton />;
- return (
- <div className="bg-white rounded-2xl p-6 border border-slate-200 hover:shadow-md transition-shadow">
- <div className="flex justify-between items-start mb-4">
- <div className={`p-3 rounded-xl ${colorClass}`}>
- {React.cloneElement(icon, { size: 20 })}
- </div>
- </div>
- <p className="text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-1">{title}</p>
- <p className="text-2xl md:text-3xl font-serif font-bold tracking-tight">{value}</p>
- </div>
- );
-};
+import { adminApi } from '../../api/adminApi';
+import { useLang } from '../../context/LangContext';
+import { formatPrice } from '../../utils/formatCurrency';
 
 const AdminDashboard = () => {
- const [stats, setStats] = useState(null);
- const [recentOrders, setRecentOrders] = useState([]);
- const [loadingStats, setLoadingStats] = useState(true);
- const [loadingOrders, setLoadingOrders] = useState(true);
+  const { t, lang } = useLang();
+  const [stats, setStats] = useState(null);
+  const [orders, setOrders] = useState([]);
+  const [loading, setLoading] = useState(true);
 
- useEffect(() => {
- fetchStats();
- fetchRecentOrders();
- }, []);
+  useEffect(() => {
+    let alive = true;
+    Promise.all([adminApi.getStats(), adminApi.getOrders({ page: 1, page_size: 5 })])
+      .then(([statsData, ordersData]) => {
+        if (!alive) return;
+        setStats(statsData);
+        const list = Array.isArray(ordersData) ? ordersData : ordersData.items || [];
+        setOrders(list.slice(0, 5));
+      })
+      .catch(() => toast.error(t('admin_load_failed')))
+      .finally(() => {
+        if (alive) setLoading(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [t]);
 
- const fetchStats = async () => {
- try {
- const data = await adminApi.getStats();
- setStats(data);
- } catch (error) {
- console.error('Failed to fetch stats', error);
- toast.error('Could not load dashboard stats');
- } finally {
- setLoadingStats(false);
- }
- };
+  if (loading) {
+    return (
+      <div>
+        <div className="skeleton h-8 w-52 rounded-lg" aria-hidden="true" />
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <div key={i} className="skeleton h-24 rounded-2xl" aria-hidden="true" />
+          ))}
+        </div>
+      </div>
+    );
+  }
 
- const fetchRecentOrders = async () => {
- try {
- const data = await adminApi.getOrders({ page: 1, page_size: 5 });
- // data could be an array or paginated object
- const orders = Array.isArray(data) ? data : (data.items || data);
- setRecentOrders(orders.slice(0, 5));
- } catch (error) {
- console.error('Failed to fetch recent orders', error);
- } finally {
- setLoadingOrders(false);
- }
- };
+  const cards = [
+    { key: 'orders', label: t('admin_total_orders'), value: stats?.total_orders ?? 0, Icon: ShoppingCart },
+    { key: 'revenue', label: t('admin_total_revenue'), value: formatPrice(stats?.total_revenue ?? 0, lang), Icon: Banknote },
+    { key: 'users', label: t('admin_customers'), value: stats?.total_users ?? 0, Icon: Users },
+    { key: 'products', label: t('admin_live_products'), value: stats?.total_products ?? 0, Icon: Boxes },
+    { key: 'pending', label: t('admin_pending_orders'), value: stats?.pending_orders ?? 0, Icon: Clock },
+  ];
 
- // Compute health metrics from real stats
- const totalProducts = stats?.total_products || 0;
- const inStockPercent = totalProducts > 0 ? Math.min(Math.round((totalProducts / (totalProducts + 5)) * 100), 100) : 0;
+  return (
+    <div>
+      <header className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-3xl font-bold">{t('admin_dashboard')}</h1>
+          <p className="mt-1 text-sm text-ink-soft">{t('admin_dashboard_sub')}</p>
+        </div>
+        <Link to="/admin/orders" className="text-sm font-semibold text-primary hover:underline">
+          {t('admin_orders')}
+        </Link>
+      </header>
 
- return (
- <div className="w-full bg-white text-slate-900 transition-colors duration-300">
- {/* Header */}
- <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
- <div>
- <h1 className="text-xl md:text-3xl font-serif font-bold mb-1">Systems Overview</h1>
- <p className="text-slate-500 text-[10px] md:text-sm">Real-time performance analytics for Greenify ecosystem.</p>
- </div>
- <div className="flex items-center gap-2 bg-slate-50 px-4 py-2 rounded-xl border border-slate-200 text-sm">
- <Calendar size={16} className="text-primary-600" />
- <span className="font-bold text-slate-600 text-xs uppercase tracking-widest">Live Data</span>
- </div>
- </div>
+      <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {cards.map(({ key, label, value, Icon }) => (
+          <div key={key} className="rounded-2xl border border-line bg-surface p-4">
+            <div className="flex items-center gap-2 text-ink-soft">
+              <Icon size={16} aria-hidden="true" />
+              <span className="text-xs font-semibold">{label}</span>
+            </div>
+            <p className={`mt-2 font-display text-2xl font-bold ${key === 'revenue' ? 'text-clay' : ''}`}>{value}</p>
+          </div>
+        ))}
+      </div>
 
- {/* STAT CARDS — Real data from /api/admin/stats/ */}
- <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6 md:mb-8">
- <StatCard
- title="Gross Revenue"
- value={formatCurrency(stats?.total_revenue ?? stats?.total_sales)}
- icon={<DollarSign />}
- colorClass="bg-green-100 text-green-700 "
- loading={loadingStats}
- />
- <StatCard
- title="Total Orders"
- value={stats?.total_orders ?? 0}
- icon={<ShoppingBag />}
- colorClass="bg-blue-100 text-blue-700 "
- loading={loadingStats}
- />
- <StatCard
- title="Active Users"
- value={stats?.total_users ?? 0}
- icon={<Users />}
- colorClass="bg-purple-100 text-purple-700 "
- loading={loadingStats}
- />
- <StatCard
- title="Inventory"
- value={stats?.total_products ?? 0}
- icon={<Package />}
- colorClass="bg-amber-100 text-amber-700 "
- loading={loadingStats}
- />
- </div>
-
- {/* Bottom Grid: Transactions + Health */}
- <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-
- {/* LIVE TRANSACTIONS — Real data from /api/admin/orders/ */}
- <div className="bg-white rounded-2xl p-4 md:p-6 border border-slate-200 ">
- <div className="flex justify-between items-center mb-6">
- <h3 className="text-lg font-bold">Recent Orders</h3>
- <Link to="/admin/orders" className="text-[11px] font-bold uppercase tracking-widest text-primary-600 hover:underline cursor-pointer">
- View All
- </Link>
- </div>
-
- <div className="space-y-4">
- {loadingOrders ? (
- [1, 2, 3, 4, 5].map(i => <TransactionSkeleton key={i} />)
- ) : recentOrders.length === 0 ? (
- <div className="text-center py-8">
- <ShoppingBag size={32} className="mx-auto text-slate-300 mb-2" />
- <p className="text-sm text-slate-400">No orders yet</p>
- </div>
- ) : (
- recentOrders.map((order) => {
- const statusConfig = getStatusConfig(order.status);
- return (
- <div key={order.id} className="flex items-center gap-4">
- <div className="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center text-primary-600 flex-shrink-0 border border-slate-100 ">
- <ShoppingBag size={18} />
- </div>
- <div className="flex-grow min-w-0">
- <p className="text-sm font-bold truncate">Order #{order.id}</p>
- <div className="flex items-center gap-2">
- <span className={`inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full ${statusConfig.cls}`}>
- {statusConfig.icon} {statusConfig.label}
- </span>
- <span className="text-[10px] text-slate-400 font-medium">{timeAgo(order.created_at)}</span>
- </div>
- </div>
- <div className="text-right flex-shrink-0">
- <p className="text-sm font-bold text-green-600 ">
- {formatCurrency(order.total_amount)}
- </p>
- </div>
- </div>
- );
- })
- )}
- </div>
- </div>
-
- {/* SYSTEM HEALTH — uses real inventory count */}
- <div className="bg-slate-900 rounded-2xl p-4 md:p-6 text-white border border-slate-800 relative overflow-hidden">
- <h3 className="text-lg font-bold mb-6 text-primary-400">System Health</h3>
- <div className="space-y-6">
- <div>
- <div className="flex justify-between text-[11px] font-bold uppercase tracking-widest mb-2 opacity-80">
- <span>Stock Availability</span>
- <span>{inStockPercent}%</span>
- </div>
- <div className="h-2 bg-slate-800 rounded-full overflow-hidden">
- <div className="h-full bg-primary-500 rounded-full transition-all duration-1000" style={{ width: `${inStockPercent}%` }}></div>
- </div>
- </div>
- <div>
- <div className="flex justify-between text-[11px] font-bold uppercase tracking-widest mb-2 opacity-80">
- <span>Orders Fulfilled</span>
- <span>{stats?.total_orders ?? 0}</span>
- </div>
- <div className="h-2 bg-slate-800 rounded-full overflow-hidden">
- <div className="h-full bg-blue-500 rounded-full transition-all duration-1000" style={{ width: `${Math.min((stats?.total_orders || 0) * 5, 100)}%` }}></div>
- </div>
- </div>
- <div>
- <div className="flex justify-between text-[11px] font-bold uppercase tracking-widest mb-2 opacity-80">
- <span>User Acquisition</span>
- <span>{stats?.total_users ?? 0} users</span>
- </div>
- <div className="h-2 bg-slate-800 rounded-full overflow-hidden">
- <div className="h-full bg-amber-500 rounded-full transition-all duration-1000" style={{ width: `${Math.min((stats?.total_users || 0) * 10, 100)}%` }}></div>
- </div>
- </div>
- </div>
- {/* Decorative glow */}
- <div className="absolute -bottom-16 -right-16 w-64 h-64 bg-primary-600/10 rounded-full blur-[60px] pointer-events-none"></div>
- </div>
- </div>
- </div>
- );
+      <section className="mt-6 rounded-2xl border border-line bg-surface p-5">
+        <h2 className="text-base font-bold">{t('admin_recent_orders')}</h2>
+        {orders.length === 0 ? (
+          <p className="mt-3 text-sm text-ink-soft">{t('seller_no_orders')}</p>
+        ) : (
+          <ul className="mt-3 divide-y divide-line">
+            {orders.map((order) => (
+              <li key={order.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
+                <span className="font-semibold">{t('order_number', { id: order.id })}</span>
+                <span className="text-xs text-ink-soft">{t(`status_${order.status}`)}</span>
+                <span className="font-semibold">{formatPrice(order.total_amount, lang)}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </div>
+  );
 };
 
 export default AdminDashboard;

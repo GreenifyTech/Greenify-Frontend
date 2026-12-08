@@ -1,444 +1,495 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Plus, Edit, Trash2, Loader2, Image, Search, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Eye, EyeOff, ImagePlus, Loader2, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
+import toast from 'react-hot-toast';
+
 import { adminApi } from '../../api/adminApi';
 import { productApi } from '../../api/productApi';
-import toast from 'react-hot-toast';
+import { useLang } from '../../context/LangContext';
+import { formatPrice } from '../../utils/formatCurrency';
 import { uploadImageToCloudinary } from '../../utils/cloudinary';
 
-const initialFormState = { 
- name: "", 
- description: "", 
- price: "", 
- stock: "", 
- category_id: "1", 
- is_featured: false, 
- image_url: "",
- product_type: "PLANT",
- discount_price: ""
+const emptyForm = {
+  name: '',
+  description: '',
+  price: '',
+  stock: '',
+  category_id: '',
+  is_featured: false,
+  image_url: '',
+  product_type: 'PLANT',
 };
 
+const field =
+  'w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink outline-none transition-colors focus:border-primary';
+const label = 'mb-1 block text-xs font-semibold text-ink-soft';
+
 const AdminProducts = () => {
- const [products, setProducts] = useState([]);
- const [categories, setCategories] = useState([]);
- const [loading, setLoading] = useState(true);
- const [isSubmitting, setIsSubmitting] = useState(false);
- const [imageFile, setImageFile] = useState(null);
- const [isUploading, setIsUploading] = useState(false);
- 
- const dialogRef = useRef(null);
- const [editingProduct, setEditingProduct] = useState(null);
- const [formData, setFormData] = useState(initialFormState);
+  const { t, tCount, lang } = useLang();
+  const [products, setProducts] = useState([]);
+  const [categories, setCategories] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [query, setQuery] = useState('');
+  const [open, setOpen] = useState(false);
+  const [editing, setEditing] = useState(null);
+  const [form, setForm] = useState(emptyForm);
+  const [imageFile, setImageFile] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [busyId, setBusyId] = useState(null);
+  const fileRef = useRef(null);
 
- useEffect(() => {
- fetchData();
- }, []);
+  useEffect(() => {
+    let alive = true;
+    Promise.all([productApi.getAllProducts(), productApi.getCategories()])
+      .then(([productData, categoryData]) => {
+        if (!alive) return;
+        setProducts(productData?.items || productData || []);
+        setCategories(categoryData || []);
+      })
+      .catch(() => toast.error(t('adm_load_failed')))
+      .finally(() => {
+        if (alive) setLoading(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [t]);
 
- const fetchData = async () => {
- try {
- const [prodData, catData] = await Promise.all([
- productApi.getAllProducts(),
- productApi.getCategories()
- ]);
- setProducts(prodData.items || prodData);
- setCategories(catData);
- } catch (error) {
- console.error("Failed to fetch products", error);
- toast.error("Could not load products");
- } finally {
- setLoading(false);
- }
- };
+  const reload = async () => {
+    const data = await productApi.getAllProducts();
+    setProducts(data?.items || data || []);
+  };
 
- const openModal = (product = null) => {
- if (product) {
- setEditingProduct(product);
- setFormData({
- name: product.name || "",
- description: product.description || "",
- price: String(product.price || ""),
- stock: String(product.stock || ""),
- category_id: String(product.category_id || "1"),
- image_url: product.image_url || "",
- product_type: product.product_type || "PLANT",
- is_featured: Boolean(product.is_featured)
- });
- } else {
- setEditingProduct(null);
- setFormData(initialFormState);
- }
- setImageFile(null);
- dialogRef.current.showModal();
- };
+  const categoryName = (id) => {
+    const found = categories.find((c) => c.id === id);
+    if (!found) return '—';
+    return lang === 'ar' ? found.name_ar || found.name : found.name;
+  };
 
- const closeModal = () => {
- dialogRef.current.close();
- };
+  const shown = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    if (!needle) return products;
+    return products.filter((product) => `${product.name} ${product.name_ar || ''}`.toLowerCase().includes(needle));
+  }, [products, query]);
 
- const handleChange = (e) => {
- const { name, value, type, checked } = e.target;
- setFormData(prev => ({ 
- ...prev, 
- [name]: type === 'checkbox' ? checked : value
- }));
- };
+  const openCreate = () => {
+    setEditing(null);
+    setForm({ ...emptyForm, category_id: String(categories[0]?.id || '') });
+    setImageFile(null);
+    setOpen(true);
+  };
 
- const handleSubmit = async (e) => {
- e.preventDefault();
- setIsSubmitting(true);
- 
- let currentImageUrl = formData.image_url;
+  const openEdit = (product) => {
+    setEditing(product);
+    setForm({
+      name: product.name || '',
+      description: product.description || '',
+      price: String(product.price ?? ''),
+      stock: String(product.stock ?? ''),
+      category_id: String(product.category_id ?? ''),
+      is_featured: Boolean(product.is_featured),
+      image_url: product.image_url || '',
+      product_type: product.product_type || 'PLANT',
+    });
+    setImageFile(null);
+    setOpen(true);
+  };
 
- if (imageFile) {
- setIsUploading(true);
- const toastId = toast.loading("Uploading image to Cloudinary...");
- try {
- currentImageUrl = await uploadImageToCloudinary(imageFile);
- setFormData(prev => ({ ...prev, image_url: currentImageUrl }));
- toast.success("Image uploaded successfully!", { id: toastId });
- } catch (error) {
- toast.error("Image upload failed. Using existing URL if available.", { id: toastId });
- setIsSubmitting(false);
- setIsUploading(false);
- return;
- } finally {
- setIsUploading(false);
- }
- }
+  const submit = async (event) => {
+    event.preventDefault();
+    setBusy(true);
+    try {
+      let imageUrl = form.image_url;
+      if (imageFile) {
+        toast.loading(t('adm_uploading'), { id: 'upload' });
+        imageUrl = await uploadImageToCloudinary(imageFile);
+        toast.dismiss('upload');
+      }
 
- try {
- // Construct the final JSON payload with strict casting (used as source)
- const payload = {
- name: formData.name,
- description: formData.description,
- price: Number(formData.price),
- stock: Number(formData.stock),
- category_id: Number(formData.category_id),
- is_featured: formData.is_featured,
- image_url: currentImageUrl || formData.image_url,
- product_type: formData.product_type
- };
+      const body = new FormData();
+      body.append('name', form.name.trim());
+      body.append('description', form.description);
+      body.append('price', Number(form.price));
+      body.append('stock', Number(form.stock));
+      body.append('category_id', Number(form.category_id));
+      body.append('is_featured', form.is_featured ? 'true' : 'false');
+      body.append('product_type', form.product_type);
+      if (imageUrl) body.append('image_url', imageUrl);
 
- console.log("🚀 SOURCE PAYLOAD:", payload);
+      if (editing) {
+        await adminApi.updateProduct(editing.id, body);
+      } else {
+        await adminApi.createProduct(body);
+      }
+      await reload();
+      toast.success(t('adm_product_saved'));
+      setOpen(false);
+    } catch (error) {
+      toast.error(error?.response?.data?.detail || t('adm_save_failed'));
+    } finally {
+      toast.dismiss('upload');
+      setBusy(false);
+    }
+  };
 
- // Wrap in FormData for multipart/form-data support (Backend Requirement)
- const formDataToSend = new FormData();
- formDataToSend.append('name', payload.name);
- formDataToSend.append('description', payload.description || "");
- formDataToSend.append('price', payload.price);
- formDataToSend.append('stock', payload.stock);
- formDataToSend.append('category_id', payload.category_id);
- formDataToSend.append('is_featured', payload.is_featured ? 'true' : 'false');
- formDataToSend.append('product_type', payload.product_type);
- 
- if (payload.image_url) {
- formDataToSend.append('image_url', payload.image_url);
- }
+  const toggleListed = async (product) => {
+    const next = product.is_active === false;
+    setBusyId(product.id);
+    try {
+      await adminApi.setProductActive(product.id, next);
+      setProducts((current) =>
+        current.map((row) => (row.id === product.id ? { ...row, is_active: next } : row)),
+      );
+      toast.success(t('adm_product_saved'));
+    } catch (error) {
+      toast.error(error?.response?.data?.detail || t('adm_save_failed'));
+    } finally {
+      setBusyId(null);
+    }
+  };
 
- console.log("🚀 FINAL FORM-DATA SENT TO BACKEND");
+  const remove = async (product) => {
+    if (!window.confirm(t('adm_remove_confirm'))) return;
+    try {
+      await adminApi.deleteProduct(product.id);
+      await reload();
+      toast.success(t('adm_product_removed'));
+    } catch {
+      toast.error(t('adm_save_failed'));
+    }
+  };
 
- if (editingProduct) {
- await adminApi.updateProduct(editingProduct.id, formDataToSend);
- toast.success("Product updated!");
- } else {
- await adminApi.createProduct(formDataToSend);
- toast.success("Product created!");
- }
- fetchData();
- closeModal();
- } catch (error) {
- console.error("Save failed", error);
- toast.error("Failed to save product");
- } finally {
- setIsSubmitting(false);
- }
- };
+  const stockChip = (stock) => {
+    if (!stock || stock <= 0) {
+      return <span className="rounded-full bg-clay-soft px-2.5 py-1 text-xs font-semibold text-clay">{t('adm_stock_out')}</span>;
+    }
+    if (stock <= 5) {
+      return (
+        <span className="rounded-full bg-wheat px-2.5 py-1 text-xs font-semibold text-on-wheat">
+          {t('adm_stock_low', { count: stock })}
+        </span>
+      );
+    }
+    return <span className="text-sm text-ink-soft">{t('adm_stock_ok', { count: stock })}</span>;
+  };
 
- const handleDelete = async (id) => {
- if (!window.confirm("Are you sure you want to delete this product?")) return;
- try {
- await adminApi.deleteProduct(id);
- toast.success("Product deleted");
- fetchData();
- } catch (error) {
- toast.error("Failed to delete product");
- }
- };
+  if (loading) {
+    return (
+      <div>
+        <div className="skeleton h-8 w-48 rounded-lg" aria-hidden="true" />
+        <div className="skeleton mt-6 h-72 rounded-2xl" aria-hidden="true" />
+      </div>
+    );
+  }
 
- if (loading) {
- return (
- <div className="flex-grow flex flex-col items-center justify-center py-16 md:py-32 bg-white ">
- <Loader2 size={48} className="animate-spin text-primary-600 mb-4" />
- <p className="text-slate-400 font-bold uppercase tracking-widest text-[10px]">Loading inventory...</p>
- </div>
- );
- }
+  return (
+    <div>
+      <header className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-3xl font-bold">{t('admin_products')}</h1>
+          <p className="mt-1 text-sm text-ink-soft">{t('adm_products_sub')}</p>
+        </div>
+        <button
+          type="button"
+          onClick={openCreate}
+          className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90"
+        >
+          <Plus size={16} aria-hidden="true" />
+          {t('adm_new_product')}
+        </button>
+      </header>
 
- return (
- <div className="w-full flex-grow bg-white transition-colors duration-300">
- <div className="flex flex-wrap items-center justify-between gap-6 mb-8 md:mb-12">
- <div>
- <h1 className="text-xl md:text-3xl lg:text-4xl font-serif font-bold text-slate-900 mb-2">Product Inventory</h1>
- <p className="text-slate-500 text-xs md:text-medium">Manage your botanical catalog and stock levels.</p>
- </div>
- <button 
- onClick={() => openModal()}
- className="bg-primary-700 text-white px-6 py-3.5 md:px-8 md:py-4 rounded-2xl font-bold flex items-center gap-3 hover:bg-primary-800 transition-all shadow-xl shadow-primary-900/20 active:scale-95 cursor-pointer"
- >
- <Plus size={20} md:size={22} /> Add New Product
- </button>
- </div>
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <div className="relative w-full max-w-xs">
+          <Search size={16} className="pointer-events-none absolute top-1/2 -translate-y-1/2 text-ink-soft start-3" aria-hidden="true" />
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder={t('adm_search_products')}
+            aria-label={t('adm_search_products')}
+            className={`${field} ps-9`}
+          />
+        </div>
+        <span className="text-xs font-semibold text-ink-soft">{tCount('adm_products_count', shown.length)}</span>
+      </div>
 
- {/* TABLE */}
- <div className="bg-white rounded-[2.5rem] shadow-sm border border-slate-100 overflow-hidden transition-all">
- <div className="overflow-x-auto">
- <table className="w-full text-left border-collapse">
- <thead>
- <tr className="bg-slate-50/50 border-b border-slate-100 ">
- <th className="px-4 py-4 md:px-8 md:py-6 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Botanical Specimen</th>
- <th className="px-4 py-4 md:px-8 md:py-6 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Taxonomy</th>
- <th className="px-4 py-4 md:px-8 md:py-6 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Valuation</th>
- <th className="px-4 py-4 md:px-8 md:py-6 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Inventory Status</th>
- <th className="px-4 py-4 md:px-8 md:py-6 text-[10px] font-bold text-slate-400 uppercase tracking-widest text-right">Actions</th>
- </tr>
- </thead>
- <tbody className="divide-y divide-slate-50 ">
- {products.map((product) => (
- <tr key={product.id} className="hover:bg-slate-50/50 transition-colors group">
- <td className="px-4 py-4 md:px-8 md:py-6">
- <div className="flex items-center gap-3 md:gap-5">
- <div className="w-12 h-12 md:w-16 md:h-16 rounded-xl md:rounded-2xl overflow-hidden bg-slate-100 border border-slate-100 flex-shrink-0">
- <img src={product.image_url || 'https://via.placeholder.com/150'} alt="" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
- </div>
- <div className="min-w-0">
- <p className="font-bold text-slate-900 truncate text-sm md:text-lg tracking-tight">{product.name}</p>
- <p className="text-[10px] text-slate-400 line-clamp-1 max-w-[120px] md:max-w-[250px] font-medium">{product.description}</p>
- </div>
- </div>
- </td>
- <td className="px-4 py-4 md:px-8 md:py-6">
- <span className="text-[10px] font-bold bg-primary-50 text-primary-700 px-3 py-1.5 md:px-4 md:py-2 rounded-full border border-primary-100 uppercase tracking-widest">
- {product.category?.name || 'Uncategorized'}
- </span>
- </td>
- <td className="px-4 py-4 md:px-8 md:py-6 font-serif font-bold text-slate-900 text-sm md:text-lg">${parseFloat(product.price).toFixed(2)}</td>
- <td className="px-4 py-4 md:px-8 md:py-6">
- <span className={`text-[10px] md:text-xs font-bold uppercase tracking-widest ${product.stock < 10 ? 'text-red-600 ' : 'text-slate-600 '}`}>
- {product.stock} <span className="opacity-50">Available</span>
- </span>
- </td>
- <td className="px-4 py-4 md:px-8 md:py-6 text-right">
- <div className="flex justify-end gap-2 md:gap-3 transition-opacity">
- <button 
- onClick={() => openModal(product)}
- className="p-2 md:p-3 text-slate-400 hover:text-primary-600 hover:bg-white rounded-lg md:rounded-xl transition-all shadow-sm border border-transparent hover:border-slate-100 cursor-pointer"
- >
- <Edit size={16} md:size={18} />
- </button>
- <button 
- onClick={() => handleDelete(product.id)}
- className="p-2 md:p-3 text-slate-400 hover:text-red-600 hover:bg-white rounded-lg md:rounded-xl transition-all shadow-sm border border-transparent hover:border-slate-100 cursor-pointer"
- >
- <Trash2 size={16} md:size={18} />
- </button>
- </div>
- </td>
- </tr>
- ))}
- </tbody>
- </table>
- </div>
- </div>
+      <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-surface">
+        {shown.length === 0 ? (
+          <p className="p-8 text-center text-sm text-ink-soft">{t('adm_no_products')}</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-line text-xs font-semibold text-ink-soft">
+                  <th className="px-4 py-3 text-start">{t('adm_col_product')}</th>
+                  <th className="px-4 py-3 text-start">{t('adm_col_category')}</th>
+                  <th className="px-4 py-3 text-end">{t('adm_col_price')}</th>
+                  <th className="px-4 py-3 text-end">{t('adm_col_stock')}</th>
+                  <th className="px-4 py-3 text-start">{t('adm_col_status')}</th>
+                  <th className="px-4 py-3 text-end">{t('adm_col_actions')}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {shown.map((product) => (
+                  <tr key={product.id} className="align-middle">
+                    <td className="px-4 py-3">
+                      <div className="flex items-center gap-3">
+                        {product.image_url ? (
+                          <img
+                            src={product.image_url}
+                            alt=""
+                            className="h-10 w-10 shrink-0 rounded-lg border border-line object-cover"
+                          />
+                        ) : (
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line bg-surface-2 text-ink-soft">
+                            <ImagePlus size={16} aria-hidden="true" />
+                          </span>
+                        )}
+                        <span className="min-w-0 font-semibold" dir="auto">
+                          <bdi>{product.name}</bdi>
+                        </span>
+                      </div>
+                    </td>
+                    <td className="px-4 py-3 text-ink-soft" dir="auto">
+                      <bdi>{categoryName(product.category_id)}</bdi>
+                    </td>
+                    <td className="px-4 py-3 text-end font-semibold tabular-nums">{formatPrice(product.price, lang)}</td>
+                    <td className="px-4 py-3 text-end">
+                      <span className="inline-flex justify-end tabular-nums">{stockChip(product.stock)}</span>
+                    </td>
+                    <td className="px-4 py-3">
+                      <span
+                        className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
+                          product.is_active === false ? 'bg-surface-2 text-ink-soft' : 'bg-primary-soft text-primary'
+                        }`}
+                      >
+                        {product.is_active === false ? t('adm_inactive') : t('adm_active')}
+                      </span>
+                    </td>
+                    <td className="px-4 py-3">
+                      <div className="flex justify-end gap-1">
+                        <button
+                          type="button"
+                          onClick={() => openEdit(product)}
+                          aria-label={t('adm_edit')}
+                          className="rounded-lg p-2 text-ink-soft transition-colors hover:bg-surface-2 hover:text-primary"
+                        >
+                          <Pencil size={16} aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          disabled={busyId === product.id}
+                          onClick={() => toggleListed(product)}
+                          aria-label={product.is_active === false ? t('adm_active') : t('adm_inactive')}
+                          title={product.is_active === false ? t('adm_active') : t('adm_inactive')}
+                          className="rounded-lg p-2 text-ink-soft transition-colors hover:bg-surface-2 hover:text-primary disabled:opacity-40"
+                        >
+                          {product.is_active === false ? <Eye size={16} aria-hidden="true" /> : <EyeOff size={16} aria-hidden="true" />}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => remove(product)}
+                          aria-label={t('adm_remove_product')}
+                          className="rounded-lg p-2 text-ink-soft transition-colors hover:bg-clay-soft hover:text-clay"
+                        >
+                          <Trash2 size={16} aria-hidden="true" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
 
- {/* MODAL DIALOG */}
- <dialog 
- ref={dialogRef}
- className="fixed inset-0 m-auto w-[95%] md:w-full md:max-w-2xl bg-white rounded-[2.5rem] shadow-2xl p-0 overflow-hidden outline-none transition-all backdrop:bg-slate-950/40 backdrop:backdrop-blur-sm"
- onClick={(e) => e.target === dialogRef.current && closeModal()}
- >
- <div className="flex flex-col max-h-[90dvh]">
- <div className="flex justify-between items-center p-6 md:p-8 border-b border-slate-100 ">
- <div>
- <h2 className="text-xl md:text-2xl lg:text-3xl font-serif font-bold text-slate-900 ">
- {editingProduct ? 'Modify Specimen' : 'Add New Specimen'}
- </h2>
- <p className="text-slate-400 text-[10px] font-bold uppercase tracking-widest mt-1">Catalog Entry Management</p>
- </div>
- <button onClick={closeModal} className="p-2 md:p-3 text-slate-400 hover:text-slate-900 hover:bg-slate-50 rounded-xl md:rounded-2xl transition-all cursor-pointer">
- <X size={20} md:size={24} />
- </button>
- </div>
+      {open && (
+        <div className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4">
+          <button
+            type="button"
+            aria-label={t('adm_cancel')}
+            onClick={() => setOpen(false)}
+            className="absolute inset-0 bg-black/40"
+          />
+          <form
+            onSubmit={submit}
+            className="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-line bg-surface p-5 sm:rounded-2xl"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <h2 className="text-xl font-bold">{editing ? t('adm_edit_product') : t('adm_new_product')}</h2>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label={t('adm_cancel')}
+                className="rounded-lg p-1.5 text-ink-soft hover:bg-surface-2"
+              >
+                <X size={18} aria-hidden="true" />
+              </button>
+            </div>
 
- <form onSubmit={handleSubmit} className="p-6 md:p-8 space-y-6 md:space-y-8 overflow-y-auto">
- <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
- <div className="md:col-span-2">
- <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 ml-1">Product Name</label>
- <input
- type="text"
- name="name"
- value={formData.name}
- onChange={handleChange}
- required
- className="w-full px-5 py-4 bg-slate-50 border-2 border-slate-50 rounded-2xl focus:border-primary-400 outline-none transition-all font-bold"
- />
- </div>
- 
- <div>
- <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 ml-1">Taxonomy (Category)</label>
- <select
- name="category_id"
- value={formData.category_id}
- onChange={handleChange}
- required
- className="w-full px-5 py-4 bg-slate-50 border-2 border-slate-50 rounded-2xl focus:border-primary-400 outline-none transition-all font-bold appearance-none cursor-pointer"
- >
- {categories.length > 0 ? (
- categories.map(cat => (
- <option key={cat.id} value={String(cat.id)}>{cat.name}</option>
- ))
- ) : (
- <option value="1">Plant</option>
- )}
- </select>
- </div>
+            <div className="mt-4 space-y-3">
+              <div>
+                <label className={label} htmlFor="p-name">
+                  {t('adm_form_name')}
+                </label>
+                <input
+                  id="p-name"
+                  required
+                  value={form.name}
+                  onChange={(event) => setForm({ ...form, name: event.target.value })}
+                  className={field}
+                  dir="auto"
+                />
+              </div>
 
- <div>
- <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 ml-1">Price ($)</label>
- <input
- type="number"
- step="0.01"
- name="price"
- value={formData.price}
- onChange={handleChange}
- required
- className="w-full px-5 py-4 bg-slate-50 border-2 border-slate-50 rounded-2xl focus:border-primary-400 outline-none transition-all font-bold"
- />
- </div>
+              <div>
+                <label className={label} htmlFor="p-desc">
+                  {t('adm_form_desc')}
+                </label>
+                <textarea
+                  id="p-desc"
+                  rows={3}
+                  value={form.description}
+                  onChange={(event) => setForm({ ...form, description: event.target.value })}
+                  className={`${field} resize-y`}
+                  dir="auto"
+                />
+              </div>
 
- <div>
- <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 ml-1">Product Type</label>
- <select
- name="product_type"
- value={formData.product_type}
- onChange={handleChange}
- required
- className="w-full px-5 py-4 bg-slate-50 border-2 border-slate-50 rounded-2xl focus:border-primary-400 outline-none transition-all font-bold appearance-none cursor-pointer"
- >
- <option value="PLANT">PLANT</option>
- <option value="BOUQUET">BOUQUET</option>
- <option value="MEDICINE">MEDICINE</option>
- <option value="TOOL">TOOL</option>
- </select>
- </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className={label} htmlFor="p-price">
+                    {t('adm_form_price')}
+                  </label>
+                  <input
+                    id="p-price"
+                    required
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value={form.price}
+                    onChange={(event) => setForm({ ...form, price: event.target.value })}
+                    className={field}
+                  />
+                </div>
+                <div>
+                  <label className={label} htmlFor="p-stock">
+                    {t('adm_form_stock')}
+                  </label>
+                  <input
+                    id="p-stock"
+                    required
+                    type="number"
+                    min="0"
+                    step="1"
+                    value={form.stock}
+                    onChange={(event) => setForm({ ...form, stock: event.target.value })}
+                    className={field}
+                  />
+                </div>
+              </div>
 
- <div>
- <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 ml-1">Inventory Levels</label>
- <input
- type="number"
- name="stock"
- value={formData.stock}
- onChange={handleChange}
- required
- className="w-full px-5 py-4 bg-slate-50 border-2 border-slate-50 rounded-2xl focus:border-primary-400 outline-none transition-all font-bold"
- />
- </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className={label} htmlFor="p-cat">
+                    {t('adm_form_category')}
+                  </label>
+                  <select
+                    id="p-cat"
+                    required
+                    value={form.category_id}
+                    onChange={(event) => setForm({ ...form, category_id: event.target.value })}
+                    className={field}
+                  >
+                    <option value="" disabled>
+                      {t('adm_form_category')}
+                    </option>
+                    {categories.map((category) => (
+                      <option key={category.id} value={category.id}>
+                        {lang === 'ar' ? category.name_ar || category.name : category.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className={label} htmlFor="p-type">
+                    {t('adm_form_type')}
+                  </label>
+                  <select
+                    id="p-type"
+                    value={form.product_type}
+                    onChange={(event) => setForm({ ...form, product_type: event.target.value })}
+                    className={field}
+                  >
+                    <option value="PLANT">{t('adm_type_plant')}</option>
+                    <option value="SEED">{t('adm_type_seed')}</option>
+                    <option value="TOOL">{t('adm_type_tool')}</option>
+                  </select>
+                </div>
+              </div>
 
- <div>
- <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 ml-1">Discount Price ($)</label>
- <input
- type="number"
- step="0.01"
- name="discount_price"
- value={formData.discount_price}
- onChange={handleChange}
- placeholder="Optional"
- className="w-full px-5 py-4 bg-slate-50 border-2 border-slate-50 rounded-2xl focus:border-primary-400 outline-none transition-all font-bold"
- />
- </div>
+              <div>
+                <span className={label}>{t('adm_form_image')}</span>
+                <div className="flex items-center gap-3">
+                  {form.image_url || imageFile ? (
+                    <img
+                      src={imageFile ? URL.createObjectURL(imageFile) : form.image_url}
+                      alt=""
+                      className="h-12 w-12 rounded-lg border border-line object-cover"
+                    />
+                  ) : null}
+                  <button
+                    type="button"
+                    onClick={() => fileRef.current?.click()}
+                    className="inline-flex items-center gap-2 rounded-xl border border-line px-3 py-2 text-sm font-semibold hover:border-primary hover:text-primary"
+                  >
+                    <ImagePlus size={16} aria-hidden="true" />
+                    {t('adm_pick_image')}
+                  </button>
+                  <input
+                    ref={fileRef}
+                    type="file"
+                    accept="image/*"
+                    className="sr-only"
+                    onChange={(event) => setImageFile(event.target.files?.[0] || null)}
+                  />
+                </div>
+              </div>
 
- <div className="flex items-center gap-3 pt-6">
- <input
- type="checkbox"
- id="is_featured"
- name="is_featured"
- checked={formData.is_featured}
- onChange={handleChange}
- className="w-6 h-6 rounded-lg text-primary-600 focus:ring-primary-500 border-slate-200 bg-slate-50 cursor-pointer"
- />
- <label htmlFor="is_featured" className="text-sm font-bold text-slate-700 cursor-pointer">
- Featured Specimen (Promote to Home)
- </label>
- </div>
+              <label className="flex items-center gap-2 text-sm text-ink">
+                <input
+                  type="checkbox"
+                  checked={form.is_featured}
+                  onChange={(event) => setForm({ ...form, is_featured: event.target.checked })}
+                  className="h-4 w-4 rounded border-line accent-primary"
+                />
+                {t('adm_form_featured')}
+              </label>
+            </div>
 
- <div className="md:col-span-2">
- <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 ml-1">Visual Asset</label>
- <div className="flex flex-col gap-4">
- <div className="flex items-center gap-4">
- <label className="flex-1 flex items-center justify-center gap-3 px-5 py-4 border-2 border-dashed border-slate-200 rounded-2xl hover:border-primary-400 cursor-pointer transition-all bg-slate-50/50 group">
- <Image size={20} className="text-slate-400 group-hover:text-primary-600" />
- <span className="text-sm font-bold text-slate-500 ">
- {imageFile ? imageFile.name : 'Upload New Specimen Image'}
- </span>
- <input 
- type="file" 
- className="hidden" 
- onChange={(e) => setImageFile(e.target.files[0])} 
- accept="image/*"
- />
- </label>
- {imageFile && (
- <button 
- type="button" 
- onClick={() => setImageFile(null)}
- className="p-4 text-red-500 hover:bg-red-50 rounded-2xl transition-all"
- >
- <X size={20} />
- </button>
- )}
- </div>
- <input
- type="text"
- name="image_url"
- value={formData.image_url}
- onChange={handleChange}
- className="w-full px-5 py-4 bg-slate-50 border-2 border-slate-50 rounded-2xl focus:border-primary-400 outline-none transition-all text-[10px] text-slate-400 font-mono"
- placeholder="External URL fallback..."
- />
- </div>
- </div>
-
- <div className="md:col-span-2">
- <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 ml-1">Description</label>
- <textarea
- name="description"
- value={formData.description}
- onChange={handleChange}
- rows={4}
- className="w-full px-5 py-4 bg-slate-50 border-2 border-slate-50 rounded-2xl focus:border-primary-400 outline-none transition-all resize-none font-medium"
- />
- </div>
- </div>
-
- <div className="pt-8 border-t border-slate-100 flex justify-end gap-4">
- <button 
- type="button" 
- onClick={closeModal} 
- className="px-8 py-4 rounded-2xl font-bold text-slate-500 hover:bg-slate-50 transition-all uppercase tracking-widest text-[10px]"
- >
- Cancel
- </button>
- <button 
- type="submit"
- disabled={isSubmitting}
- className="bg-primary-700 text-white px-12 py-4 rounded-2xl font-bold hover:bg-primary-800 transition-all shadow-xl shadow-primary-900/20 disabled:opacity-70 flex items-center gap-3 active:scale-95 cursor-pointer"
- >
- {isSubmitting ? <Loader2 size={24} className="animate-spin" /> : (editingProduct ? 'Commit Changes' : 'Initialize Specimen')}
- </button>
- </div>
- </form>
- </div>
- </dialog>
- </div>
- );
+            <div className="mt-5 flex gap-2">
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                className="flex-1 rounded-xl border border-line px-4 py-2.5 text-sm font-semibold text-ink-soft hover:bg-surface-2"
+              >
+                {t('adm_cancel')}
+              </button>
+              <button
+                type="submit"
+                disabled={busy}
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary disabled:opacity-60"
+              >
+                {busy ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : null}
+                {busy ? t('adm_saving') : t('adm_save')}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+    </div>
+  );
 };
 
 export default AdminProducts;

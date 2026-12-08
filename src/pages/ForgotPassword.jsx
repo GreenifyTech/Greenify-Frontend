@@ -1,10 +1,12 @@
-import React, { useState } from 'react';
+import { useLang } from '../context/LangContext';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { Mail, ArrowRight, Loader2, Leaf, CheckCircle2 } from 'lucide-react';
 import { authApi } from '../api/authApi';
 
 const ForgotPassword = () => {
+  const { t } = useLang();
  const [email, setEmail] = useState('');
  const [isSubmitting, setIsSubmitting] = useState(false);
  const [isSubmitted, setIsSubmitted] = useState(false);
@@ -43,33 +45,29 @@ const ForgotPassword = () => {
  {isSubmitted ? (
  <div className="text-center space-y-6 py-4">
  <div className="flex justify-center">
- <CheckCircle2 size={64} className="text-green-600 animate-in zoom-in duration-500" />
+ <CheckCircle2 size={64} className="text-green-600 duration-500" />
  </div>
  <div>
- <h2 className="text-3xl font-bold text-slate-900 mb-3">Check Your Email</h2>
- <p className="text-slate-500 font-medium leading-relaxed">
- We've sent a password reset link to <span className="text-slate-900 font-bold">{email}</span>.
+ <h2 className="text-3xl font-bold text-slate-900 mb-3">{t('pg_check_email')}</h2>
+ <p className="text-slate-500 font-medium leading-relaxed">{t('pg_sent_to')}<span className="text-slate-900 font-bold">{email}</span>.
  </p>
  </div>
  <Link 
  to="/login" 
  className="inline-flex items-center gap-2 text-green-600 hover:text-green-700 font-bold tracking-tight"
- >
- Back to Login <ArrowRight size={18} />
+ >{t('pg_back_login')}<ArrowRight size={18} />
  </Link>
  </div>
  ) : (
  <>
  <div className="text-center mb-8">
- <h2 className="text-3xl font-bold text-slate-900 mb-2">Reset Password</h2>
- <p className="text-slate-500 font-medium leading-relaxed">
- Enter your email address and we'll send you a link to reset your password.
- </p>
+ <h1 className="text-3xl font-bold text-slate-900 mb-2">{t('pg_reset')}</h1>
+ <p className="text-slate-500 font-medium leading-relaxed">{t('pg_reset_sub')}</p>
  </div>
 
  <form onSubmit={handleSubmit} className="space-y-6">
  <div>
- <label className="text-sm font-medium text-slate-700 mb-1.5 block ml-1">Email Address</label>
+ <label className="text-sm font-medium text-slate-700 mb-1.5 block ml-1">{t('pg_email')}</label>
  <div className="relative group">
  <input
  type="email"
@@ -91,17 +89,14 @@ const ForgotPassword = () => {
  {isSubmitting ? (
  <Loader2 size={24} className="animate-spin" />
  ) : (
- <>
- Send Reset Link <ArrowRight size={20} />
+ <>{t('pg_send_link')}<ArrowRight size={20} />
  </>
  )}
  </button>
  </form>
 
  <div className="mt-10 text-center">
- <Link to="/login" className="text-slate-500 hover:text-slate-900 font-bold text-sm transition-colors">
- Back to Login
- </Link>
+ <Link to="/login" className="text-slate-500 hover:text-slate-900 font-bold text-sm transition-colors">{t('pg_back_login')}</Link>
  </div>
  </>
  )}

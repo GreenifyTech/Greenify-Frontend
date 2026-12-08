@@ -1,20 +1,29 @@
-import React, { useState, useEffect, useContext } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
-import { 
-  ShoppingCart, ArrowLeft, Star, ShieldCheck, 
-  Truck, RefreshCcw, Leaf, Loader2, Plus, Minus
-} from 'lucide-react';
+import { useContext, useEffect, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { ArrowLeft, Banknote, Loader2, Minus, Plus, Sprout, Star } from 'lucide-react';
+import toast from 'react-hot-toast';
+
 import { productApi } from '../api/productApi';
 import { CartContext } from '../context/CartContext';
 import { AuthContext } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
 import { formatPrice } from '../utils/formatCurrency';
-import toast from 'react-hot-toast';
+import ProductIllustration from '../components/products/ProductIllustration';
+import ReviewsSection from '../components/products/ReviewsSection';
+import { photoCredit } from '../content/photo-credits';
+
+const Stars = ({ value }) => (
+  <span className="flex items-center gap-0.5" aria-hidden="true">
+    {[1, 2, 3, 4, 5].map((step) => (
+      <Star key={step} size={14} className={step <= Math.round(value) ? 'fill-wheat text-wheat' : 'text-line'} />
+    ))}
+  </span>
+);
 
 const ProductDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { t } = useLang();
+  const { t, tCount, lang } = useLang();
   const { user } = useContext(AuthContext);
   const { addItem } = useContext(CartContext);
 
@@ -22,240 +31,281 @@ const ProductDetails = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [quantity, setQuantity] = useState(1);
-  const [addingToCart, setAddingToCart] = useState(false);
+  const [adding, setAdding] = useState(false);
   const [viewers, setViewers] = useState(1);
 
   useEffect(() => {
-    const fetchViewers = async () => {
-      try {
-        const data = await productApi.getLiveViewers(id);
-        setViewers(data.live_viewers || 1);
-      } catch (error) {
-        console.error("Failed to fetch live viewers", error);
-      }
-    };
-
-    fetchViewers();
-    const interval = setInterval(fetchViewers, 15000);
-
-    return () => clearInterval(interval);
-  }, [id]);
-
-  useEffect(() => {
-    const fetchProduct = async () => {
+    let active = true;
+    const load = async () => {
       setLoading(true);
       try {
         const data = await productApi.getProductById(id);
+        if (!active) return;
         setProduct(data);
         setError(null);
       } catch (err) {
-        console.error("Failed to fetch product:", err);
-        setError("Product not found or connection error.");
+        if (!active) return;
+        console.error('Failed to fetch product', err);
+        setError(true);
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     };
+    load();
+    return () => { active = false; };
+  }, [id]);
 
-    fetchProduct();
+  useEffect(() => {
+    let active = true;
+    const fetchViewers = async () => {
+      try {
+        const data = await productApi.getLiveViewers(id);
+        if (active) setViewers(data.live_viewers || 1);
+      } catch {
+        /* decorative only */
+      }
+    };
+    fetchViewers();
+    const interval = setInterval(fetchViewers, 15000);
+    return () => { active = false; clearInterval(interval); };
   }, [id]);
 
   const handleAddToCart = async () => {
     if (!user) {
-      toast.error('Please login to add items to cart.', { icon: '🔒' });
+      toast.error(t('login_to_cart'));
       navigate('/login');
       return;
     }
-
-    setAddingToCart(true);
+    setAdding(true);
     try {
       await addItem(Number(id), quantity);
-      toast.success(`${product.name} added to cart!`, { icon: '🌿' });
+      toast.success(t('added_to_cart', { name: product.name }));
     } catch (err) {
-      toast.error('Failed to add to cart. Please try again.');
+      toast.error(err?.response?.data?.detail || t('no_results_body'));
     } finally {
-      setAddingToCart(false);
+      setAdding(false);
     }
   };
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center transition-colors duration-300">
-        <Loader2 size={48} className="animate-spin text-emerald-600 mb-4" />
-        <p className="text-slate-500 font-bold uppercase tracking-widest text-xs">{t('botanical_data_loading')}</p>
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="grid gap-10 lg:grid-cols-2">
+          <div className="skeleton aspect-square rounded-3xl" aria-hidden="true" />
+          <div className="space-y-4">
+            <div className="skeleton h-8 w-2/3 rounded-lg" aria-hidden="true" />
+            <div className="skeleton h-5 w-1/3 rounded-lg" aria-hidden="true" />
+            <div className="skeleton h-24 rounded-2xl" aria-hidden="true" />
+            <div className="skeleton h-14 rounded-2xl" aria-hidden="true" />
+          </div>
+        </div>
       </div>
     );
   }
 
   if (error || !product) {
     return (
-      <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center px-4 transition-colors duration-300">
-        <div className="bg-red-50 p-12 rounded-[2.5rem] text-center border border-red-100 max-w-md w-full">
-          <Leaf size={48} className="mx-auto text-red-400 mb-6" />
-          <h2 className="text-2xl font-serif font-bold text-slate-900 mb-2">{t('oops')}</h2>
-          <p className="text-slate-600 mb-8">{error || t('product_not_found')}</p>
-          <Link 
-            to="/products" 
-            className="inline-flex items-center gap-2 bg-emerald-700 text-white px-8 py-3 rounded-xl font-bold hover:bg-emerald-800 transition-all shadow-xl shadow-emerald-950/20"
-          >
-            <ArrowLeft size={18} className="rtl:rotate-180" /> {t('back_to_catalog')}
-          </Link>
-        </div>
+      <div className="mx-auto flex max-w-md flex-col items-center px-4 py-20 text-center">
+        <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-clay-soft text-clay">
+          <Sprout size={26} aria-hidden="true" />
+        </span>
+        <h1 className="mt-4 text-2xl font-extrabold">{t('oops')}</h1>
+        <p className="mt-2 text-sm text-ink-soft">{t('no_results_body')}</p>
+        <Link to="/products" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-on-primary">
+          <ArrowLeft size={16} className="rtl:rotate-180" aria-hidden="true" /> {t('back_to_catalog')}
+        </Link>
       </div>
     );
   }
 
-  return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 pb-20 transition-colors duration-300 antialiased">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Navigation Breadcrumb */}
-        <Link to="/products" className="inline-flex items-center gap-2 text-slate-500 hover:text-emerald-700 font-bold text-xs uppercase tracking-widest mb-10 transition-colors group">
-          <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform rtl:rotate-180" /> {t('back_to_collection')}
-        </Link>
+  const title = lang === 'ar' && product.name_ar ? product.name_ar : product.name;
+  const description = lang === 'ar' && product.description_ar ? product.description_ar : product.description;
+  const categoryName = lang === 'ar' && product.category?.name_ar ? product.category.name_ar : product.category?.name;
+  const price = Number(product.price);
+  const discount = product.discount_price ? Number(product.discount_price) : null;
+  const hasDiscount = discount !== null && discount < price;
+  const effective = hasDiscount ? discount : price;
+  const off = hasDiscount ? Math.round(((price - effective) / price) * 100) : 0;
+  const rating = Number(product.rating_avg) || 0;
+  const ratingCount = Number(product.rating_count) || 0;
+  const credit = photoCredit(product.slug);
+  const soldOut = product.stock === 0;
+  const maxQuantity = Math.max(1, Math.min(product.stock || 1, 10));
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 items-start">
-          {/* Product Image Section */}
-          <div className="space-y-6">
-            <div className="aspect-[4/5] md:aspect-square rounded-3xl md:rounded-[3rem] overflow-hidden bg-slate-50 border border-slate-100 shadow-sm relative group">
-              <img 
-                src={product.image_url || 'https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&q=80&w=1000'} 
-                alt={product.name} 
-                className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
-              />
-              <div className="absolute top-6 left-6 rtl:left-auto rtl:right-6">
-                <span className="bg-white/90 backdrop-blur-md px-5 py-2.5 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] shadow-xl border border-white ">
-                  {t(product.category?.name?.toUpperCase()) || product.category?.name || 'Species'}
-                </span>
+  return (
+    <div className="mx-auto max-w-[1200px] px-5 py-10 sm:px-6 lg:px-8">
+      <Link to="/products" className="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-ink">
+        <ArrowLeft size={16} className="rtl:rotate-180" aria-hidden="true" /> {t('back_to_collection')}
+      </Link>
+
+      <div className="mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div>
+          <div className="overflow-hidden rounded-[6px] border border-line bg-surface-2">
+            {product.image_url ? (
+              <img src={product.image_url} alt={title} className="aspect-[4/3] w-full object-cover" />
+            ) : (
+              <div className="flex aspect-[4/3] w-full items-center justify-center p-6">
+                <ProductIllustration slug={product.slug} className="h-full w-full text-ink/80" />
               </div>
-            </div>
+            )}
+            {product.image_url && credit ? (
+              <p className="border-t border-line px-4 py-3 text-[12px] leading-[1.5] text-muted">
+                {t('photo_illustrative')}{' '}
+                <a
+                  href={credit.source}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="underline decoration-line underline-offset-2 hover:text-ink"
+                >
+                  <bdi>{credit.artist}</bdi>
+                </a>
+                {', '}
+                <a
+                  href={credit.licenceUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="underline decoration-line underline-offset-2 hover:text-ink"
+                >
+                  {credit.licence}
+                </a>
+                {', Wikimedia Commons'}
+              </p>
+            ) : null}
           </div>
 
-          {/* Product Info Section */}
-          <div className="flex flex-col">
-            <div className="mb-8">
-              <div className="flex items-center gap-2 mb-4">
-                {[1, 2, 3, 4, 5].map((i) => (
-                  <Star key={i} size={16} className="fill-amber-400 text-amber-400" />
-                ))}
-                <span className="text-xs font-bold text-slate-400 ml-2 rtl:ml-0 rtl:mr-2 uppercase tracking-widest">{t('reviews', { count: 120 })}</span>
-              </div>
-              <h1 className="text-3xl md:text-5xl font-serif font-bold mb-3 md:mb-4 tracking-tight">{product.name}</h1>
-              <div className="flex items-center gap-4 mb-6">
-                {product.discount_price && Number(product.discount_price) < Number(product.price) ? (
-                  <>
-                    <span className="text-3xl md:text-5xl font-serif font-bold text-red-600 ">
-                      {formatPrice(product.discount_price)}
-                    </span>
-                    <span className="text-xl md:text-2xl line-through text-slate-400 font-bold mt-2">
-                      {formatPrice(product.price)}
-                    </span>
-                    <span className="bg-red-500 text-white text-xs font-black px-3 py-1.5 rounded-xl shadow-lg shadow-red-500/20 uppercase tracking-widest ml-2 rtl:ml-0 rtl:mr-2">
-                      -{Math.round(((Number(product.price) - Number(product.discount_price)) / Number(product.price)) * 100)}% {t('off')}
-                    </span>
-                  </>
-                ) : (
-                  <p className="text-3xl md:text-5xl font-serif font-bold text-emerald-700 ">
-                    {formatPrice(product.price)}
-                  </p>
-                )}
-              </div>
-              <p className="text-slate-600 text-lg leading-relaxed font-medium mb-8">
-                {product.description || "A beautiful botanical specimen, carefully cultivated to bring nature's tranquility into your living space."}
-              </p>
-            </div>
+          <ReviewsSection
+            productId={product.id}
+            onReviewed={() =>
+              productApi
+                .getProductById(id)
+                .then(setProduct)
+                .catch(() => {})
+            }
+          />
+        </div>
 
-            {/* Live Viewers FOMO */}
-            <div className="flex items-center gap-2 mb-6 px-4 py-3 bg-slate-50 rounded-2xl w-fit border border-slate-100 transition-all hover:border-red-100 ">
-              <span className="relative flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+        <div>
+          {categoryName && <p className="lab">{categoryName}</p>}
+          <h1 className="display-m mt-4">{title}</h1>
+
+          <div className="mt-4 flex flex-wrap items-center gap-3 text-[15px] text-muted">
+            {ratingCount > 0 ? (
+              <>
+                <Stars value={rating} />
+                <span className="font-semibold text-ink">{rating.toFixed(1)}</span>
+                <span>({tCount('reviews_short', ratingCount)})</span>
+              </>
+            ) : (
+              <span>{t('no_reviews_yet')}</span>
+            )}
+            {product.seller?.full_name && (
+              <span>
+                {t('seller_label')}: <bdi>{product.seller.full_name}</bdi>
               </span>
-              <span className="text-sm text-slate-600 font-bold" dir="auto">
-                {t('viewing_now', { count: viewers })}
-              </span>
-            </div>
+            )}
+          </div>
 
-            {/* Inventory & Quantity */}
-            <div className="bg-slate-50 rounded-3xl p-8 border border-slate-100 mb-10">
-              <div className="flex flex-wrap items-center justify-between gap-6">
-                <div>
-                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 ml-1 rtl:ml-0 rtl:mr-1">{t('selection_quantity')}</p>
-                  <div className="flex items-center gap-4 bg-white p-2 rounded-2xl border border-slate-100 w-fit">
-                    <button 
-                      onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                      className="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-slate-50 transition-colors text-slate-600 cursor-pointer"
-                    >
-                      <Minus size={18} />
-                    </button>
-                    <span className="text-lg font-bold w-8 text-center">{quantity}</span>
-                    <button 
-                      onClick={() => setQuantity(Math.min(product.stock, quantity + 1))}
-                      disabled={product.stock === 0}
-                      className="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-slate-50 transition-colors text-slate-600 cursor-pointer disabled:opacity-20"
-                    >
-                      <Plus size={18} />
-                    </button>
+          <div className="mt-6 flex flex-wrap items-end gap-3">
+            <p className="font-display text-[34px] font-semibold leading-none text-ink">{formatPrice(effective, lang)}</p>
+            {hasDiscount && (
+              <>
+                <p className="text-[15px] text-muted line-through">{formatPrice(price, lang)}</p>
+                <span className="rounded-[2px] bg-accent px-2 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-on-brand">-{off}%</span>
+              </>
+            )}
+          </div>
+
+          <p className="mt-3 text-[15px]">
+            {soldOut ? (
+              <span className="font-semibold text-danger">{t('out_of_stock')}</span>
+            ) : product.stock <= 5 ? (
+              <span className="font-semibold text-accent">{t('low_stock', { count: product.stock })}</span>
+            ) : (
+              <span className="font-semibold text-brand">{t('in_stock', { count: product.stock })}</span>
+            )}
+            {viewers > 1 && !soldOut && (
+              <span className="ms-3 text-muted">{t('viewing_now', { count: viewers })}</span>
+            )}
+          </p>
+
+          {product.care &&
+            (() => {
+              // Only the facts that exist for this species are shown: a species
+              // whose size could not be sourced shows three lines, not a fourth
+              // line with a number nobody stands behind.
+              const rows = [
+                ['care_light', product.care.light_en, product.care.light_ar],
+                ['care_water', product.care.water_en, product.care.water_ar],
+                ['care_soil', product.care.soil_en, product.care.soil_ar],
+                ['care_size', product.care.size_en, product.care.size_ar],
+              ].filter(([, en, ar]) => (lang === 'ar' ? ar : en));
+              return (
+                <section className="mt-8 rounded-[6px] border border-line bg-surface p-6">
+                  <p className="lab">{t('care_title')}</p>
+                  <div className="mt-4 divide-y divide-line">
+                    {rows.map(([labelKey, en, ar], index) => (
+                      <div
+                        key={labelKey}
+                        className={index === 0 ? 'pb-4' : index === rows.length - 1 ? 'pt-4' : 'py-4'}
+                      >
+                        <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">
+                          {t(labelKey)}
+                        </p>
+                        <p className="mt-1 text-[16px] leading-[1.6] text-ink">
+                          <bdi>{lang === 'ar' ? ar : en}</bdi>
+                        </p>
+                      </div>
+                    ))}
                   </div>
-                </div>
-                <div className="text-right rtl:text-left">
-                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">{t('availability')}</p>
-                  <div className="text-xs font-bold uppercase tracking-widest">
-                    {product.stock > 5 ? (
-                      <span className="px-4 py-2 bg-emerald-50 text-emerald-700 border border-emerald-100 rounded-full">
-                        {t('in_stock', { count: product.stock })}
-                      </span>
-                    ) : product.stock > 0 ? (
-                      <span className="px-4 py-2 bg-orange-50 text-orange-700 border border-orange-100 rounded-full animate-pulse">
-                        {t('low_stock', { count: product.stock })}
-                      </span>
-                    ) : (
-                      <span className="px-4 py-2 bg-red-50 text-red-700 border border-red-100 rounded-full">
-                        {t('out_of_stock')}
-                      </span>
-                    )}
-                  </div>
-                </div>
+                </section>
+              );
+            })()}
+
+          <div className="mt-8 rounded-[6px] border border-line bg-surface p-6">
+            <div className="flex items-center justify-between gap-4">
+              <span className="text-[15px] font-semibold text-ink">{t('quantity')}</span>
+              <div className="flex items-center rounded-[4px] border border-line">
+                <button
+                  type="button"
+                  onClick={() => setQuantity((value) => Math.max(1, value - 1))}
+                  disabled={quantity <= 1 || soldOut}
+                  className="p-2.5 text-ink disabled:opacity-40"
+                  aria-label={t('quantity')}
+                >
+                  <Minus size={16} aria-hidden="true" />
+                </button>
+                <span className="w-10 text-center text-[15px] font-semibold" aria-live="polite">{quantity}</span>
+                <button
+                  type="button"
+                  onClick={() => setQuantity((value) => Math.min(maxQuantity, value + 1))}
+                  disabled={quantity >= maxQuantity || soldOut}
+                  className="p-2.5 text-ink disabled:opacity-40"
+                  aria-label={t('quantity')}
+                >
+                  <Plus size={16} aria-hidden="true" />
+                </button>
               </div>
             </div>
 
-            {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 mb-12">
-              <button
-                onClick={handleAddToCart}
-                disabled={addingToCart || product.stock <= 0}
-                className="flex-1 flex items-center justify-center gap-3 bg-emerald-700 hover:bg-emerald-800 text-white py-5 rounded-2xl font-bold text-lg transition-all shadow-xl shadow-emerald-950/20 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed group cursor-pointer"
-              >
-                {addingToCart ? (
-                  <Loader2 size={24} className="animate-spin" />
-                ) : (
-                  <>
-                    <ShoppingCart size={24} className="group-hover:scale-110 transition-transform" />
-                    <span>{t('add_to_botanical_cart')}</span>
-                  </>
-                )}
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={handleAddToCart}
+              disabled={soldOut || adding}
+              className="btn mt-5 w-full"
+            >
+              {adding ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : <Plus size={16} aria-hidden="true" />}
+              {soldOut ? t('out_of_stock') : t('add_to_cart')}
+            </button>
+            <p className="mt-4 flex items-start gap-2 text-[13px] leading-[1.5] text-muted">
+              <Banknote size={15} className="mt-0.5 shrink-0" aria-hidden="true" /> {t('cod_note')}
+            </p>
+          </div>
 
-            {/* Features */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-10 border-t border-slate-100 ">
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-emerald-50 rounded-xl text-emerald-700 ">
-                  <Truck size={20} />
-                </div>
-                <div>
-                  <p className="text-sm font-bold mb-1">{t('eco_shipping')}</p>
-                  <p className="text-xs text-slate-500 font-medium">{t('eco_shipping_desc')}</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-emerald-50 rounded-xl text-emerald-700 ">
-                  <ShieldCheck size={20} />
-                </div>
-                <div>
-                  <p className="text-sm font-bold mb-1">{t('botanical_warranty')}</p>
-                  <p className="text-xs text-slate-500 font-medium">{t('botanical_warranty_desc')}</p>
-                </div>
-              </div>
-            </div>
+          <div className="mt-8 border-t border-line pt-6">
+            <h2 className="display-s">{t('description_title')}</h2>
+            <p className="mt-3 text-[16px] leading-[1.65] text-muted">
+              {description || t('no_description')}
+            </p>
           </div>
         </div>
       </div>

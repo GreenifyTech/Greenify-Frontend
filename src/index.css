@@ -1,113 +1,413 @@
 @import "tailwindcss";
 
-@theme {
- --color-primary-50: #f0fdf4;
- --color-primary-100: #dcfce7;
- --color-primary-200: #bbf7d0;
- --color-primary-300: #86efac;
- --color-primary-400: #4ade80;
- --color-primary-500: #22c55e;
- --color-primary-600: #16a34a;
- --color-primary-700: #15803d;
- --color-primary-800: #166534;
- --color-primary-900: #14532d;
- --color-primary-950: #052e16;
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
- --color-bg-light: #ffffff;
- 
- --font-serif: "Playfair Display", serif;
- --font-sans: "Inter", sans-serif;
- --font-arabic: "Cairo", sans-serif;
+/* Nursery Label. One token set, two themes, identical roles.
+   Spec: docs/nursery-label-spec.md (section 1 to 4). No screen-local colour. */
+@theme {
+  --f-disp: "Fraunces", "Amiri", Georgia, serif;
+  --f-body: "Source Serif 4", "Amiri", Georgia, serif;
+
+  --font-display: var(--f-disp);
+  --font-sans: var(--f-body);
+  --font-arabic: "Amiri", "Source Serif 4", serif;
+  --font-arabic-display: "Amiri", "Source Serif 4", serif;
+
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-field-line: var(--field-line);
+  --color-brand: var(--brand);
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-brand: var(--on-brand);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-clay: var(--clay);
+  --color-clay-soft: var(--clay-soft);
+  --color-warn: var(--warn);
+  --color-wheat: var(--wheat);
+  --color-on-warn: var(--on-warn);
+  --color-on-wheat: var(--on-wheat);
+  --color-deep: var(--deep);
+  --color-on-deep: var(--on-deep);
+  --color-error: var(--error);
+  --color-danger: var(--danger);
+  --color-sprout: var(--sprout);
+
+  /* Radius: labels and images 2, buttons and fields 4, cards 6. Nothing else
+     is round except the seed dot and the tag hole. */
+  --radius-small: 2px;
+  --radius-medium: 4px;
+  --radius-large: 6px;
+  --radius-full: 9999px;
+
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.3;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.5;
+  --text-lead: 1.0625rem;
+  --text-lead--line-height: 1.6;
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.3;
+  --text-headline: 1.75rem;
+  --text-headline--line-height: 1.15;
+  --text-display: 2.5rem;
+  --text-display--line-height: 1.05;
+
+  --spacing-gutter: 1rem;
+  --spacing-card: 1.25rem;
+  --spacing-section: 2.5rem;
+  --spacing-band: 4rem;
+}
+
+:root {
+  --page: #EDE4CE;
+  --surface: #F7F1E1;
+  --ink: #101E16;
+  --muted: #4A5A4C;
+  --line: #CFC3A6;
+  --field: #7E7757;
+  --deep: #0C2B1C;
+  --on-deep: #F1E9D4;
+  --brand: #14432C;
+  --on-brand: #F5EFDD;
+  --accent: #9C3D12;
+  --warn: #E0A82B;
+  --on-warn: #101E16;
+  --error: #94232C;
+  --focus: #14432C;
+  color-scheme: light;
+
+  /* Legacy aliases kept so untouched components inherit the same values. */
+  --surface-2: var(--page);
+  --ink-soft: var(--muted);
+  --field-line: var(--field);
+  --primary: var(--brand);
+  --primary-soft: var(--page);
+  --on-primary: var(--on-brand);
+  --clay: var(--accent);
+  --clay-soft: var(--page);
+  --wheat: var(--warn);
+  --on-wheat: var(--on-warn);
+  --sprout: var(--brand);
+  --danger: var(--error);
+  --tile-shadow: var(--line);
+  --toast-bg: var(--surface);
+  --toast-color: var(--ink);
+  --toast-border: var(--line);
+
+  /* Arabic display line-height. Body, lead, small, label and card headings
+     stay at 1.7; only the display roles tighten. Reverts in three numbers. */
+  --lh-display-xl: 1.45;
+  --lh-display-l: 1.45;
+  --lh-display-m: 1.5;
+  --lh-display-vocalised: 1.5;
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px;
+  --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+  --r1: 2px; --r2: 4px; --r3: 6px;
+}
+
+.dark,
+[data-theme="dark"] {
+  --page: #0A130E;
+  --surface: #12201A;
+  --ink: #F2ECDA;
+  --muted: #A6B3A4;
+  --line: #26362C;
+  --field: #6C8272;
+  --deep: #10301F;
+  --on-deep: #F2ECDA;
+  --brand: #8FD3A8;
+  --on-brand: #0A130E;
+  --accent: #E08A5E;
+  --warn: #E9BB4E;
+  --on-warn: #101E16;
+  --error: #F2908E;
+  --focus: #8FD3A8;
+  color-scheme: dark;
 }
 
 @layer base {
- :root {
- --toast-bg: #ffffff;
- --toast-color: #0f172a;
- --toast-border: #f1f5f9;
- }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
- body {
- font-family: var(--font-sans);
- -webkit-font-smoothing: antialiased;
- margin: 0;
- padding: 0;
- @apply bg-slate-50 text-slate-900;
- }
+  body {
+    margin: 0;
+    background-color: var(--page);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
 
- h1, h2, h3, h4, h5, h6 {
- font-family: var(--font-serif);
- }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--f-disp);
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--ink);
+    margin: 0;
+  }
 
- /* Smooth scrolling for anchor links */
- html {
- scroll-behavior: smooth;
- }
+  /* Display sizes are the graphic. Line-heights set tight on Latin only. */
+  h1 { font-size: clamp(38px, 6.5vw, 88px); line-height: 0.98; letter-spacing: -0.015em; }
+  h2 { font-size: 32px; line-height: 1.1; }
 
- /* Native Dialog Styling (Top Layer) */
- dialog::backdrop {
- background-color: rgba(2, 6, 23, 0.2);
- backdrop-filter: blur(4px);
- animation: backdropFadeIn 0.3s ease-out forwards;
- }
+  p { margin: 0; }
+  a { color: inherit; }
 
- .page-root {
- padding-top: 5rem; /* 80px (Matches Navbar h-20) */
- }
+  input::placeholder,
+  textarea::placeholder { color: var(--muted); opacity: 1; }
 
- @media (max-width: 768px) {
- .page-root {
- padding-top: 5rem;
- }
- }
+  html[lang="ar"] body { font-family: var(--font-arabic); font-size: 19px; line-height: 1.7; }
+  html[lang="ar"] h1 { font-family: var(--font-arabic-display); font-weight: 700; font-size: clamp(38px, 6vw, 80px); line-height: var(--lh-display-l); letter-spacing: 0; }
+  html[lang="ar"] h2 { font-family: var(--font-arabic-display); font-weight: 700; font-size: 34px; line-height: 1.7; }
 
- @keyframes backdropFadeIn {
- from { opacity: 0; }
- to { opacity: 1; }
- }
+  /* One rule, not one per component: Arabic has no uppercase and no tracking. */
+  html[lang="ar"] :is(h1,h2,h3,h4,h5,h6,p,li,a,button,label,.lab,.num) {
+    text-transform: none;
+    letter-spacing: 0;
+    line-height: 1.7;
+  }
+
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  ::selection { background: var(--brand); color: var(--on-brand); }
+
+  dialog::backdrop { background-color: rgb(14 24 18 / 0.55); }
+}
+
+@layer components {
+  /* Section label: uppercase tracked kicker in the clay accent. */
+  .lab {
+    font: 600 13px/1.3 var(--f-body);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+
+  /* Plate number on a tag card. Numerals stay Latin in both languages. */
+  .num {
+    font: italic 400 44px/0.9 var(--f-disp);
+    color: var(--accent);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  /* Display roles. Pages use these instead of setting their own sizes. */
+  .display-xl { font: 700 clamp(40px, 9.5vw, 132px)/0.92 var(--f-disp); letter-spacing: -0.02em; }
+  .display-l { font: 600 clamp(38px, 6.5vw, 88px)/0.98 var(--f-disp); letter-spacing: -0.015em; }
+  .display-m { font: 600 clamp(34px, 5vw, 64px)/1.02 var(--f-disp); letter-spacing: -0.01em; }
+  /* Section heading: the role below display-m, used for in-page headings. */
+  .display-s { font: 600 clamp(24px, 2.6vw, 32px)/1.18 var(--f-disp); letter-spacing: -0.005em; }
+  html[lang="ar"] .display-xl { font-family: var(--font-arabic-display); font-weight: 700; line-height: var(--lh-display-xl); letter-spacing: 0; }
+  html[lang="ar"] .display-l { font-family: var(--font-arabic-display); font-weight: 700; line-height: var(--lh-display-l); letter-spacing: 0; }
+  html[lang="ar"] .display-m { font-family: var(--font-arabic-display); font-weight: 700; line-height: var(--lh-display-m); letter-spacing: 0; }
+  html[lang="ar"] .display-s { font-family: var(--font-arabic-display); font-weight: 700; line-height: var(--lh-display-l); letter-spacing: 0; }
+
+  /* Fully vocalised Arabic needs the extra air at any display size. */
+  html[lang="ar"] :is(.display-xl, .display-l, .display-m).vocalised { line-height: var(--lh-display-vocalised); }
+
+  /* A plate number used as a section event, not on a card. One per page. */
+  .num-xl {
+    font: italic 400 clamp(56px, 8vw, 120px)/0.85 var(--f-disp);
+    color: var(--accent);
+    letter-spacing: -0.01em;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  html[lang="ar"] .num-xl { letter-spacing: 0; line-height: 1.7; }
+
+  .rule-double { border: 0; border-block-start: 3px double var(--ink); height: 0; margin: 0; }
+
+  /* The header's bottom rule: heavier on the home page, a hairline elsewhere. */
+  .rule-header { border: 0; border-block-start: 1px solid var(--line); height: 0; margin: 0; }
+  .rule-header-home { border: 0; border-block-start: 2px solid var(--ink); height: 0; margin: 0; }
+
+  /* The wordmark is Latin in both languages and is laid out left-to-right even
+     inside an Arabic page, so the seed dot can never move in front of it. */
+  .wordmark {
+    display: inline-flex; align-items: baseline; gap: 3px;
+    direction: ltr;
+    font: 700 clamp(30px, 2.6vw, 36px)/1 var(--f-disp);
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  /* Below the sm breakpoint the header is one row rather than two: the mark
+     shrinks so the cart and the menu sit beside it instead of wrapping under. */
+  @media (max-width: 639px) {
+    .wordmark { font-size: 24px; }
+  }
+
+  .wordmark .seed {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex: none;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
+    min-height: 48px; padding: 0 var(--s6);
+    border-radius: var(--r2);
+    border: 1px solid var(--brand);
+    background: var(--brand);
+    color: var(--on-brand);
+    font: 600 16px/1 var(--f-body);
+    text-align: center;
+    transition: background-color 150ms, color 150ms, border-color 150ms;
+  }
+  .btn:hover { background: var(--ink); color: var(--page); border-color: var(--ink); }
+  .btn:active { box-shadow: inset 0 0 0 1px var(--page); }
+  .btn:disabled, .btn[aria-disabled="true"] {
+    background: var(--line); color: var(--muted); border-color: var(--line);
+    cursor: not-allowed;
+  }
+  .btn:disabled:hover { background: var(--line); color: var(--muted); border-color: var(--line); }
+
+  .btn2 {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
+    min-height: 44px; padding: 0 var(--s5);
+    border-radius: var(--r2);
+    border: 1px solid var(--field);
+    background: transparent;
+    color: var(--ink);
+    font: 600 15px/1 var(--f-body);
+    transition: background-color 150ms, color 150ms, border-color 150ms;
+  }
+  .btn2:hover { background: var(--ink); color: var(--page); border-color: var(--ink); }
+  .btn2:active { box-shadow: inset 0 0 0 1px var(--page); }
+  .btn2:disabled, .btn2[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+  .btn2:disabled:hover { background: transparent; color: var(--ink); border-color: var(--field); }
+
+  /* On a green field the primary is paper, the secondary is an outline in the
+     field's own ink, and the ring switches to it. */
+  /* On a field the primary is paper: --on-deep is the paper that survives the
+     theme change, so the button is light on green in both. Using --page here
+     made it near-black on green in dark, at 1.32:1. */
+  .greenfield .btn, .panel-green .btn { background: var(--on-deep); color: var(--deep); border-color: var(--on-deep); }
+  .greenfield .btn:hover, .panel-green .btn:hover { background: transparent; color: var(--on-deep); border-color: var(--on-deep); }
+  .greenfield .btn2, .panel-green .btn2 { border-color: var(--on-deep); color: var(--on-deep); }
+  .greenfield .btn2:hover, .panel-green .btn2:hover { background: var(--on-deep); color: var(--deep); border-color: var(--on-deep); }
+  .greenfield :focus-visible, .panel-green :focus-visible { outline-color: var(--on-deep); }
+
+  .field {
+    min-height: 44px;
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--field);
+    border-radius: var(--r2);
+    padding: 0 var(--s3);
+    color: var(--ink);
+    font: 400 17px/1.4 var(--f-body);
+  }
+  .field:focus { border-color: var(--brand); }
+  .field[aria-invalid="true"] { border-color: var(--error); }
+
+  /* Long-form pages: legal, privacy, security. One class so the three pages
+     cannot drift from each other or from the type scale. */
+  .legal { max-width: 42rem; }
+  .legal p { margin-top: var(--s4); font-size: 17px; line-height: 1.7; color: var(--muted); }
+  .legal h2 { margin-top: var(--s8); font: 600 clamp(22px, 2.2vw, 28px)/1.2 var(--f-disp); letter-spacing: -0.005em; color: var(--ink); }
+  html[lang="ar"] .legal p { font-size: 18px; line-height: 1.85; }
+  html[lang="ar"] .legal h2 { font-family: var(--font-arabic-display); font-weight: 700; line-height: 1.45; letter-spacing: 0; }
+  .legal ul { margin-top: var(--s3); padding-inline-start: var(--s5); list-style: disc; color: var(--muted); }
+  .legal li { margin-top: var(--s2); font-size: 17px; line-height: 1.7; }
+
+  /* The signature object: a plant tag with a punched hole. */
+  .tagcard {
+    position: relative;
+    display: flex; flex-direction: column; gap: var(--s3);
+    padding: var(--s6);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r3);
+  }
+  .tagcard::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 18px; inset-inline-end: 18px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--page);
+    border: 1px solid var(--line);
+  }
+
+  .tagcard :is(h2, h3) { padding-inline-end: 34px; }
+
+  /* Strips bottom-align across a row, so four cards read as one system even
+     when their paragraphs wrap to different depths. */
+  .tagcard > .sc { margin-block-start: auto; }
+
+  /* A field of green. An event on the page, not a stripe: at least 320px tall,
+     full-bleed, no radius, paper type on it. Spec section 3. */
+  .greenfield {
+    background: var(--deep);
+    color: var(--on-deep);
+    inline-size: 100%;
+    min-block-size: 320px;
+    padding-block: var(--s8);
+    border-radius: 0;
+  }
+  .greenfield :is(h1,h2,h3,h4,h5,h6,p,li,span,strong,em) { color: var(--on-deep); }
+  /* Clay measures 2.24:1 on the field, so kickers on green are mustard. */
+  .greenfield .lab, .panel-green .lab { color: var(--warn); }
+
+  /* The green panel is a panel, not a field: it keeps the card geometry. */
+  .panel-green {
+    background: var(--deep);
+    color: var(--on-deep);
+    border-radius: var(--r3);
+    padding: var(--s6);
+  }
+  .panel-green :is(h1,h2,h3,h4,h5,h6,p,li,span,strong,em) { color: var(--on-deep); }
+
+  /* Scale strip: the diagram that replaces the icon. Ends follow reading
+     order, the zone is data, and the whole thing mirrors in Arabic. */
+  .sc { display: block; }
+  .sc svg { display: block; width: 100%; height: 16px; color: var(--ink); }
+  .sc .z { fill: var(--brand); }
+  .sc .ends {
+    display: flex; justify-content: space-between;
+    margin-block-start: var(--s1);
+    font: 400 15px/1.3 var(--f-body); color: var(--muted);
+  }
+  /* Two lines are reserved for the best line so four cards bottom-align to
+     the same strip height whether their text wraps or not. */
+  .sc .best { margin-block-start: var(--s1); min-block-size: 2.8em; font: 600 15px/1.4 var(--f-body); color: var(--ink); }
+  @media (max-width: 480px) {
+    .tagcard :is(h2, h3) { padding-inline-end: 24px; }
+  }
+
+  html[lang="ar"] .sc { direction: rtl; }
+  html[lang="ar"] .sc svg { transform: scaleX(-1); }
+  html[lang="ar"] .sc .ends,
+  html[lang="ar"] .sc .best { font-family: var(--font-arabic); font-size: 16px; line-height: 1.7; }
+  html[lang="ar"] .sc .best { min-block-size: 3.4em; }
+
+  .navlink {
+    display: inline-flex; align-items: center;
+    min-height: 48px;
+    font: 600 16px/1 var(--f-body);
+    color: var(--ink);
+    border-block-end: 2px solid transparent;
+    padding-inline: 2px;
+    transition: border-color 150ms, color 150ms;
+  }
+  .navlink:hover { border-block-end-color: var(--line); }
+  .navlink[aria-current="page"] { border-block-end-color: var(--accent); }
 }
 
 @layer utilities {
- .shadow-card-hover {
- box-shadow: 0 10px 25px -5px rgba(21, 128, 61, 0.1), 0 8px 10px -6px rgba(21, 128, 61, 0.1);
- }
-
- .mobile-menu-animate {
- animation: slideInRight 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
- }
-
- @keyframes slideInRight {
- from { transform: translateX(100%); opacity: 0; }
- to { transform: translateX(0); opacity: 1; }
- }
-
- .animate-fade-in-up {
-  animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
- }
-
- @keyframes fadeInUp {
-  from { transform: translateY(20px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
- }
-
-  .animate-pop-in {
-    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-  }
-
-  @keyframes popIn {
-    0% { transform: scale(0) translate(-50%, 0); opacity: 0; }
-    70% { transform: scale(1.1) translate(-50%, 0); opacity: 1; }
-    100% { transform: scale(1) translate(-50%, 0); opacity: 1; }
-  }
+  .tile-shadow { box-shadow: none; }
+  .tile-shadow-sm { box-shadow: none; }
+  .skeleton { background: var(--surface); border: 1px solid var(--line); }
 }
 
-/* Scrollbar Styling */
-.custom-scrollbar::-webkit-scrollbar {
- width: 6px;
-}
-.custom-scrollbar::-webkit-scrollbar-track {
- @apply bg-transparent;
-}
-.custom-scrollbar::-webkit-scrollbar-thumb {
- @apply bg-gray-200 rounded-full;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.001ms !important; animation: none !important; }
 }

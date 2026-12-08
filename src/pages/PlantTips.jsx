@@ -1,91 +1,132 @@
-import React from 'react';
-import { Sprout, Sun, Droplets, Wind, Thermometer, ShieldAlert, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLang } from '../context/LangContext';
 
+const TICKS = Array.from({ length: 11 }, (_, index) => index * 20);
+
+const ScaleStrip = ({ zone, ends, best }) => (
+  <div className="sc">
+    <svg viewBox="0 0 200 16" aria-hidden="true">
+      <use href="#tk" />
+      <rect className="z" x={zone[0]} y="3" width={zone[1]} height="10" />
+    </svg>
+    <div className="ends">
+      <span dir="ltr">{ends[0]}</span>
+      <span dir="ltr">{ends[1]}</span>
+    </div>
+    <p className="best">
+      {best.pre}
+      {best.num ? <span dir="ltr">{best.num}</span> : null}
+      {best.post}
+    </p>
+  </div>
+);
+
+const COPY = {
+  en: {
+    kicker: 'Notes from the nursery',
+    strips: [
+      { zone: [55, 60], ends: ['Shade', 'Full sun'], best: { pre: 'Best: ', num: '', post: 'bright, indirect light' } },
+      { zone: [15, 20], ends: ['Dry', 'Soaked'], best: { pre: 'Best: ', num: '2-3', post: ' cm of soil dry' } },
+      { zone: [80, 40], ends: ['0 %', '100 %'], best: { pre: 'Best: ', num: '40-60', post: ' % humidity' } },
+      { zone: [64, 48], ends: ['10 °', '35 °'], best: { pre: 'Best: ', num: '18-24', post: ' °C' } },
+    ],
+  },
+  ar: {
+    kicker: 'ملاحظات من المشتل',
+    strips: [
+      { zone: [55, 60], ends: ['ظل', 'شمس كاملة'], best: { pre: 'الأفضل: ', num: '', post: 'ضوء ساطع غير مباشر' } },
+      { zone: [15, 20], ends: ['جاف', 'مشبع'], best: { pre: 'الأفضل: ', num: '2-3', post: ' سم من التربة جافة' } },
+      { zone: [80, 40], ends: ['0 %', '100 %'], best: { pre: 'الأفضل: رطوبة ', num: '40-60', post: ' %' } },
+      { zone: [64, 48], ends: ['10 °', '35 °'], best: { pre: 'الأفضل: ', num: '18-24', post: ' °م' } },
+    ],
+  },
+};
+
 const PlantTips = () => {
- const { t } = useLang();
- 
- const tips = [
- { 
- title: t('light_requirements'), 
- desc: t('light_desc'), 
- icon: <Sun className="text-yellow-500" />,
- bg: 'bg-yellow-50 ',
- border: 'border-yellow-100 '
- },
- { 
- title: t('watering_wisdom'), 
- desc: t('watering_desc'), 
- icon: <Droplets className="text-blue-500" />,
- bg: 'bg-blue-50 ',
- border: 'border-blue-100 '
- },
- { 
- title: t('air_humidity'), 
- desc: t('air_humidity_desc'), 
- icon: <Wind className="text-primary-500" />,
- bg: 'bg-primary-50 ',
- border: 'border-primary-100 '
- },
- { 
- title: t('temp_control'), 
- desc: t('temp_control_desc'), 
- icon: <Thermometer className="text-red-500" />,
- bg: 'bg-red-50 ',
- border: 'border-red-100 '
- }
- ];
+  const { t, lang } = useLang();
+  const copy = COPY[lang] || COPY.en;
 
- return (
- <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full flex-grow transition-colors duration-300">
- <div className="mb-16 text-center max-w-3xl mx-auto">
- <h1 className="text-5xl font-serif font-bold text-slate-900 mb-6 tracking-tight">{t('plant_care_secrets')}</h1>
- <p className="text-lg text-slate-600 font-medium leading-relaxed">{t('expert_advice')}</p>
- </div>
+  const tips = [
+    { title: t('light_requirements'), desc: t('light_desc') },
+    { title: t('watering_wisdom'), desc: t('watering_desc') },
+    { title: t('air_humidity'), desc: t('air_humidity_desc') },
+    { title: t('temp_control'), desc: t('temp_control_desc') },
+  ];
 
- <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-20">
- {tips.map((tip, idx) => (
- <div key={idx} className={`${tip.bg} ${tip.border} rounded-[2.5rem] p-10 border shadow-sm hover:shadow-xl transition-all group relative overflow-hidden rtl:text-right`}>
- <div className="bg-white w-14 h-14 rounded-2xl flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 transition-transform relative z-10 rtl:mr-auto rtl:ml-0">
- {tip.icon}
- </div>
- <h3 className="text-xl font-bold text-slate-900 mb-3 relative z-10">{tip.title}</h3>
- <p className="text-slate-600 text-sm leading-relaxed font-medium relative z-10">{tip.desc}</p>
- 
- {/* Decorative background element */}
- <div className="absolute -bottom-6 -right-6 w-24 h-24 bg-white/40 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
- </div>
- ))}
- </div>
+  return (
+    <div className="w-full">
+      {/* One shared tick scale, defined once for the page. */}
+      <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: 'absolute' }}>
+        <defs>
+          <symbol id="tk" viewBox="0 0 200 16">
+            <line x1="0" y1="8" x2="200" y2="8" stroke="currentColor" strokeWidth="1" />
+            {TICKS.map((x) => (
+              <line key={x} x1={x} y1="1" x2={x} y2="15" stroke="currentColor" strokeWidth="1" />
+            ))}
+          </symbol>
+        </defs>
+      </svg>
 
- <div className="bg-primary-950 rounded-[3rem] p-10 sm:p-20 text-white relative overflow-hidden shadow-2xl">
- <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
- <div className="rtl:text-right">
- <div className="inline-flex items-center gap-2 px-4 py-2 bg-red-500 text-white rounded-full text-[10px] font-bold uppercase tracking-widest mb-6 shadow-lg shadow-red-900/20">
- <ShieldAlert size={14} /> {t('critical_warning')}
- </div>
- <h2 className="text-5xl font-serif font-bold mb-6 leading-tight">{t('yellow_leaf_mystery')}</h2>
- <p className="text-primary-100 mb-10 leading-relaxed text-lg font-medium opacity-90">
- {t('yellow_leaf_desc')}
- </p>
- <Link to="/products" className="bg-white text-primary-950 px-10 py-4 rounded-2xl font-bold hover:bg-primary-50 transition-all shadow-xl shadow-black/20 inline-flex items-center gap-2">
- {t('explore_collection')} <ArrowRight size={20} className="rtl:rotate-180" />
- </Link>
- </div>
- <div className="relative">
- <div className="absolute -inset-4 bg-white/10 rounded-[2.5rem] blur-2xl"></div>
- <img src="https://images.unsplash.com/photo-1530633721334-03463870624b?auto=format&fit=crop&q=80&w=600" className="rounded-[2.5rem] shadow-2xl relative z-10 border border-white/10" alt="" />
- <div className="absolute -bottom-6 -left-6 bg-primary-700 p-6 rounded-[1.5rem] shadow-xl z-20 animate-bounce-subtle">
- <Sprout size={40} className="text-white" />
- </div>
- </div>
- </div>
- <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary-600/20 rounded-full blur-[120px]"></div>
- <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-primary-400/10 rounded-full blur-[100px]"></div>
- </div>
- </div>
- );
+      <div className="mx-auto w-full max-w-[1200px] px-4 pt-12 sm:px-6">
+        <header className="max-w-[56ch]">
+          <p className="lab">{copy.kicker}</p>
+          <h1 className="mt-3">{t('plant_care_secrets')}</h1>
+          <p className="mt-4 max-w-[56ch] text-[20px] leading-[1.5] text-muted">{t('expert_advice')}</p>
+        </header>
+        <hr className="rule-double mt-8" />
+
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {tips.map((tip, index) => {
+            const strip = copy.strips[index];
+            return (
+              <article key={tip.title} className="tagcard">
+                <p className="num">{String(index + 1).padStart(2, '0')}</p>
+                <h2>{tip.title}</h2>
+                <p className="flex-1 text-[17px] leading-[1.6] text-muted">{tip.desc}</p>
+                <ScaleStrip zone={strip.zone} ends={strip.ends} best={strip.best} />
+              </article>
+            );
+          })}
+        </div>
+      </div>
+
+      <section className="greenfield mt-12">
+        <div className="mx-auto grid w-full max-w-[1200px] items-center gap-8 px-4 py-16 sm:px-6 md:grid-cols-[3fr_2fr]">
+          <div>
+            <p
+              className="lab inline-block"
+              style={{ background: 'var(--warn)', color: 'var(--on-warn)', borderRadius: 'var(--r1)', padding: '4px 12px' }}
+            >
+              {t('critical_warning')}
+            </p>
+            <h2 className="display-m mt-4">
+              {t('yellow_leaf_mystery')}
+            </h2>
+            <p className="mt-4 max-w-[52ch] text-[17px] leading-[1.6]" >
+              {t('yellow_leaf_desc')}
+            </p>
+            <div className="mt-6">
+              <Link to="/products" className="btn">{t('explore_collection')}</Link>
+            </div>
+          </div>
+
+          <svg viewBox="0 0 240 160" aria-hidden="true" className="hidden w-full md:block" style={{ maxHeight: 200 }}>
+            <path
+              d="M28 140C28 140 40 60 120 24c30-14 76-6 92 4-6 44-30 96-88 108-38 8-72 4-96 4z"
+              fill="var(--warn)"
+              stroke="var(--on-deep)"
+              strokeWidth="2"
+              strokeLinejoin="round"
+            />
+            <path d="M28 140 128 60" stroke="var(--deep)" strokeWidth="2" />
+            <path d="M74 96 96 112M96 74 116 92M120 52 138 68M148 40 164 56" stroke="var(--deep)" strokeWidth="2" />
+          </svg>
+        </div>
+      </section>
+
+      <div className="mx-auto w-full max-w-[1200px] px-4 py-12 sm:px-6" />
+    </div>
+  );
 };
 
 export default PlantTips;
