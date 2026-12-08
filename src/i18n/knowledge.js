@@ -46,7 +46,7 @@ export const knowledgeStrings = {
     admin_knowledge: 'قاعدة معرفة المساعد',
     kb_sub: 'دي اللي طبيب النبات بيرد منها. عدّل المدخل والرد الجاي هيستخدم التعديل.',
     kb_tab_plants: 'النباتات',
-    kb_tab_rules: 'الردود',
+    kb_tab_rules: 'الإجابات',
     kb_tab_all: 'الكل',
     kb_search: 'ابحث بالاسم أو العرض أو النص',
     kb_none: 'مفيش حاجة مطابقة للبحث ده.',

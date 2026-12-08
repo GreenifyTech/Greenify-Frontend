@@ -135,13 +135,15 @@ const AdminKnowledge = () => {
                   }`}
                 >
                   <span className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-semibold text-ink" dir="auto">{entry.label}</span>
+                    <span className="text-sm font-semibold text-ink" dir="auto">
+                      {lang === 'ar' ? entry.label_ar || entry.label : entry.label}
+                    </span>
                     <span className="shrink-0 rounded-full border border-line px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-soft">
                       {t(`kb_kind_${entry.kind}`)}
                     </span>
                   </span>
                   <span className="mt-0.5 flex items-center gap-2 text-xs text-ink-soft">
-                    <span dir="auto">{lang === 'ar' && entry.label_ar ? entry.label_ar : entry.keywords}</span>
+                    <span dir="auto">{lang === 'ar' ? entry.label : entry.keywords}</span>
                     {entry.edited && <span className="text-primary">· {t('kb_edited')}</span>}
                   </span>
                 </button>
@@ -157,8 +159,12 @@ const AdminKnowledge = () => {
             <form onSubmit={save}>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <h2 className="font-display text-xl font-bold text-ink" dir="auto">{selected.label}</h2>
-                  <p className="mt-0.5 text-xs text-ink-soft" dir="auto">{selected.keywords}</p>
+                  <h2 className="font-display text-xl font-bold text-ink" dir="auto">
+                    {lang === 'ar' ? selected.label_ar || selected.label : selected.label}
+                  </h2>
+                  <p className="mt-0.5 text-xs text-ink-soft" dir="auto">
+                    {lang === 'ar' ? selected.label : selected.keywords}
+                  </p>
                 </div>
                 <span className="rounded-full border border-line px-2.5 py-1 text-[11px] font-semibold text-ink-soft">
                   {t(`kb_kind_${selected.kind}`)}
