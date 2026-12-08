@@ -32,6 +32,24 @@ const formatDate = (value, lang) =>
     year: 'numeric',
   });
 
+// An order keeps the photo link it was bought with, so a photo replaced or
+// deleted later can 404 here. Fall back to the plant mark instead of a gap.
+const OrderThumb = ({ src, alt }) => {
+  const [broken, setBroken] = useState(false);
+  if (!src || broken) {
+    return <Sprout size={20} aria-hidden="true" />;
+  }
+  return (
+    <img
+      src={src}
+      alt={alt}
+      className="h-full w-full object-cover"
+      loading="lazy"
+      onError={() => setBroken(true)}
+    />
+  );
+};
+
 const OrderDetail = () => {
   const { id } = useParams();
   const { t, lang } = useLang();
@@ -169,16 +187,7 @@ const OrderDetail = () => {
                 return (
                 <li key={item.id} className="flex items-center gap-4 py-3 first:pt-0 last:pb-0">
                   <div className={`flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-surface-2 text-ink-soft${gone ? ' opacity-50' : ''}`}>
-                    {item.product?.image_url ? (
-                      <img
-                        src={item.product.image_url}
-                        alt={item.item_name}
-                        className="h-full w-full object-cover"
-                        loading="lazy"
-                      />
-                    ) : (
-                      <Sprout size={20} aria-hidden="true" />
-                    )}
+                    <OrderThumb src={item.image_url || item.product?.image_url} alt={item.item_name} />
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className={`truncate text-sm font-semibold [unicode-bidi:plaintext]${gone ? ' text-ink-soft line-through' : ''}`} dir="auto">{item.item_name}</p>

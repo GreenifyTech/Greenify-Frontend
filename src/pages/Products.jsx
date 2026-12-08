@@ -19,7 +19,7 @@ const SORT_OPTIONS = [
 
 const RATING_OPTIONS = ['4.5', '4', '3'];
 
-const FilterPanel = ({ facets, category, rating, stock, onCategory, onRating, onStock, onPrice, onClear, t, lang }) => {
+const FilterPanel = ({ facets, category, rating, stock, onCategory, onRating, onStock, onPrice, onClear, clearLabel, showClear, t, lang }) => {
   const [minDraft, setMinDraft] = useState('');
   const [maxDraft, setMaxDraft] = useState('');
 
@@ -113,9 +113,11 @@ const FilterPanel = ({ facets, category, rating, stock, onCategory, onRating, on
         {t('in_stock_only')}
       </label>
 
-      <button type="button" onClick={onClear} className="text-sm font-semibold text-clay hover:underline">
-        {t('clear_filters')}
-      </button>
+      {showClear ? (
+        <button type="button" onClick={onClear} className="text-sm font-semibold text-clay hover:underline">
+          {clearLabel}
+        </button>
+      ) : null}
     </div>
   );
 };
@@ -219,7 +221,21 @@ const Products = () => {
     setSearchParams(new URLSearchParams(), { replace: true });
   };
 
+  // Clearing should undo whatever is actually narrowing the list. On a query
+  // only result that is the search itself, not an empty set of filters.
+  const clearSearch = () => {
+    const next = new URLSearchParams(searchParams);
+    next.delete('q');
+    next.delete('page');
+    setSearchParams(next, { replace: true });
+  };
+
   const activeFilterCount = [category, minPrice, maxPrice, rating, inStock ? '1' : ''].filter(Boolean).length;
+  const hasQuery = Boolean(q);
+  const hasFilters = activeFilterCount > 0;
+  const canClear = hasFilters || hasQuery;
+  const clearLabel = hasFilters ? t('clear_filters') : t('clear_search');
+  const clearAction = hasFilters ? clearFilters : clearSearch;
 
   const filterProps = {
     facets,
@@ -230,7 +246,9 @@ const Products = () => {
     onRating: (value) => updateParams({ rating: value }),
     onStock: (value) => updateParams({ stock: value ? '1' : '' }),
     onPrice: (min, max) => updateParams({ min, max }),
-    onClear: clearFilters,
+    onClear: clearAction,
+    clearLabel,
+    showClear: canClear,
     t,
     lang,
   };
@@ -320,13 +338,15 @@ const Products = () => {
               </span>
               <h2 className="mt-4 text-lg font-bold">{t('no_results_title')}</h2>
               <p className="mt-1 text-sm text-ink-soft">{t('no_results_body')}</p>
-              <button
-                type="button"
-                onClick={clearFilters}
-                className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-on-primary"
-              >
-                <X size={14} aria-hidden="true" /> {t('clear_filters')}
-              </button>
+              {canClear ? (
+                <button
+                  type="button"
+                  onClick={clearAction}
+                  className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-on-primary"
+                >
+                  <X size={14} aria-hidden="true" /> {clearLabel}
+                </button>
+              ) : null}
             </div>
           ) : (
             <>
