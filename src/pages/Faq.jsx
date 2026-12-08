@@ -12,7 +12,7 @@ const FAQ = {
     contact: 'Still not sure?',
     contactLink: 'Contact us',
     items: [
-      { q: 'What is Greenify?', a: 'A graduation project by students at Helwan National University: a marketplace for plants, seeds and care supplies from Egyptian nurseries, with a plant doctor. It is not a registered business.' },
+      { q: 'What is Greenify?', a: 'A graduation project by students at Helwan National University: a marketplace for plants, seeds and care supplies from Egyptian nurseries, with a plant doctor.' },
       { q: 'How do I pay?', a: 'Cash on delivery. The site takes no card payments and stores no card data.' },
       { q: 'Do I need an account to order?', a: 'Yes. You can browse and read care tips without one, but the cart and checkout need you to sign in.' },
       { q: 'How much is delivery and how long does it take?', a: 'That is on the shipping page, which shows the shop\'s current terms.', link: '/shipping', linkLabel: 'Shipping' },
@@ -20,7 +20,7 @@ const FAQ = {
       { q: 'Who sells the plants?', a: 'Independent nurseries. Each product shows the nursery that lists it.' },
       { q: 'Can the plant doctor diagnose my plant?', a: 'It gives general guidance for houseplants in Egypt, not a guarantee. For any spray or feed, the label on the product is the authority on the amount and how to mix it.' },
       { q: 'I forgot my password.', a: 'Use "Forgot password" on the sign-in page. If the shop cannot send email at the moment, the page says so and you can contact us instead.' },
-      { q: 'What about returns, refunds or a damaged plant?', a: 'The shop has not published a returns policy yet, so there is no answer to give here. Contact us with your order number and we will reply.' },
+      { q: 'What about returns, refunds or a damaged plant?', a: 'A plant that arrives damaged or is not what you ordered is replaced or refunded if you tell us within 48 hours of delivery, with a photo of the plant as it arrived. Unused pots, soil and medicines can be returned in their packaging within 14 days. The full policy is in the', link: '/terms', linkLabel: 'Terms' },
     ],
   },
   ar: {
@@ -30,7 +30,7 @@ const FAQ = {
     contact: 'ما زلت غير متأكد؟',
     contactLink: 'تواصل معنا',
     items: [
-      { q: 'ما هو جرينيفاي؟', a: 'مشروع تخرّج لطلاب جامعة حلوان الوطنية: سوق للنباتات والبذور ومستلزمات العناية من مشاتل مصرية، مع طبيب للنباتات. ليس شركة مسجّلة.' },
+      { q: 'ما هو جرينيفاي؟', a: 'مشروع تخرّج لطلاب جامعة حلوان الوطنية: سوق للنباتات والبذور ومستلزمات العناية من مشاتل مصرية، مع طبيب للنباتات.' },
       { q: 'كيف أدفع؟', a: 'الدفع عند الاستلام. الموقع لا يقبل الدفع بالبطاقة ولا يحفظ بيانات أي بطاقة.' },
       { q: 'هل أحتاج حساباً لأطلب؟', a: 'نعم. يمكنك التصفح وقراءة نصائح العناية بدونه، لكن السلة وإتمام الطلب يحتاجان تسجيل الدخول.' },
       { q: 'كم تبلغ رسوم التوصيل وكم يستغرق؟', a: 'هذا في صفحة الشحن، وهي تعرض شروط المتجر الحالية.', link: '/shipping', linkLabel: 'الشحن' },
@@ -38,7 +38,7 @@ const FAQ = {
       { q: 'من يبيع النباتات؟', a: 'مشاتل مستقلة. كل منتج يعرض اسم المشتل الذي يبيعه.' },
       { q: 'هل يستطيع طبيب النباتات تشخيص نباتي؟', a: 'يقدّم إرشاداً عاماً لنباتات المنزل في مصر وليس ضماناً. وأي رش أو سماد، فالملصق على المنتج هو المرجع في الكمية وطريقة الخلط.' },
       { q: 'نسيت كلمة المرور.', a: 'استخدم «نسيت كلمة المرور» في صفحة الدخول. وإن تعذّر على المتجر إرسال البريد حالياً فستقول لك الصفحة ذلك ويمكنك التواصل معنا.' },
-      { q: 'ماذا عن الإرجاع أو الاسترداد أو نبات وصل تالفاً؟', a: 'لم ينشر المتجر سياسة إرجاع بعد، فلا إجابة نعطيها هنا. تواصل معنا ومعك رقم الطلب وسنردّ عليك.' },
+      { q: 'ماذا عن الإرجاع أو الاسترداد أو نبات وصل تالفاً؟', a: 'النبات الذي يصل تالفًا أو مختلفًا عمّا طلبته يُستبدل أو يُردّ ثمنه إذا أبلغتنا خلال 48 ساعة من الاستلام مع صورة للنبات كما وصل. والأصص والتربة والمستحضرات غير المستعملة يمكن إرجاعها بعبوتها خلال 14 يومًا. السياسة كاملة في', link: '/terms', linkLabel: 'الشروط' },
     ],
   },
 };
