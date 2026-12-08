@@ -108,12 +108,12 @@ const Profile = () => {
     const file = e.target.files[0];
     if (!file) return;
 
-    const toastId = toast.loading("Uploading avatar...");
+    const toastId = toast.loading(t('prf_uploading'));
     try {
       const secureUrl = await uploadImageToCloudinary(file);
       setProfile({ ...profile, profile_image: secureUrl });
       // Update immediately if possible or wait for save
-      toast.success("Avatar uploaded! Save changes to apply.", { id: toastId });
+      toast.success(t('prf_uploaded'), { id: toastId });
     } catch {
       toast.error("Avatar upload failed", { id: toastId });
     }
@@ -151,7 +151,7 @@ const Profile = () => {
     return (
       <div className="min-h-screen bg-surface-2 flex flex-col items-center justify-center pt-20 transition-colors duration-300">
         <Loader2 size={48} className="animate-spin text-primary mb-4" />
-        <p className="text-ink-soft font-bold uppercase tracking-widest text-xs">Botanical identity loading...</p>
+        <p className="text-ink-soft font-bold uppercase tracking-widest text-xs">{t('prf_loading')}</p>
       </div>
     );
   }
@@ -161,9 +161,9 @@ const Profile = () => {
     : 'U';
 
   const menuItems = [
-    { id: 'personal', label: 'Personal Info', icon: <User size={18} /> },
-    { id: 'orders', label: 'Order History', icon: <Clock size={18} /> },
-    { id: 'bouquets', label: 'My Bouquets', icon: <Flower2 size={18} /> },
+    { id: 'personal', label: t('prf_tab_personal'), icon: <User size={18} /> },
+    { id: 'orders', label: t('prf_tab_orders'), icon: <Clock size={18} /> },
+    { id: 'bouquets', label: t('prf_tab_bouquets'), icon: <Flower2 size={18} /> },
   ];
 
   return (
@@ -209,14 +209,14 @@ const Profile = () => {
                 onClick={() => setIsEditing(true)}
                 className="px-6 py-3 bg-emerald-600 text-white rounded-2xl font-bold text-sm flex items-center gap-2 hover:bg-primary transition-all cursor-pointer shadow-lg shadow-emerald-900/20"
               >
-                <Settings size={18} /> Edit Profile
+                <Settings size={18} /> {t('prf_edit')}
               </button>
             )}
             <button 
               onClick={() => { logout(); navigate('/login'); }}
               className="px-6 py-3 bg-surface-2 text-error rounded-2xl font-bold text-sm flex items-center gap-2 hover:bg-red-100 transition-all cursor-pointer border border-red-100 "
             >
-              <LogOut size={18} /> Logout
+              <LogOut size={18} /> {t('prf_logout')}
             </button>
           </div>
         </div>
@@ -252,8 +252,8 @@ const Profile = () => {
                 <div className="space-y-10">
                   <div className="flex justify-between items-start">
                     <div>
-                      <h2 className="text-2xl font-serif font-bold text-ink mb-2">Personal Information</h2>
-                      <p className="text-ink-soft text-sm font-medium">Update your identity and shipping preferences.</p>
+                      <h2 className="text-2xl font-serif font-bold text-ink mb-2">{t('prf_personal_title')}</h2>
+                      <p className="text-ink-soft text-sm font-medium">{t('prf_personal_sub')}</p>
                     </div>
                   </div>
                   
@@ -261,7 +261,7 @@ const Profile = () => {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                       {/* FULL NAME */}
                       <div className="md:col-span-2">
-                        <label className="block text-[10px] font-bold text-ink-soft uppercase tracking-widest mb-3 ml-1">Full Name</label>
+                        <label className="block text-[10px] font-bold text-ink-soft uppercase tracking-widest mb-3 ml-1">{t('prf_full_name')}</label>
                         <div className="relative">
                           {isEditing ? (
                             <input
@@ -270,11 +270,11 @@ const Profile = () => {
                               value={profile.full_name}
                               onChange={handleChange}
                               className="w-full pl-14 pr-4 py-4 bg-surface-2 border-2 border-line rounded-2xl focus:border-primary outline-none transition-all text-ink font-bold"
-                              placeholder="Enter your name"
+                              placeholder={t('prf_full_name_ph')}
                               required
                             />
                           ) : (
-                            <p className="w-full pl-14 pr-4 py-4 bg-surface-2/50 border-2 border-transparent rounded-2xl text-ink font-bold">{profile.full_name || 'Not specified'}</p>
+                            <p className="w-full pl-14 pr-4 py-4 bg-surface-2/50 border-2 border-transparent rounded-2xl text-ink font-bold">{profile.full_name || t('prf_not_set')}</p>
                           )}
                           <User size={20} className="absolute left-5 top-4.5 text-primary " />
                         </div>
@@ -282,7 +282,7 @@ const Profile = () => {
 
                       {/* PHONE NUMBER */}
                       <div>
-                        <label className="block text-[10px] font-bold text-ink-soft uppercase tracking-widest mb-3 ml-1">Phone Number</label>
+                        <label className="block text-[10px] font-bold text-ink-soft uppercase tracking-widest mb-3 ml-1">{t('prf_phone')}</label>
                         <div className="relative">
                           {isEditing ? (
                             <input
@@ -294,7 +294,7 @@ const Profile = () => {
                               placeholder="+20 1..."
                             />
                           ) : (
-                            <p className="w-full pl-14 pr-4 py-4 bg-surface-2/50 border-2 border-transparent rounded-2xl text-ink font-bold">{profile.phone || 'Not specified'}</p>
+                            <p className="w-full pl-14 pr-4 py-4 bg-surface-2/50 border-2 border-transparent rounded-2xl text-ink font-bold">{profile.phone || t('prf_not_set')}</p>
                           )}
                           <Phone size={20} className="absolute left-5 top-4.5 text-primary " />
                         </div>
@@ -302,7 +302,7 @@ const Profile = () => {
 
                       {/* EMAIL (Read-only) */}
                       <div>
-                        <label className="block text-[10px] font-bold text-ink-soft uppercase tracking-widest mb-3 ml-1">Email (Read-only)</label>
+                        <label className="block text-[10px] font-bold text-ink-soft uppercase tracking-widest mb-3 ml-1">{t('prf_email')}</label>
                         <div className="relative">
                           <p className="w-full pl-14 pr-4 py-4 bg-surface-2 border-2 border-transparent rounded-2xl text-ink-soft font-bold">{user?.email}</p>
                           <Mail size={20} className="absolute left-5 top-4.5 text-ink-soft " />
@@ -311,7 +311,7 @@ const Profile = () => {
 
                       {/* DATE OF BIRTH */}
                       <div>
-                        <label className="block text-[10px] font-bold text-ink-soft uppercase tracking-widest mb-3 ml-1">Date of Birth</label>
+                        <label className="block text-[10px] font-bold text-ink-soft uppercase tracking-widest mb-3 ml-1">{t('prf_dob')}</label>
                         <div className="relative">
                           {isEditing ? (
                             <input
@@ -322,7 +322,7 @@ const Profile = () => {
                               className="w-full pl-14 pr-4 py-4 bg-surface-2 border-2 border-line rounded-2xl focus:border-primary outline-none transition-all cursor-pointer text-ink font-bold"
                             />
                           ) : (
-                            <p className="w-full pl-14 pr-4 py-4 bg-surface-2/50 border-2 border-transparent rounded-2xl text-ink font-bold">{profile.date_of_birth || 'Not specified'}</p>
+                            <p className="w-full pl-14 pr-4 py-4 bg-surface-2/50 border-2 border-transparent rounded-2xl text-ink font-bold">{profile.date_of_birth || t('prf_not_set')}</p>
                           )}
                           <Clock size={20} className="absolute left-5 top-4.5 text-primary " />
                         </div>
@@ -330,7 +330,7 @@ const Profile = () => {
 
                       {/* GENDER */}
                       <div>
-                        <label className="block text-[10px] font-bold text-ink-soft uppercase tracking-widest mb-3 ml-1">Gender</label>
+                        <label className="block text-[10px] font-bold text-ink-soft uppercase tracking-widest mb-3 ml-1">{t('prf_gender')}</label>
                         <div className="relative">
                           {isEditing ? (
                             <select
@@ -339,12 +339,12 @@ const Profile = () => {
                               onChange={handleChange}
                               className="w-full pl-14 pr-4 py-4 bg-surface-2 border-2 border-line rounded-2xl focus:border-primary outline-none transition-all appearance-none cursor-pointer text-ink font-bold"
                             >
-                              <option value="">Select Gender</option>
-                              <option value="male">Male</option>
-                              <option value="female">Female</option>
+                              <option value="">{t('prf_gender_ph')}</option>
+                              <option value="male">{t('prf_male')}</option>
+                              <option value="female">{t('prf_female')}</option>
                             </select>
                           ) : (
-                            <p className="w-full pl-14 pr-4 py-4 bg-surface-2/50 border-2 border-transparent rounded-2xl text-ink font-bold capitalize">{profile.gender || 'Not specified'}</p>
+                            <p className="w-full pl-14 pr-4 py-4 bg-surface-2/50 border-2 border-transparent rounded-2xl text-ink font-bold capitalize">{profile.gender || t('prf_not_set')}</p>
                           )}
                           <User size={20} className="absolute left-5 top-4.5 text-primary " />
                         </div>
@@ -352,7 +352,7 @@ const Profile = () => {
 
                       {/* ADDRESS */}
                       <div className="md:col-span-2">
-                        <label className="block text-[10px] font-bold text-ink-soft uppercase tracking-widest mb-3 ml-1">Shipping Address</label>
+                        <label className="block text-[10px] font-bold text-ink-soft uppercase tracking-widest mb-3 ml-1">{t('prf_address')}</label>
                         <div className="relative">
                           {isEditing ? (
                             <input
@@ -361,10 +361,10 @@ const Profile = () => {
                               value={profile.address}
                               onChange={handleChange}
                               className="w-full pl-14 pr-4 py-4 bg-surface-2 border-2 border-line rounded-2xl focus:border-primary outline-none transition-all text-ink font-bold"
-                              placeholder="Street name, building number"
+                              placeholder={t('prf_address_ph')}
                             />
                           ) : (
-                            <p className="w-full pl-14 pr-4 py-4 bg-surface-2/50 border-2 border-transparent rounded-2xl text-ink font-bold">{profile.address || 'Not specified'}</p>
+                            <p className="w-full pl-14 pr-4 py-4 bg-surface-2/50 border-2 border-transparent rounded-2xl text-ink font-bold">{profile.address || t('prf_not_set')}</p>
                           )}
                           <MapPin size={20} className="absolute left-5 top-4.5 text-primary " />
                         </div>
@@ -372,7 +372,7 @@ const Profile = () => {
 
                       {/* CITY */}
                       <div>
-                        <label className="block text-[10px] font-bold text-ink-soft uppercase tracking-widest mb-3 ml-1">City</label>
+                        <label className="block text-[10px] font-bold text-ink-soft uppercase tracking-widest mb-3 ml-1">{t('prf_city')}</label>
                         <div className="relative">
                           {isEditing ? (
                             <input
@@ -384,7 +384,7 @@ const Profile = () => {
                               placeholder="e.g. Cairo"
                             />
                           ) : (
-                            <p className="w-full pl-14 pr-4 py-4 bg-surface-2/50 border-2 border-transparent rounded-2xl text-ink font-bold">{profile.city || 'Not specified'}</p>
+                            <p className="w-full pl-14 pr-4 py-4 bg-surface-2/50 border-2 border-transparent rounded-2xl text-ink font-bold">{profile.city || t('prf_not_set')}</p>
                           )}
                           <Globe size={20} className="absolute left-5 top-4.5 text-primary " />
                         </div>
@@ -392,7 +392,7 @@ const Profile = () => {
 
                       {/* POSTAL CODE */}
                       <div>
-                        <label className="block text-[10px] font-bold text-ink-soft uppercase tracking-widest mb-3 ml-1">Postal Code</label>
+                        <label className="block text-[10px] font-bold text-ink-soft uppercase tracking-widest mb-3 ml-1">{t('prf_postal')}</label>
                         <div className="relative">
                           {isEditing ? (
                             <input
@@ -404,7 +404,7 @@ const Profile = () => {
                               placeholder="12345"
                             />
                           ) : (
-                            <p className="w-full pl-14 pr-4 py-4 bg-surface-2/50 border-2 border-transparent rounded-2xl text-ink font-bold">{profile.postal_code || 'Not specified'}</p>
+                            <p className="w-full pl-14 pr-4 py-4 bg-surface-2/50 border-2 border-transparent rounded-2xl text-ink font-bold">{profile.postal_code || t('prf_not_set')}</p>
                           )}
                           <CreditCard size={20} className="absolute left-5 top-4.5 text-primary " />
                         </div>
@@ -436,14 +436,14 @@ const Profile = () => {
               {activeTab === 'orders' && (
                 <div className="space-y-8">
                   <div>
-                    <h2 className="text-2xl font-serif font-bold text-ink mb-2">Order History</h2>
-                    <p className="text-ink-soft text-sm font-medium">Track and manage your botanical acquisitions.</p>
+                    <h2 className="text-2xl font-serif font-bold text-ink mb-2">{t('prf_orders_title')}</h2>
+                    <p className="text-ink-soft text-sm font-medium">{t('prf_orders_sub')}</p>
                   </div>
                   
                   {loadingData ? (
                     <div className="flex flex-col items-center justify-center py-20">
                       <Loader2 size={32} className="animate-spin text-primary mb-4" />
-                      <p className="text-ink-soft text-xs font-bold uppercase tracking-widest">Fetching orders...</p>
+                      <p className="text-ink-soft text-xs font-bold uppercase tracking-widest">{t('prf_orders_loading')}</p>
                     </div>
                   ) : orders.length > 0 ? (
                     <div className="space-y-4">
@@ -485,8 +485,8 @@ const Profile = () => {
                       <div className="bg-surface-2 p-8 rounded-full mb-6 border border-line ">
                         <ShoppingBag size={48} className="text-muted " />
                       </div>
-                      <h3 className="text-2xl font-bold text-ink mb-2">No orders yet</h3>
-                      <p className="text-ink-soft max-w-xs mb-8 font-medium">You haven't placed any orders yet. Start your collection today!</p>
+                      <h3 className="text-2xl font-bold text-ink mb-2">{t('prf_orders_none')}</h3>
+                      <p className="text-ink-soft max-w-xs mb-8 font-medium">{t('prf_orders_none_sub')}</p>
                       <Link to="/products" className="bg-primary text-white px-10 py-3.5 rounded-2xl font-bold hover:bg-primary/90 transition-all shadow-lg shadow-emerald-900/10 active:scale-95">
                         Start Shopping
                       </Link>
@@ -498,14 +498,14 @@ const Profile = () => {
               {activeTab === 'bouquets' && (
                 <div className="space-y-8">
                   <div>
-                    <h2 className="text-2xl font-serif font-bold text-ink mb-2">My Custom Bouquets</h2>
-                    <p className="text-ink-soft text-sm font-medium">Your unique botanical creations.</p>
+                    <h2 className="text-2xl font-serif font-bold text-ink mb-2">{t('prf_bouquets_title')}</h2>
+                    <p className="text-ink-soft text-sm font-medium">{t('prf_bouquets_sub')}</p>
                   </div>
                   
                   {loadingData ? (
                     <div className="flex flex-col items-center justify-center py-20">
                       <Loader2 size={32} className="animate-spin text-primary mb-4" />
-                      <p className="text-ink-soft text-xs font-bold uppercase tracking-widest">Fetching bouquets...</p>
+                      <p className="text-ink-soft text-xs font-bold uppercase tracking-widest">{t('prf_bouquets_loading')}</p>
                     </div>
                   ) : bouquets.length > 0 ? (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -514,7 +514,7 @@ const Profile = () => {
                           <div className="w-full aspect-square bg-surface rounded-2xl flex items-center justify-center mb-6 text-muted overflow-hidden relative border border-line ">
                             <Flower2 size={64} className="group-hover:scale-110 transition-transform duration-700" />
                             <div className="absolute inset-0 bg-gradient-to-t from-deep/50 to-transparent flex items-end p-6 opacity-0 group-hover:opacity-100 transition-opacity">
-                              <span className="text-white text-xs font-bold uppercase tracking-widest">View Design</span>
+                              <span className="text-white text-xs font-bold uppercase tracking-widest">{t('prf_view_design')}</span>
                             </div>
                           </div>
                           <div className="flex items-start justify-between gap-2 mb-2">
@@ -549,8 +549,8 @@ const Profile = () => {
                       <div className="bg-surface-2 p-8 rounded-full mb-6 border border-line ">
                         <Flower2 size={48} className="text-muted " />
                       </div>
-                      <h3 className="text-2xl font-bold text-ink mb-2">No bouquets yet</h3>
-                      <p className="text-ink-soft max-w-xs mb-8 font-medium">You haven't built any custom bouquets yet. Release your inner florist!</p>
+                      <h3 className="text-2xl font-bold text-ink mb-2">{t('prf_bouquets_none')}</h3>
+                      <p className="text-ink-soft max-w-xs mb-8 font-medium">{t('prf_bouquets_none_sub')}</p>
                       <Link to="/bouquets" className="bg-primary text-white px-10 py-3.5 rounded-2xl font-bold hover:bg-primary/90 transition-all shadow-lg shadow-emerald-900/10 active:scale-95">
                         Build a Bouquet
                       </Link>
