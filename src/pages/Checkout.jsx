@@ -110,7 +110,7 @@ const Checkout = () => {
     );
   }
 
-  const fieldClass = 'w-full rounded-xl border border-field-line bg-page px-3 py-2.5 text-sm text-ink focus:border-primary focus:outline-none';
+  const fieldClass = 'w-full rounded-xl border border-field-line bg-page px-3 py-2.5 text-sm text-ink focus:border-primary';
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">

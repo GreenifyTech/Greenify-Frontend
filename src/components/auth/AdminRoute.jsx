@@ -9,8 +9,8 @@ const AdminRoute = ({ children }) => {
 
  if (loading) {
  return (
- <div className="h-screen w-screen flex items-center justify-center bg-white ">
- <Loader2 size={40} className="animate-spin text-primary-600" />
+ <div className="h-screen w-screen flex items-center justify-center bg-page ">
+ <Loader2 size={40} className="animate-spin text-primary" />
  </div>
  );
  }

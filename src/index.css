@@ -24,6 +24,33 @@
   --color-on-wheat: var(--on-wheat);
   --color-sprout: var(--sprout);
   --color-danger: var(--danger);
+
+  /* Radius. The label look is hard corners: inputs small, buttons and cards
+     medium, dialogs large. Nothing else. */
+  --radius-small: 4px;
+  --radius-medium: 8px;
+  --radius-large: 16px;
+  --radius-full: 9999px;
+
+  /* Type scale. Six steps, each with its own line height. */
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.45;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.6;
+  --text-lead: 1rem;
+  --text-lead--line-height: 1.6;
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.3;
+  --text-headline: 1.75rem;
+  --text-headline--line-height: 1.15;
+  --text-display: 2.5rem;
+  --text-display--line-height: 1.05;
+
+  /* Spacing for layout rhythm, on top of Tailwind's 4px steps. */
+  --spacing-gutter: 1rem;
+  --spacing-card: 1.25rem;
+  --spacing-section: 2.5rem;
+  --spacing-band: 4rem;
 }
 
 /* Crate Label palette: indigo ink on warm paper, clay accents, wheat + sprout stickers. */
@@ -99,7 +126,15 @@
     color: var(--ink);
   }
 
-  html[lang="ar"] body { font-family: var(--font-arabic); }
+  html[lang="ar"] body {
+    font-family: var(--font-arabic);
+    /* Arabic needs more leading than Latin at the same size, and tracking
+       breaks the joins. */
+    line-height: 1.7;
+    letter-spacing: 0;
+  }
+
+  html[lang="ar"] .uppercase { text-transform: none; }
 
   html[lang="ar"] h1,
   html[lang="ar"] h2,

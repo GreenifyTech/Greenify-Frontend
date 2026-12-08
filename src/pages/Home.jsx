@@ -102,7 +102,7 @@ const Home = () => {
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder={t('search_placeholder')}
-                  className="w-full rounded-xl border border-line bg-surface py-3 ps-10 pe-3 text-sm text-ink placeholder:text-ink-soft/70 focus:border-primary focus:outline-none"
+                  className="w-full rounded-xl border border-line bg-surface py-3 ps-10 pe-3 text-sm text-ink placeholder:text-ink-soft/70 focus:border-primary"
                 />
               </div>
               <button

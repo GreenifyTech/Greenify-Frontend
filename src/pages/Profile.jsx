@@ -457,7 +457,7 @@ const Profile = () => {
                             <div>
                               <p className="font-bold text-slate-900 ">Order #{order.id}</p>
                               <p className="text-xs text-slate-400 font-bold uppercase tracking-widest mt-0.5">
-                                {new Date(order.created_at).toLocaleDateString()}
+                                {new Date(order.created_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
                               </p>
                             </div>
                           </div>

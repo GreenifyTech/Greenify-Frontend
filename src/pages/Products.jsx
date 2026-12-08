@@ -70,7 +70,7 @@ const FilterPanel = ({ facets, category, rating, stock, onCategory, onRating, on
             onChange={(event) => setMinDraft(event.target.value)}
             placeholder={t('min')}
             aria-label={t('min')}
-            className="w-full rounded-lg border border-line bg-surface px-2 py-1.5 text-sm text-ink focus:border-primary focus:outline-none"
+            className="w-full rounded-lg border border-line bg-surface px-2 py-1.5 text-sm text-ink focus:border-primary"
           />
           <span className="text-ink-soft">-</span>
           <input
@@ -81,7 +81,7 @@ const FilterPanel = ({ facets, category, rating, stock, onCategory, onRating, on
             onChange={(event) => setMaxDraft(event.target.value)}
             placeholder={t('max')}
             aria-label={t('max')}
-            className="w-full rounded-lg border border-line bg-surface px-2 py-1.5 text-sm text-ink focus:border-primary focus:outline-none"
+            className="w-full rounded-lg border border-line bg-surface px-2 py-1.5 text-sm text-ink focus:border-primary"
           />
         </div>
         <button type="submit" className="mt-2 w-full rounded-lg border border-line px-2 py-1.5 text-sm font-semibold text-ink hover:border-primary hover:text-primary">
@@ -94,7 +94,7 @@ const FilterPanel = ({ facets, category, rating, stock, onCategory, onRating, on
         <select
           value={rating}
           onChange={(event) => onRating(event.target.value)}
-          className="w-full rounded-lg border border-line bg-surface px-2 py-1.5 text-sm text-ink focus:border-primary focus:outline-none"
+          className="w-full rounded-lg border border-line bg-surface px-2 py-1.5 text-sm text-ink focus:border-primary"
         >
           <option value="">{t('any_rating')}</option>
           {RATING_OPTIONS.map((value) => (
@@ -276,7 +276,7 @@ const Products = () => {
             type="search"
             defaultValue={q}
             placeholder={t('search_placeholder')}
-            className="w-full rounded-xl border border-line bg-surface py-2.5 ps-9 pe-3 text-sm text-ink placeholder:text-ink-soft/70 focus:border-primary focus:outline-none"
+            className="w-full rounded-xl border border-line bg-surface py-2.5 ps-9 pe-3 text-sm text-ink placeholder:text-ink-soft/70 focus:border-primary"
           />
         </form>
 
@@ -286,7 +286,7 @@ const Products = () => {
             id="sort"
             value={sort}
             onChange={(event) => updateParams({ sort: event.target.value })}
-            className="min-w-[10.5rem] rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-primary focus:outline-none"
+            className="min-w-[10.5rem] rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-primary"
           >
             {SORT_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>{t(option.labelKey)}</option>

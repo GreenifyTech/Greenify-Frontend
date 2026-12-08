@@ -61,7 +61,7 @@ const ForgotPassword = () => {
  ) : (
  <>
  <div className="text-center mb-8">
- <h2 className="text-3xl font-bold text-slate-900 mb-2">Reset Password</h2>
+ <h1 className="text-3xl font-bold text-slate-900 mb-2">Reset Password</h1>
  <p className="text-slate-500 font-medium leading-relaxed">
  Enter your email address and we'll send you a link to reset your password.
  </p>

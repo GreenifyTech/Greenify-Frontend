@@ -6,7 +6,7 @@ import { Leaf, Loader2 } from 'lucide-react';
 import { AuthContext } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
 
-const fieldClass = 'w-full rounded-xl border border-field-line bg-page px-3 py-2.5 text-sm text-ink focus:border-primary focus:outline-none';
+const fieldClass = 'w-full rounded-xl border border-field-line bg-page px-3 py-2.5 text-sm text-ink focus:border-primary';
 
 const Login = () => {
   const { t } = useLang();

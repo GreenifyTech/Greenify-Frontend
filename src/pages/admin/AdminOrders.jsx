@@ -130,7 +130,7 @@ const AdminOrders = () => {
                       ) : null}
                     </td>
                     <td className="px-4 py-3 text-ink-soft">
-                      {new Date(order.created_at).toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', {
+                      {new Date(order.created_at).toLocaleDateString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', {
                         day: '2-digit',
                         month: 'short',
                         year: 'numeric',
