@@ -286,7 +286,7 @@ const Products = () => {
             id="sort"
             value={sort}
             onChange={(event) => updateParams({ sort: event.target.value })}
-            className="rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-primary focus:outline-none"
+            className="min-w-[10.5rem] rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-primary focus:outline-none"
           >
             {SORT_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>{t(option.labelKey)}</option>

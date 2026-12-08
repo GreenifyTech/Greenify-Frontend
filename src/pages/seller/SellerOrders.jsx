@@ -18,6 +18,7 @@ const SellerOrders = () => {
   const [lines, setLines] = useState([]);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState(null);
+  const [confirmId, setConfirmId] = useState(null);
 
   useEffect(() => {
     let alive = true;
@@ -50,6 +51,22 @@ const SellerOrders = () => {
     }
   };
 
+  // A nursery that cannot fulfil a line cancels it here; the server puts the
+  // units back on the shelf and tells the buyer.
+  const cancelLine = async (line) => {
+    setBusyId(line.item_id);
+    try {
+      const updated = await sellerApi.setLineStatus(line.item_id, 'cancelled');
+      setLines((current) => current.map((item) => (item.item_id === updated.item_id ? updated : item)));
+      toast.success(t('seller_cancelled'));
+    } catch (error) {
+      toast.error(error?.response?.data?.detail || t('seller_status_failed'));
+    } finally {
+      setBusyId(null);
+      setConfirmId(null);
+    }
+  };
+
   if (loading) {
     return (
       <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
@@ -75,6 +92,7 @@ const SellerOrders = () => {
           {lines.map((line) => {
             const step = NEXT_STEP[line.item_status];
             const StepIcon = step?.icon;
+            const canCancel = ['pending', 'processing', 'shipped'].includes(line.item_status);
             return (
               <li key={line.item_id} className="rounded-2xl border border-line bg-surface p-5">
                 <div className="flex flex-wrap items-start justify-between gap-3">
@@ -120,6 +138,35 @@ const SellerOrders = () => {
                         )}
                         {t(step.key)}
                       </button>
+                    ) : null}
+                    {canCancel ? (
+                      confirmId === line.item_id ? (
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => cancelLine(line)}
+                            disabled={busyId === line.item_id}
+                            className="rounded-lg bg-danger px-2.5 py-1.5 text-xs font-semibold text-white disabled:opacity-60"
+                          >
+                            {t('seller_cancel_yes')}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setConfirmId(null)}
+                            className="rounded-lg border border-line px-2.5 py-1.5 text-xs font-semibold text-ink-soft"
+                          >
+                            {t('cancel_no')}
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setConfirmId(line.item_id)}
+                          className="text-xs font-semibold text-danger hover:underline"
+                        >
+                          {t('seller_cancel_line')}
+                        </button>
+                      )
                     ) : null}
                     <Link
                       to={`/orders/${line.order_id}`}

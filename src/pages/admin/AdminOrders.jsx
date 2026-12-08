@@ -154,7 +154,7 @@ const AdminOrders = () => {
                           value={order.status}
                           onChange={(event) => changeStatus(order, event.target.value)}
                           aria-label={t('adm_col_fulfilment')}
-                          className="rounded-lg border border-line bg-surface px-2 py-1.5 text-xs font-semibold text-ink outline-none focus:border-primary"
+                          className="min-w-[8.5rem] rounded-lg border border-line bg-surface px-2 py-1.5 text-xs font-semibold text-ink outline-none focus:border-primary"
                         >
                           <span className="self-center text-xs font-semibold text-ink-soft ms-auto">{tCount('adm_orders_count', shown.length)}</span>
         {STATUSES.map((status) => (
