@@ -25,6 +25,9 @@ const Checkout = () => {
   // One key per checkout attempt: a double-tap or a retried request returns the
   // order already placed instead of placing a second one.
   const attemptKey = useRef(null);
+  // disabled only bites after a re-render, so the guard that actually stops a
+  // double tap is a ref read at the top of submit.
+  const inFlight = useRef(false);
 
   const [placed, setPlaced] = useState(null);
   const [submitting, setSubmitting] = useState(false);
@@ -48,6 +51,8 @@ const Checkout = () => {
       toast.error(t('required_field'));
       return;
     }
+    if (inFlight.current) return;
+    inFlight.current = true;
     if (!attemptKey.current) attemptKey.current = newCheckoutKey();
     setSubmitting(true);
     try {
@@ -66,6 +71,7 @@ const Checkout = () => {
       const detail = err?.response?.data?.detail;
       toast.error(typeof detail === 'string' ? detail : t('no_results_body'));
     } finally {
+      inFlight.current = false;
       setSubmitting(false);
     }
   };

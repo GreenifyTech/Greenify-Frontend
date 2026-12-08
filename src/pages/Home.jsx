@@ -12,7 +12,7 @@ import { useLang } from '../context/LangContext';
 import ProductCard from '../components/products/ProductCard';
 
 const Home = () => {
-  const { t, lang } = useLang();
+  const { t, tCount, lang } = useLang();
   const navigate = useNavigate();
   const { user } = useContext(AuthContext);
   const { addItem } = useContext(CartContext);
@@ -132,7 +132,7 @@ const Home = () => {
                 <div className="col-span-2 flex items-center justify-between rounded-2xl bg-surface p-4">
                   <div>
                     <p className="font-display text-2xl font-extrabold text-ink">{totalProducts}</p>
-                    <p className="text-xs text-ink-soft">{t('stat_plants')}</p>
+                    <p className="text-xs text-ink-soft">{tCount('stat_plants', totalProducts)}</p>
                   </div>
                   <Sprout size={36} className="text-sprout" aria-hidden="true" />
                 </div>

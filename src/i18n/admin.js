@@ -115,7 +115,7 @@ export const adminStrings = {
     adm_active: 'معروض',
     adm_inactive: 'مخفي',
     adm_stock_out: 'نفد المخزون',
-    adm_stock_low: 'باقي {{count}}',
+    adm_stock_low: 'المتبقي {{count}}',
     adm_stock_ok: '{{count}} في المخزون',
     adm_no_products: 'لا منتجات تطابق هذا البحث.',
     adm_products_count_zero: 'لا منتجات',
@@ -177,7 +177,7 @@ export const adminStrings = {
     adm_edit_category: 'تعديل القسم',
     adm_search_categories: 'ابحث في الأقسام',
     adm_no_categories: 'لا أقسام تطابق هذا البحث.',
-    adm_category_saved: 'تم حفظ الصندوق',
+    adm_category_saved: 'تم حفظ القسم',
     adm_no_description: 'لا يوجد وصف بعد.',
 
     adm_orders_sub: 'كل طلب، مع حالة الدفع والتوصيل.',

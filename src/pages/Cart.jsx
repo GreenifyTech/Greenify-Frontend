@@ -8,7 +8,7 @@ import { formatPrice } from '../utils/formatCurrency';
 
 const Cart = () => {
   const { cart, loading, updateQuantity, removeItem, clearCart } = useContext(CartContext);
-  const { t, lang } = useLang();
+  const { t, tCount, lang } = useLang();
   const [busyId, setBusyId] = useState(null);
 
   const items = cart?.items || [];
@@ -66,7 +66,7 @@ const Cart = () => {
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-extrabold sm:text-3xl">{t('cart_title')}</h1>
-          <p className="mt-1 text-sm text-ink-soft">{t('items_count', { count })}</p>
+          <p className="mt-1 text-sm text-ink-soft">{tCount('items_count', count)}</p>
         </div>
         <button type="button" onClick={clearCart} className="text-sm font-semibold text-clay hover:underline">
           {t('clear_cart')}

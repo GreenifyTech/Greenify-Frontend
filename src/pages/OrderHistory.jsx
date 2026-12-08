@@ -24,7 +24,7 @@ const formatDate = (value, lang) =>
   });
 
 const OrderHistory = () => {
-  const { t, lang } = useLang();
+  const { t, tCount, lang } = useLang();
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -115,7 +115,7 @@ const OrderHistory = () => {
                   <div className="flex items-center gap-4">
                     <div className="text-end">
                       <p className="font-display text-lg font-bold">{formatPrice(order.total_amount, lang)}</p>
-                      <p className="text-xs text-ink-soft">{t('items_count', { count: totalQty })}</p>
+                      <p className="text-xs text-ink-soft">{tCount('items_count', totalQty)}</p>
                     </div>
                     <ChevronRight size={18} className="text-ink-soft rtl:rotate-180" aria-hidden="true" />
                   </div>
