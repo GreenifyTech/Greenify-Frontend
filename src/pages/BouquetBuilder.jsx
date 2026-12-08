@@ -171,12 +171,12 @@ const BouquetBuilder = () => {
   }, [selectedFlowers, quantity]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-16 w-full flex-grow bg-slate-50 text-slate-900 transition-all duration-300 antialiased">
+    <div dir="ltr" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-16 w-full flex-grow bg-slate-50 text-left text-slate-900 transition-all duration-300 antialiased">
       <div className="mb-12 md:mb-16 text-center lg:text-left">
         <h1 className="text-3xl md:text-5xl font-serif font-bold text-slate-900 flex items-center justify-center lg:justify-start gap-4 mb-3">
           <Sparkles className="text-emerald-600 animate-pulse" size={40} /> Bouquet Builder
         </h1>
-        <p className="text-slate-500 text-sm md:text-lg font-medium max-w-2xl">Design your perfect arrangement. Use icons to select your species and watch them come to life realistically.</p>
+        <p className="text-slate-500 text-sm md:text-lg font-medium max-w-2xl">Design your arrangement: pick the species, the colours and the stem count. The florist builds exactly what you describe.</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-16 items-start">
@@ -331,17 +331,17 @@ const BouquetBuilder = () => {
           <div className="bg-white rounded-[3rem] p-10 shadow-2xl shadow-emerald-900/10 border border-slate-100 relative overflow-hidden flex flex-col">
             <div className="mb-6 rounded-3xl border border-slate-100 bg-slate-50 p-6">
               <p className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">What you are ordering</p>
-              <p className="mt-3 font-serif text-lg font-bold text-slate-900">
+              <p dir="ltr" className="mt-3 text-left font-serif text-lg font-bold text-slate-900">
                 {selectedFlowers.length ? `${quantity} ${quantity === 1 ? 'stem' : 'stems'}: ${selectedFlowers.map((f) => f.name).join(', ')}` : 'Nothing selected yet'}
               </p>
-              <div className="mt-3 flex flex-wrap items-center gap-2">
+              <div dir="ltr" className="mt-3 flex flex-wrap items-center gap-2">
                 {selectedColors.map((id) => {
                   const colour = COLORS.find((col) => col.id === id);
                   if (!colour) return null;
                   return (
                     <span key={id} className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-600">
                       <span className="h-3 w-3 rounded-full border border-slate-300" style={{ backgroundColor: colour.hex }} />
-                      {colour.hex}
+                      <span dir="ltr">{colour.hex}</span>
                     </span>
                   );
                 })}
@@ -349,7 +349,7 @@ const BouquetBuilder = () => {
               {referencePreview ? (
                 <img src={referencePreview} alt="Your reference" className="mt-4 h-24 w-full rounded-2xl object-cover" />
               ) : null}
-              <p className="mt-4 text-xs text-slate-500">This is exactly what the florist receives. An illustration of the arrangement is coming.</p>
+              <p dir="ltr" className="mt-4 text-left text-xs text-slate-500">This is exactly what the florist receives. An illustration of the arrangement is coming.</p>
             </div>
             
             <h2 className="text-3xl font-serif font-bold text-slate-900 mb-6">Your Creation</h2>
