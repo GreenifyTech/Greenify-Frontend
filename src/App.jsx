@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import ErrorBoundary from './components/common/ErrorBoundary';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 
 import { AuthProvider } from './context/AuthContext';
@@ -72,6 +73,11 @@ const PageSkeleton = () => (
   </div>
 );
 
+const Guarded = ({ children }) => {
+  const { pathname } = useLocation();
+  return <ErrorBoundary resetKey={pathname}>{children}</ErrorBoundary>;
+};
+
 function App() {
  return (
  <LangProvider>
@@ -94,6 +100,7 @@ function App() {
             error: { iconTheme: { primary: 'var(--danger)', secondary: 'var(--surface)' } },
           }}
         />
+ <Guarded>
  <Suspense fallback={<PageSkeleton />}>
  <Routes>
  {/* PUBLIC STORE ROUTES */}
@@ -142,6 +149,7 @@ function App() {
  </Route>
  </Routes>
  </Suspense>
+ </Guarded>
  </BrowserRouter>
  </CartProvider>
  </AuthProvider>

@@ -55,6 +55,12 @@ const FloatingDoctor = () => {
   const { lang } = useLang();
   const copy = COPY[lang] || COPY.en;
   const location = useLocation();
+  // On a phone the round button sits over the last fields of a form and eats
+  // the tap. Pages that are forms do not show it below the sm breakpoint; the
+  // doctor stays one tap away in the menu.
+  const path = location.pathname;
+  const formPage = ['/login', '/register', '/forgot-password', '/checkout', '/profile'].includes(path)
+    || path.startsWith('/seller/products/') || path.startsWith('/admin');
 
   const [open, setOpen] = useState(false);
   const [greeting, setGreeting] = useState(false);
@@ -62,6 +68,7 @@ const FloatingDoctor = () => {
   const [busy, setBusy] = useState(false);
   const [answer, setAnswer] = useState(null);
   const [failed, setFailed] = useState(false);
+  const hideOnPhone = formPage && !open ? 'max-sm:hidden ' : '';
 
   const inputRef = useRef(null);
   const buttonRef = useRef(null);
@@ -149,7 +156,7 @@ const FloatingDoctor = () => {
     <>
       {/* A greeting bubble, above the robot, that never traps a click. */}
       {greeting && !open && (
-        <div className="pointer-events-auto fixed bottom-24 end-4 z-40 max-w-[15rem] rounded-2xl border-2 border-ink bg-surface p-3 text-start shadow-lg sm:bottom-28">
+        <div className={`${hideOnPhone}pointer-events-auto fixed bottom-24 end-4 z-40 max-w-[15rem] rounded-2xl border-2 border-ink bg-surface p-3 text-start shadow-lg sm:bottom-28`}>
           <p className="text-[14px] leading-[1.4] text-ink">{copy.greeting}</p>
           <button
             type="button"
@@ -169,7 +176,7 @@ const FloatingDoctor = () => {
         aria-label={copy.open}
         aria-expanded={open}
         aria-controls="floating-doctor-panel"
-        className="fixed bottom-4 end-4 z-40 flex h-14 w-14 items-center justify-center rounded-full border-2 border-ink bg-primary text-on-primary shadow-lg transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        className={`${hideOnPhone}fixed bottom-4 end-4 z-40 flex h-14 w-14 items-center justify-center rounded-full border-2 border-ink bg-primary text-on-primary shadow-lg transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink`}
       >
         <Robot className="h-8 w-8" />
       </button>

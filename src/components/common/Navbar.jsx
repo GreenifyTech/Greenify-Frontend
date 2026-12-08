@@ -2,7 +2,7 @@ import { useContext, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   Flower2, Globe, House, LayoutDashboard, LogIn, LogOut, Menu, Moon, Phone,
-  ShoppingBag, Sprout, Stethoscope, Store, Sun, User, X,
+  Search, ShoppingBag, Sprout, Stethoscope, Store, Sun, User, X,
 } from 'lucide-react';
 import { AuthContext } from '../../context/AuthContext';
 import { CartContext } from '../../context/CartContext';
@@ -114,7 +114,7 @@ const Navbar = () => {
             <span className="wordmark">Greenify<span className="seed" aria-hidden="true" /></span>
           </Link>
 
-          <nav aria-label={t('pg_nav_main')} className="hidden shrink-0 items-center gap-x-4 lg:flex">
+          <nav aria-label={t('pg_nav_main')} className="hidden shrink-0 items-center gap-x-4 xl:flex">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
@@ -128,9 +128,12 @@ const Navbar = () => {
           </nav>
 
           <div className="ms-auto flex shrink-0 items-center justify-end gap-1">
-            <div className="hidden w-40 xl:block">{searchField('nav-search')}</div>
+            <div className="hidden w-40 2xl:block">{searchField('nav-search')}</div>
+            <Link to="/products" aria-label={t('search_label')} title={t('search_label')} className="btn2 !min-h-[34px] !px-2 hidden xl:inline-flex 2xl:hidden">
+              <Search size={ICON} strokeWidth={1.75} aria-hidden="true" />
+            </Link>
 
-            <Chip type="button" onClick={toggleTheme} icon={theme === 'dark' ? Sun : Moon} label={themeLabel} aria-label={themeLabel} className="hidden sm:inline-flex" />
+            <Chip type="button" onClick={toggleTheme} icon={theme === 'dark' ? Sun : Moon} label={themeLabel} aria-label={themeLabel} title={themeLabel} labelClass="hidden sm:inline xl:hidden 2xl:inline" className="hidden sm:inline-flex" />
             <Chip type="button" onClick={toggleLang} icon={Globe} label={langLabel} aria-label={t('language_toggle')} className="hidden sm:inline-flex" />
             <Link to="/cart" className="btn2 relative !min-h-[34px] !gap-1 !px-2 !text-[13px]" aria-label={`${t('cart')} (${itemCount})`}>
               <ShoppingBag size={ICON} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
@@ -146,15 +149,15 @@ const Navbar = () => {
             </Link>
             <Chip as={Link} to="/support" icon={Phone} label={t('support_contact')} className="hidden 2xl:inline-flex" />
             {isSeller && (
-              <Chip as={Link} to="/seller" icon={Store} label={t('seller_hub')} className="hidden xl:inline-flex" title={t('seller_hub')} aria-label={t('seller_hub')} labelClass="hidden 2xl:inline" />
+              <Chip as={Link} to="/seller" icon={Store} label={t('seller_hub')} className="hidden xl:inline-flex" />
             )}
             {isAdmin && (
-              <Chip as={Link} to="/admin" icon={LayoutDashboard} label={t('admin')} className="hidden xl:inline-flex" title={t('admin')} aria-label={t('admin')} labelClass="hidden 2xl:inline" />
+              <Chip as={Link} to="/admin" icon={LayoutDashboard} label={t('admin')} className="hidden xl:inline-flex" />
             )}
             {user ? (
               <>
-                <Chip as={Link} to="/profile" icon={User} label={t('profile')} className="hidden sm:inline-flex" title={t('profile')} aria-label={t('profile')} labelClass="hidden 2xl:inline" />
-                <Chip type="button" onClick={logout} icon={LogOut} label={t('logout')} className="hidden sm:inline-flex" title={t('logout')} aria-label={t('logout')} labelClass="hidden 2xl:inline" />
+                <Chip as={Link} to="/profile" icon={User} label={t('profile')} className="hidden sm:inline-flex" />
+                <Chip type="button" onClick={logout} icon={LogOut} label={t('logout')} className="hidden sm:inline-flex" />
               </>
             ) : (
               <Chip as={Link} to="/login" icon={LogIn} label={t('login')} />
@@ -162,7 +165,7 @@ const Navbar = () => {
             <button
               type="button"
               onClick={openMobileMenu}
-              className="btn2 !min-h-[36px] !px-2.5 lg:hidden"
+              className="btn2 !min-h-[36px] !px-2.5 xl:hidden"
               aria-label={t('menu')}
               aria-expanded={isMobileMenuOpen}
             >
