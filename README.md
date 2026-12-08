@@ -82,7 +82,19 @@ cp .env.example .env
 
 The app defaults to `http://localhost:8000/api` when no `.env` is present. To point it at another backend, set `VITE_API_URL` in `.env`. Image uploads also need `VITE_CLOUDINARY_CLOUD_NAME` and `VITE_CLOUDINARY_UPLOAD_PRESET`.
 
-### 4. Run Locally
+### 4. Deploying
+
+The build reads three variables, and all three are baked in at build time, so they must be set in the host's build environment rather than at runtime:
+
+```env
+VITE_API_URL=https://your-api-host.example.com/api
+VITE_CLOUDINARY_CLOUD_NAME=your_cloud_name
+VITE_CLOUDINARY_UPLOAD_PRESET=your_unsigned_preset
+```
+
+The build warns if `VITE_API_URL` is missing, because the fallback is localhost. `vercel.json` holds the single-page rewrite, so deep links such as `/orders/12` reach the app instead of a 404.
+
+### 5. Run Locally
 ```bash
 # Start the development server
 npm run dev
