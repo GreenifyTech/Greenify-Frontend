@@ -187,7 +187,7 @@ const OrderDetail = () => {
                 return (
                 <li key={item.id} className="flex items-center gap-4 py-3 first:pt-0 last:pb-0">
                   <div className={`flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-surface-2 text-ink-soft${gone ? ' opacity-50' : ''}`}>
-                    <OrderThumb src={item.image_url || item.product?.image_url} alt={item.item_name} />
+                    <OrderThumb src={item.image_url || item.product?.image_url || item.bouquet?.reference_image_url} alt={item.item_name} />
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className={`truncate text-sm font-semibold [unicode-bidi:plaintext]${gone ? ' text-ink-soft line-through' : ''}`} dir="auto">{item.item_name}</p>

@@ -133,6 +133,9 @@ const BouquetBuilder = () => {
   const [selectedColors, setSelectedColors] = useState([]);
   const [quantity, setQuantity] = useState(1);
   const [notes, setNotes] = useState('');
+  const [referenceUrl, setReferenceUrl] = useState('');
+  const [referencePreview, setReferencePreview] = useState('');
+  const [isUploadingReference, setIsUploadingReference] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   
   const [savedBouquets, setSavedBouquets] = useState([]);
@@ -141,6 +144,32 @@ const BouquetBuilder = () => {
   useEffect(() => {
     fetchSavedBouquets();
   }, []);
+
+  const handleReference = async (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      toast.error('Choose an image file.');
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      toast.error('That image is larger than 2 MB.');
+      return;
+    }
+    setReferencePreview(URL.createObjectURL(file));
+    setIsUploadingReference(true);
+    try {
+      const { url } = await bouquetApi.uploadReference(file);
+      setReferenceUrl(url);
+      toast.success('Reference photo added.');
+    } catch (error) {
+      setReferenceUrl('');
+      setReferencePreview('');
+      toast.error(error?.response?.data?.detail || 'Could not upload that photo. Try again.');
+    } finally {
+      setIsUploadingReference(false);
+    }
+  };
 
   const fetchSavedBouquets = async () => {
     try {
@@ -196,6 +225,7 @@ const BouquetBuilder = () => {
         colors: selectedColors,
         total_quantity: quantity,
         notes: notes,
+        reference_image_url: referenceUrl || undefined,
         shipping_address: user?.address || 'Default Address',
         phone: user?.phone || '0000000000',
         payment_method: 'cash_on_delivery'
@@ -352,6 +382,34 @@ const BouquetBuilder = () => {
                 placeholder="Special requests..."
                 className="w-full px-6 py-5 bg-slate-50 border border-slate-100 rounded-3xl focus:border-emerald-500 focus:bg-white outline-none transition-all h-32 resize-none text-sm font-medium text-slate-700"
               />
+            </section>
+
+            <section className="bg-white rounded-[2.5rem] p-8 md:p-12 border border-slate-100 shadow-sm">
+              <div className="flex items-center gap-4 mb-4">
+                <span className="flex items-center justify-center w-10 h-10 rounded-2xl bg-emerald-700 text-white font-bold text-base shadow-lg shadow-emerald-900/20">5</span>
+                <h3 className="text-2xl font-serif font-bold text-slate-900">Reference Photo</h3>
+              </div>
+              <p className="text-sm text-slate-500 mb-6">Optional. Upload a photo of an arrangement you like and the florist will match it.</p>
+              {referencePreview ? (
+                <div className="relative w-full overflow-hidden rounded-3xl border border-slate-100">
+                  <img src={referencePreview} alt="Your reference" className="h-56 w-full object-cover" />
+                  <button
+                    type="button"
+                    onClick={() => { setReferenceUrl(''); setReferencePreview(''); }}
+                    className="absolute top-3 right-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-slate-700 shadow-sm"
+                  >
+                    Remove
+                  </button>
+                  {isUploadingReference ? (
+                    <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-slate-700 shadow-sm">Uploading...</span>
+                  ) : null}
+                </div>
+              ) : (
+                <label className="flex cursor-pointer items-center justify-center rounded-3xl border-2 border-dashed border-slate-200 px-6 py-10 text-sm font-semibold text-slate-500 transition-colors hover:border-emerald-500 hover:text-emerald-700">
+                  <input type="file" accept="image/jpeg,image/png" className="hidden" onChange={handleReference} />
+                  {isUploadingReference ? 'Uploading...' : 'Choose a photo'}
+                </label>
+              )}
             </section>
           </div>
         </div>
