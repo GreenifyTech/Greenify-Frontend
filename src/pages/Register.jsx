@@ -27,6 +27,7 @@ const Register = () => {
   // One toggle for both password fields: hiding one while the other is shown is
   // how people mistype a confirmation.
   const [shown, setShown] = useState(false);
+  const [shownConfirm, setShownConfirm] = useState(false);
 
   const update = (field) => (event) => setForm((prev) => ({ ...prev, [field]: event.target.value }));
 
@@ -115,7 +116,18 @@ const Register = () => {
             </label>
             <label className="block text-sm">
               <span className="mb-1 block font-medium text-ink">{t('pw_confirm')}</span>
-              <input type={shown ? 'text' : 'password'} value={form.confirm} onChange={update('confirm')} autoComplete="new-password" dir="ltr" className={fieldClass} />
+              <span className="relative block">
+                <input type={shownConfirm ? 'text' : 'password'} value={form.confirm} onChange={update('confirm')} autoComplete="new-password" dir="ltr" className={`${fieldClass} pe-11`} />
+                <button
+                  type="button"
+                  onClick={() => setShownConfirm((value) => !value)}
+                  aria-label={shownConfirm ? t('pw_hide') : t('pw_show')}
+                  aria-pressed={shownConfirm}
+                  className="absolute end-1 top-1/2 -translate-y-1/2 rounded-lg p-2.5 text-ink-soft hover:text-ink"
+                >
+                  {shownConfirm ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </span>
             </label>
           </div>
 

@@ -1,7 +1,7 @@
 import { useState, useContext } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { Leaf, Loader2 } from 'lucide-react';
+import { Eye, EyeOff, Leaf, Loader2 } from 'lucide-react';
 
 import { AuthContext } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
@@ -16,6 +16,7 @@ const Login = () => {
 
   const [form, setForm] = useState({ email: '', password: '' });
   const [submitting, setSubmitting] = useState(false);
+  const [shown, setShown] = useState(false);
 
   const from = location.state?.from?.pathname || '/products';
   const update = (field) => (event) => setForm((prev) => ({ ...prev, [field]: event.target.value }));
@@ -71,14 +72,25 @@ const Login = () => {
               <span className="font-medium text-ink">{t('login_password')}</span>
               <Link to="/forgot-password" className="text-xs font-semibold text-primary">{t('login_forgot')}</Link>
             </span>
-            <input
-              type="password"
-              value={form.password}
-              onChange={update('password')}
-              autoComplete="current-password"
-              dir="ltr"
-              className={fieldClass}
-            />
+            <span className="relative block">
+              <input
+                type={shown ? 'text' : 'password'}
+                value={form.password}
+                onChange={update('password')}
+                autoComplete="current-password"
+                dir="ltr"
+                className={`${fieldClass} pe-11`}
+              />
+              <button
+                type="button"
+                onClick={() => setShown((value) => !value)}
+                aria-label={shown ? t('pw_hide') : t('pw_show')}
+                aria-pressed={shown}
+                className="absolute end-1 top-1/2 -translate-y-1/2 rounded-lg p-2.5 text-ink-soft hover:text-ink"
+              >
+                {shown ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </span>
           </label>
 
           <button

@@ -61,7 +61,7 @@ const Profile = () => {
         });
       } catch (error) {
         console.error("Failed to fetch profile", error);
-        toast.error("Could not load profile details");
+        toast.error(t('prf_load_failed'));
       } finally {
         setLoading(false);
       }
@@ -84,7 +84,7 @@ const Profile = () => {
       setOrders(data.items || []);
     } catch (error) {
       console.error("Failed to load orders", error);
-      toast.error("Failed to load orders");
+      toast.error(t('prf_orders_failed'));
     } finally {
       setLoadingData(false);
     }
@@ -97,7 +97,7 @@ const Profile = () => {
       setBouquets(data || []);
     } catch (error) {
       console.error("Failed to load bouquets", error);
-      toast.error("Failed to load bouquets");
+      toast.error(t('prf_bouquets_failed'));
     } finally {
       setLoadingData(false);
     }
@@ -118,7 +118,7 @@ const Profile = () => {
       // Update immediately if possible or wait for save
       toast.success(t('prf_uploaded'), { id: toastId });
     } catch {
-      toast.error("Avatar upload failed", { id: toastId });
+      toast.error(t('prf_avatar_failed'), { id: toastId });
     }
   };
 
@@ -142,7 +142,7 @@ const Profile = () => {
       setUser({ ...user, ...updated });
       setProfile({ ...profile, ...updated });
       setIsEditing(false);
-      toast.success("Profile updated successfully!");
+      toast.success(t('prf_saved'));
     } catch (error) {
       console.error("UPDATE ERROR DETAILS:", error.response?.data || error.message);
       toast.error(error.response?.data?.detail || "Update failed. Please check your data.");
@@ -441,20 +441,20 @@ const Profile = () => {
                     </div>
 
                     {isEditing && (
-                      <div className="pt-8 flex justify-end gap-4">
+                      <div className="flex justify-end gap-3 pt-6">
                         <button
                           type="button"
                           onClick={() => setIsEditing(false)}
-                          className="px-10 py-4 rounded-2xl font-bold text-slate-600 hover:bg-surface-2 transition-all cursor-pointer"
+                          className="px-5 py-3 rounded-xl text-sm font-semibold text-ink-soft hover:bg-surface-2 transition-colors"
                         >
-                          Cancel
+                          {t('prf_cancel')}
                         </button>
                         <button
                           type="submit"
                           disabled={isSaving}
-                          className="bg-primary text-white px-12 py-4 rounded-2xl font-bold hover:bg-primary/90 transition-all flex items-center gap-3 shadow-lg shadow-emerald-900/10 active:scale-95 disabled:opacity-50 cursor-pointer"
+                          className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90 disabled:opacity-50"
                         >
-                          {isSaving ? <Loader2 size={24} className="animate-spin" /> : <><Save size={24} /> {t('prf_save')}</>}
+                          {isSaving ? <Loader2 size={18} className="animate-spin" /> : <><Save size={18} /> {t('prf_save')}</>}
                         </button>
                       </div>
                     )}
