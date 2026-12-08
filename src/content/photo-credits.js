@@ -61,18 +61,18 @@ const PHOTO_CREDITS = {
     title: "HK SW Leaves with holes.JPG",
   },
   'peace-lily': {
-    artist: "Biswarup Ganguly",
-    licence: "CC BY 3.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/3.0",
-    source: "https://upload.wikimedia.org/wikipedia/commons/9/9d/Spathiphyllum_-_Alipore_-_Kolkata_2013-02-10_4654.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    title: "Spathiphyllum - Alipore - Kolkata 2013-02-10 4654.JPG",
-  },
-  'philodendron': {
-    artist: "Krzysztof Ziarnek, Kenraiz",
+    artist: "Fernando Losada Rodríguez",
     licence: "CC BY-SA 4.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
-    source: "https://upload.wikimedia.org/wikipedia/commons/d/dd/Philodendron_hederaceum_kz1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    title: "Philodendron hederaceum kz1.jpg",
+    source: "https://upload.wikimedia.org/wikipedia/commons/6/64/Spathiphyllum_wallisii.003_-_Aquarium_Finisterrae.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    title: "Spathiphyllum wallisii.003 - Aquarium Finisterrae.jpg",
+  },
+  'philodendron': {
+    artist: "RJ Raawat",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://upload.wikimedia.org/wikipedia/commons/7/78/Philodendron_Oxycardium_Green_Plant_at_Office_Premises_of_The_Samajh_NGO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    title: "Philodendron Oxycardium Green Plant at Office Premises of The Samajh NGO.jpg",
   },
   'pothos': {
     artist: "Spnq",
@@ -89,11 +89,11 @@ const PHOTO_CREDITS = {
     title: "Rosa 'Iceberg' Trepador.jpg",
   },
   'snake-plant': {
-    artist: "Fanti Salms",
-    licence: "CC BY-SA 4.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
-    source: "https://upload.wikimedia.org/wikipedia/commons/3/3d/Dracaena_Trifasciata_Plant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    title: "Dracaena Trifasciata Plant.jpg",
+    artist: "Rajasekhar1961",
+    licence: "CC0",
+    licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    source: "https://upload.wikimedia.org/wikipedia/commons/1/19/Plants_in_my_Home_garden_2026_August_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    title: "Plants in my Home garden 2026 August 02.jpg",
   },
   'spider-plant': {
     artist: "Kempoyy",
@@ -103,11 +103,11 @@ const PHOTO_CREDITS = {
     title: "My own plant.jpg",
   },
   'zz': {
-    artist: "Chimoridan",
-    licence: "CC BY 4.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/4.0",
-    source: "https://upload.wikimedia.org/wikipedia/commons/4/43/Zdj%C4%99cie_produktowe_packshot_-_kwiat_w_ozdobnej_doniczce.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    title: "Zdj\u0119cie produktowe packshot - kwiat w ozdobnej doniczce.jpg",
+    artist: "Dbwolfe",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://upload.wikimedia.org/wikipedia/commons/b/b9/Zamioculcas_zamiifolia_Chameleon_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    title: "Zamioculcas zamiifolia Chameleon 1.jpg",
   },
 };
 
