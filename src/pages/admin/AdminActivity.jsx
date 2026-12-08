@@ -6,7 +6,7 @@ import { adminApi } from '../../api/adminApi';
 import { formatWhen } from '../../components/support/ticketBits';
 import { useLang } from '../../context/LangContext';
 
-const ENTITIES = ['product', 'order', 'user', 'review', 'bouquet', 'ticket'];
+const ENTITIES = ['product', 'order', 'user', 'review', 'bouquet', 'ticket', 'category', 'knowledge'];
 
 const TONE = {
   create: 'bg-primary/10 text-primary border-primary/30',
