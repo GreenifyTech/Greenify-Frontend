@@ -425,7 +425,7 @@ const Profile = () => {
                           disabled={isSaving}
                           className="bg-primary text-white px-12 py-4 rounded-2xl font-bold hover:bg-primary/90 transition-all flex items-center gap-3 shadow-lg shadow-emerald-900/10 active:scale-95 disabled:opacity-50 cursor-pointer"
                         >
-                          {isSaving ? <Loader2 size={24} className="animate-spin" /> : <><Save size={24} /> Save Changes</>}
+                          {isSaving ? <Loader2 size={24} className="animate-spin" /> : <><Save size={24} /> {t('prf_save')}</>}
                         </button>
                       </div>
                     )}

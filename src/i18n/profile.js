@@ -41,6 +41,8 @@ export const profileStrings = {
     prf_view_design: 'View design',
     prf_uploading: 'Uploading the photo...',
     prf_uploaded: 'Photo uploaded. Save changes to apply it.',
+    prf_start_shopping: 'Start shopping',
+    prf_build_bouquet: 'Build a bouquet',
   },
   ar: {
     prf_loading: 'بنحمّل بياناتك...',
@@ -83,5 +85,7 @@ export const profileStrings = {
     prf_view_design: 'شوف التصميم',
     prf_uploading: 'بنرفع الصورة...',
     prf_uploaded: 'الصورة اترفعت. احفظ التعديلات عشان تتطبق.',
+    prf_start_shopping: 'ابدأ التسوق',
+    prf_build_bouquet: 'صمم باقة',
   },
 };

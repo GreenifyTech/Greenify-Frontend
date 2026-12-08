@@ -27,6 +27,8 @@ export const pageStrings = {
     pg_nav_main: 'Main menu',
     pg_footer_line: 'Project Greenify V2 | BIDT #15 | Helwan National University 2026',
     pg_welcome: 'Welcome to Greenify',
+    pg_welcome_sub: 'The next version of this page is being built. The shop, the care guides and the AI doctor are already live.',
+    pg_support_hero: 'Plants for indoor spaces, from Egyptian nurseries, with the care notes that keep them alive. A Helwan National University graduation project.',
   },
   ar: {
     pg_support: 'الدعم',
@@ -55,5 +57,7 @@ export const pageStrings = {
     pg_nav_main: 'القائمة الرئيسية',
     pg_footer_line: 'مشروع جرينيفاي V2 | BIDT #15 | جامعة حلوان الوطنية 2026',
     pg_welcome: 'أهلاً بيك في جرينيفاي',
+    pg_welcome_sub: 'النسخة الجديدة من الصفحة دي بتتبني. المتجر ونصائح العناية وطبيب النبات شغالين بالفعل.',
+    pg_support_hero: 'نباتات للمساحات الداخلية، من مشاتل مصرية، مع نصائح العناية اللي بتخليها عايشة. مشروع تخرج جامعة حلوان الوطنية.',
   },
 };
