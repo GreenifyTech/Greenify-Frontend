@@ -35,7 +35,7 @@ const PAY = {
     errNumber: 'Check the card number.',
     errExpiry: 'Check the expiry date.',
     errCvc: 'Check the security code.',
-    demo: 'Orders are paid in cash on delivery. The card form is a demonstration: nothing is charged, and nothing you type leaves this page. To try it, use 4242 4242 4242 4242 with any future date and any CVC.',
+    demo: 'Orders are paid in cash on delivery. The card form is a demonstration: nothing is charged, and nothing you type leaves this page. To try it, use ⁦4242 4242 4242 4242⁩ with any future date and any ⁦CVC⁩.',
   },
   ar: {
     title: 'الدفع',
@@ -52,7 +52,7 @@ const PAY = {
     errNumber: 'اتأكد من رقم البطاقة.',
     errExpiry: 'اتأكد من تاريخ الانتهاء.',
     errCvc: 'اتأكد من رمز التحقق.',
-    demo: 'الطلب بيتدفع كاش عند الاستلام. نموذج البطاقة للعرض بس: مفيش أي مبلغ بيتحصل، وأي حاجة بتكتبها مش بتخرج من الصفحة. للتجربة استخدم 4242 4242 4242 4242 مع أي تاريخ مستقبلي وأي CVC.',
+    demo: 'الطلب بيتدفع كاش عند الاستلام. نموذج البطاقة للعرض بس: مفيش أي مبلغ بيتحصل، وأي حاجة بتكتبها مش بتخرج من الصفحة. للتجربة استخدم ⁦4242 4242 4242 4242⁩ مع أي تاريخ مستقبلي وأي ⁦CVC⁩.',
   },
 };
 
