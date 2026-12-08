@@ -144,6 +144,9 @@ const Checkout = () => {
   // The governorate is known from the profile, so the customer confirms a filled
   // field instead of walking a list of 27. The picker stays, as a change.
   const [profileGovernorate, setProfileGovernorate] = useState('');
+  // Until the profile answers, the fields it fills are shown as still coming, not
+  // as questions the customer has already answered.
+  const [profileReady, setProfileReady] = useState(false);
   useEffect(() => {
     profileApi.getMe()
       .then((data) => {
@@ -151,8 +154,19 @@ const Checkout = () => {
         setProfileGovernorate(data.governorate);
         setForm((prev) => (prev.governorate ? prev : { ...prev, governorate: data.governorate }));
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => setProfileReady(true));
   }, []);
+
+  // Name and phone arrive with the signed-in user, which can land after first paint.
+  useEffect(() => {
+    if (!user) return;
+    setForm((prev) => ({
+      ...prev,
+      name: prev.name || user.full_name || '',
+      phone: prev.phone || user.phone || '',
+    }));
+  }, [user]);
   const [submitting, setSubmitting] = useState(false);
   const [form, setForm] = useState({
     governorate: '',
@@ -282,9 +296,14 @@ const Checkout = () => {
               <select
                 value={form.governorate}
                 onChange={update('governorate')}
-                className={`${fieldClass} ${form.governorate ? '' : 'text-ink-soft'}`}
+                disabled={!profileReady}
+                className={`${fieldClass} ${form.governorate ? '' : 'text-ink-soft'} ${profileReady ? '' : 'opacity-60'}`}
               >
-                <option value="">{t('choose_governorate')}</option>
+                {profileReady ? (
+                  <option value="">{t('choose_governorate')}</option>
+                ) : (
+                  <option value="">…</option>
+                )}
                 {EGYPT_GOVERNORATES.map((gov) => (
                   <option key={gov.value} value={gov.value}>{governorateLabel(gov.value, lang)}</option>
                 ))}
