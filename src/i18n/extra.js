@@ -11,7 +11,7 @@ const base = {
   en: {
     shop_all: 'Shop all',
     sellers: 'Sellers',
-    search_placeholder: 'Search plants, seeds, tools…',
+    search_placeholder: 'Search the shop',
     search_label: 'Search the shop',
     search: 'Search',
     add_to_cart: 'Add to cart',
@@ -358,7 +358,7 @@ const base = {
   ar: {
     shop_all: 'تسوق الكل',
     sellers: 'البائعون',
-    search_placeholder: 'ابحث عن نبات أو بذور أو أدوات…',
+    search_placeholder: 'ابحث في المتجر',
     search_label: 'ابحث في المتجر',
     search: 'ابحث',
     add_to_cart: 'أضف للسلة',

@@ -11,8 +11,8 @@ const Footer = () => {
 
   const column = (title, links) => (
     <div className="text-start">
-      <h4 className="lab mb-3">{title}</h4>
-      <ul className="space-y-2">
+      <h4 className="lab mb-2">{title}</h4>
+      <ul className="space-y-1.5">
         {links.map((link) => (
           <li key={link.to + link.label}>
             <Link to={link.to} className="text-[15px] text-ink transition-colors hover:text-accent">
@@ -26,13 +26,13 @@ const Footer = () => {
 
   return (
     <footer className="mt-auto border-t-2 border-ink bg-page">
-      <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
-          <div className="text-start">
+      <div className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-5 lg:grid-cols-4">
+          <div className="col-span-2 text-start lg:col-span-1">
             <Link to="/" aria-label="Greenify">
               <span className="wordmark">Greenify<span className="seed" aria-hidden="true" /></span>
             </Link>
-            <p className="mt-3 max-w-[34ch] text-[14px] leading-[1.5] text-muted">{TAGLINE[lang] || TAGLINE.en}</p>
+            <p className="mt-2 max-w-[34ch] text-[14px] leading-[1.5] text-muted">{TAGLINE[lang] || TAGLINE.en}</p>
           </div>
 
           {column(t('shop'), [
@@ -48,9 +48,9 @@ const Footer = () => {
             { to: '/support', label: t('support_hub') },
           ])}
 
-          <div className="text-start">
-            <h4 className="lab mb-3">{t('academic_context')}</h4>
-            <div className="border border-line bg-surface p-4">
+          <div className="col-span-2 text-start lg:col-span-1">
+            <h4 className="lab mb-2">{t('academic_context')}</h4>
+            <div className="border border-line bg-surface p-3">
               <div className="flex items-start gap-3">
                 <img
                   src="https://res.cloudinary.com/dvbpoxaae/image/upload/f_auto,q_auto,w_160,h_160,c_fit/v1796751598/image-b1be3ca2_yc3zlb.jpg"
@@ -73,7 +73,7 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-line pt-4 text-[14px] text-muted md:flex-row">
+        <div className="mt-5 flex flex-col items-center justify-between gap-2 border-t border-line pt-3 text-[14px] text-muted md:flex-row">
           {/* One sentence per language: a Latin run dropped into an Arabic
               sentence gets pushed to the wrong end by bidi. */}
           <p dir="auto">{t('copyright_line', { year: new Date().getFullYear() })}</p>
