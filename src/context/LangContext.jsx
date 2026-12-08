@@ -78,6 +78,10 @@ const translations = {
  'consult_ai_doctor': 'Consult AI Doctor',
  'professional_consultation': 'Professional Consultation',
  'professional_consultation_desc': 'Are you managing a large collection or a greenhouse? Our senior botanists are available for private consultations and custom treatment plans.',
+ 'med_list_pesticides': 'Neem oil · Insecticidal soap · Diatomaceous earth',
+ 'med_list_boosters': 'Liquid seaweed · Bio-stimulants · Worm castings',
+ 'med_list_antifungals': 'Copper fungicide · Baking soda mix · Sulfur powder',
+ 'contact_support': 'Contact support',
 
  // Products
  'filter_title': 'Find a plant...',
@@ -221,6 +225,10 @@ const translations = {
  'consult_ai_doctor': 'استشر الطبيب الآلي',
  'professional_consultation': 'استشارة مهنية',
  'professional_consultation_desc': 'هل تدير مجموعة كبيرة أو صوبة زجاجية؟ كبار علماء النبات لدينا متاحون للاستشارات الخاصة وخطط العلاج المخصصة.',
+ 'med_list_pesticides': 'زيت النيم · صابون حشري · تراب دياتومي',
+ 'med_list_boosters': 'مستخلص الأعشاب البحرية · محفزات حيوية · سماد الدود',
+ 'med_list_antifungals': 'مبيد فطري نحاسي · خليط صودا الخبز · مسحوق الكبريت',
+ 'contact_support': 'تواصل مع الدعم',
  
  // Products
  'filter_title': 'ابحث عن نبات...',
