@@ -42,7 +42,7 @@ export default function Support() {
             {t('pg_support')}
           </h1>
           <p className="text-ink-soft max-w-2xl mx-auto text-lg font-medium">
-            {t('pg_support_hero')}
+            {t('pg_support_lead')}
           </p>
         </div>
 
