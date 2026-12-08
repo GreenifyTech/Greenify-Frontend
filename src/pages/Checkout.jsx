@@ -1,4 +1,4 @@
-import { shippingWords } from '../components/common/shippingText';
+import { shippingWords, totalLabel } from '../components/common/shippingText';
 import { shippingApi } from '../api/shippingApi';
 import { useContext, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -107,7 +107,7 @@ const Checkout = () => {
         <h1 className="mt-4 text-2xl font-extrabold">{t('order_placed')}</h1>
         <p className="mt-1 text-sm text-ink-soft">{t('order_number', { id: placed.order_id })}</p>
         <p className="mt-4 rounded-2xl border border-line bg-surface p-4 text-sm text-ink">
-          {t('pay_cash', { total: formatPrice(placed.total, lang) })}
+          {placed.shipping_status === 'quoted' ? t('pay_cash', { total: formatPrice(placed.total, lang) }) : (lang === 'ar' ? `ادفع ${formatPrice(placed.total, lang)} ثمن الأصناف نقدًا عند الوصول. الشحن ما زال يُحدَّد لاحقاً.` : `Pay ${formatPrice(placed.total, lang)} for the items in cash when it arrives. Shipping is still to be confirmed.`)}
         </p>
         <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-center">
           <Link to={`/orders/${placed.order_id}`} className="rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-on-primary">
@@ -192,7 +192,7 @@ const Checkout = () => {
             ))}
           </ul>
           <div className="mt-3 flex items-center justify-between border-t border-line pt-3 text-sm">
-            <span className="font-semibold">{t('total')}</span>
+            <span className="font-semibold">{terms && terms.configured ? t('total') : totalLabel(null, lang, t('total'))}</span>
             <span className="font-display text-lg font-extrabold text-clay">{formatPrice(cart?.total || 0, lang)}</span>
           </div>
           <p className="mt-2 flex items-center justify-between text-xs text-ink-soft">

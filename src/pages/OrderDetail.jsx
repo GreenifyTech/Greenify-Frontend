@@ -1,4 +1,4 @@
-import { orderShipping, shippingWords } from '../components/common/shippingText';
+import { orderShipping, shippingWords, totalLabel } from '../components/common/shippingText';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Banknote, MapPin, MessageSquare, Package, Sprout } from 'lucide-react';
@@ -224,7 +224,7 @@ const OrderDetail = () => {
                 </div>
               ) : null}
               <div className="flex justify-between border-t border-line pt-2 text-base font-bold">
-                <dt>{removed > 0 ? t('total_due') : t('total')}</dt>
+                <dt>{removed > 0 ? t('total_due') : totalLabel(order, lang, t('total'))}</dt>
                 <dd>{formatPrice(due, lang)}</dd>
               </div>
             </dl>

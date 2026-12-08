@@ -1,3 +1,4 @@
+import { shippingTail } from '../components/common/shippingText';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight, Package, Sprout } from 'lucide-react';
@@ -116,6 +117,7 @@ const OrderHistory = () => {
                     <div className="text-end">
                       <p className="font-display text-lg font-bold">{formatPrice(order.total_amount, lang)}</p>
                       <p className="text-xs text-ink-soft">{tCount('items_count', totalQty)}</p>
+                      {order.shipping_status !== 'quoted' && <p className="text-xs text-ink-soft">{shippingTail(order, lang, formatPrice)}</p>}
                     </div>
                     <ChevronRight size={18} className="text-ink-soft rtl:rotate-180" aria-hidden="true" />
                   </div>
