@@ -1,10 +1,18 @@
-import { createContext, useState, useContext, useEffect } from 'react';
+import { createContext, useState, useContext, useEffect, type ReactNode } from 'react';
+import type { Lang } from '../types/api';
 import { extra } from '../i18n/extra';
 import { pluralForm } from '../i18n/plural';
 
-const LangContext = createContext();
+export interface LangContextValue {
+  lang: Lang;
+  t: (key: string, data?: Record<string, string | number>) => string;
+  tCount: (key: string, count: number) => string;
+  toggleLang: () => void;
+}
 
-const translations = {
+const LangContext = createContext<LangContextValue | undefined>(undefined);
+
+const translations: Record<Lang, Record<string, string>> = {
  en: {
  // Nav
  'shop': 'Shop',
@@ -301,25 +309,28 @@ const translations = {
   }
 };
 
-export const LangProvider = ({ children }) => {
- const [lang, setLang] = useState(localStorage.getItem('lang') || 'en');
+export const LangProvider = ({ children }: { children: ReactNode }) => {
+  const [lang, setLang] = useState<Lang>(() =>
+    localStorage.getItem('lang') === 'ar' ? 'ar' : 'en');
 
-  const t = (key, data = {}) => {
-    let text = translations[lang]?.[key] ?? extra[lang]?.[key] ?? key;
+  const extraDict = extra as Record<Lang, Record<string, string>>;
+
+  const t = (key: string, data: Record<string, string | number> = {}) => {
+    let text: string = translations[lang]?.[key] ?? extraDict[lang]?.[key] ?? key;
     if (typeof text === 'string') {
       Object.keys(data).forEach(k => {
-        text = text.replace(`{{${k}}}`, data[k]);
+        text = text.replace(`{{${k}}}`, String(data[k]));
       });
     }
     return text;
   };
 
   // Counted nouns: pick the form the language wants for this number.
-  const tCount = (key, count) => {
+  const tCount = (key: string, count: number): string => {
     const form = pluralForm(lang, count);
-    const dict = { ...(translations[lang] || {}), ...(extra[lang] || {}) };
+    const dict: Record<string, string> = { ...(translations[lang] ?? {}), ...(extraDict[lang] ?? {}) };
     const text = dict[`${key}_${form}`] ?? dict[`${key}_other`] ?? dict[key] ?? key;
-    return typeof text === 'string' ? text.replace('{{count}}', count) : text;
+    return typeof text === 'string' ? text.replace('{{count}}', String(count)) : key;
   };
 
  const toggleLang = () => {
@@ -341,4 +352,8 @@ export const LangProvider = ({ children }) => {
 };
 
 // eslint-disable-next-line react-refresh/only-export-components
-export const useLang = () => useContext(LangContext);
+export const useLang = (): LangContextValue => {
+  const context = useContext(LangContext);
+  if (!context) throw new Error('useLang must be used inside LangProvider');
+  return context;
+};
