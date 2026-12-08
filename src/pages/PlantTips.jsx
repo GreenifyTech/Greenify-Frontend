@@ -7,7 +7,7 @@ const ScaleStrip = ({ zone, ends, best }) => (
   <div className="sc">
     <svg viewBox="0 0 200 16" aria-hidden="true">
       <use href="#tk" />
-      <rect className="z" x={zone[0]} y="5" width={zone[1]} height="6" />
+      <rect className="z" x={zone[0]} y="3" width={zone[1]} height="10" />
     </svg>
     <div className="ends">
       <span dir="ltr">{ends[0]}</span>
@@ -61,7 +61,7 @@ const PlantTips = () => {
           <symbol id="tk" viewBox="0 0 200 16">
             <line x1="0" y1="8" x2="200" y2="8" stroke="currentColor" strokeWidth="1" />
             {TICKS.map((x) => (
-              <line key={x} x1={x} y1="3" x2={x} y2="13" stroke="currentColor" strokeWidth="1" />
+              <line key={x} x1={x} y1="1" x2={x} y2="15" stroke="currentColor" strokeWidth="1" />
             ))}
           </symbol>
         </defs>
@@ -75,7 +75,7 @@ const PlantTips = () => {
         </header>
         <hr className="rule-double mt-8" />
 
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {tips.map((tip, index) => {
             const strip = copy.strips[index];
             return (
@@ -90,7 +90,7 @@ const PlantTips = () => {
         </div>
       </div>
 
-      <section className="band mt-12">
+      <section className="greenfield mt-12">
         <div className="mx-auto grid w-full max-w-[1200px] items-center gap-8 px-4 py-16 sm:px-6 md:grid-cols-[3fr_2fr]">
           <div>
             <p
@@ -102,7 +102,7 @@ const PlantTips = () => {
             <h2 className="display-m mt-4">
               {t('yellow_leaf_mystery')}
             </h2>
-            <p className="mt-4 max-w-[52ch] text-[17px] leading-[1.6]" style={{ color: 'var(--on-band)' }}>
+            <p className="mt-4 max-w-[52ch] text-[17px] leading-[1.6]" >
               {t('yellow_leaf_desc')}
             </p>
             <div className="mt-6">
@@ -114,12 +114,12 @@ const PlantTips = () => {
             <path
               d="M28 140C28 140 40 60 120 24c30-14 76-6 92 4-6 44-30 96-88 108-38 8-72 4-96 4z"
               fill="var(--warn)"
-              stroke="var(--on-band)"
+              stroke="var(--on-deep)"
               strokeWidth="2"
               strokeLinejoin="round"
             />
-            <path d="M28 140 128 60" stroke="var(--band)" strokeWidth="2" />
-            <path d="M74 96 96 112M96 74 116 92M120 52 138 68M148 40 164 56" stroke="var(--band)" strokeWidth="2" />
+            <path d="M28 140 128 60" stroke="var(--deep)" strokeWidth="2" />
+            <path d="M74 96 96 112M96 74 116 92M120 52 138 68M148 40 164 56" stroke="var(--deep)" strokeWidth="2" />
           </svg>
         </div>
       </section>

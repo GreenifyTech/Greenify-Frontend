@@ -45,10 +45,10 @@ const PlantMedicines = () => {
         </div>
 
         <div className="mt-8 mb-12 grid grid-cols-1 items-stretch gap-4 md:grid-cols-2">
-          <section className="band flex flex-col gap-3 p-8">
-            <p className="lab" style={{ color: 'var(--on-band)' }}>{KICKER_PANEL[lang] || KICKER_PANEL.en}</p>
+          <section className="panel-green flex flex-col gap-3">
+            <p className="lab">{KICKER_PANEL[lang] || KICKER_PANEL.en}</p>
             <h2>{t('when_to_use_medicine')}</h2>
-            <p className="max-w-[46ch] text-[17px] leading-[1.6]" style={{ color: 'var(--on-band)' }}>
+            <p className="max-w-[46ch] text-[17px] leading-[1.6]" >
               {t('when_to_use_medicine_desc')}
             </p>
             <div className="mt-auto pt-4">
