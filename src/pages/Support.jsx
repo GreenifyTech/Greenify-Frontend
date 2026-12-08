@@ -29,14 +29,18 @@ const team = [
 ];
 
 export default function Support() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   return (
     <div className="min-h-screen bg-page pt-28 pb-16 px-4 md:px-8 transition-all duration-300 antialiased">
       <div className="max-w-7xl mx-auto">
         
         {/* HEADER */}
         <div className="text-center mb-16 md:mb-20">
-          <h1 className="text-4xl md:text-5xl font-extrabold text-ink mb-6 tracking-tight">{t('pg_dev_team')}<span className="text-primary">&</span>{t('pg_support')}</h1>
+          <h1 className="text-4xl md:text-5xl font-extrabold text-ink mb-6 tracking-tight">
+            {t('pg_dev_team')}
+            <span className={lang === 'ar' ? undefined : 'text-primary'}>{t('pg_join')}</span>
+            {t('pg_support')}
+          </h1>
           <p className="text-ink-soft max-w-2xl mx-auto text-lg font-medium">
             {t('pg_support_hero')}
           </p>
@@ -50,7 +54,18 @@ export default function Support() {
             <div className="relative z-10">
               <div className="flex items-center gap-3 text-primary font-bold uppercase tracking-widest text-xs mb-6">
                 <GraduationCap size={20} />{t('pg_academic')}</div>
-              <h2 className="text-2xl md:text-3xl font-serif font-bold mb-8">{t('pg_university')}</h2>
+              <div className="mb-8 flex items-center gap-4">
+                <img
+                  src="https://res.cloudinary.com/dvbpoxaae/image/upload/f_auto,q_auto,w_200,h_200,c_fit/v1796751598/image-b1be3ca2_yc3zlb.jpg"
+                  alt={`${t('pg_university')} seal`}
+                  width="72"
+                  height="72"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-16 w-16 shrink-0 rounded-full bg-white object-contain p-1 ring-1 ring-line md:h-20 md:w-20"
+                />
+                <h2 className="text-2xl md:text-3xl font-serif font-bold">{t('pg_university')}</h2>
+              </div>
               <div className="space-y-4 text-ink-soft font-medium text-sm md:text-base">
                 <p className="flex items-center gap-3"><span className="w-1.5 h-1.5 bg-primary-soft0 rounded-full"></span>{t('pg_faculty')}</p>
                 <p className="flex items-center gap-3"><span className="w-1.5 h-1.5 bg-primary-soft0 rounded-full"></span>{t('pg_program')}</p>

@@ -3,6 +3,7 @@ export const pageStrings = {
   en: {
     pg_support: 'Support',
     pg_dev_team: 'Development team',
+    pg_join: ' & ',
     pg_academic: 'Academic context',
     pg_university: 'Helwan National University',
     pg_faculty: 'Faculty of Humanities, Commerce, and Business Administration',
@@ -33,6 +34,7 @@ export const pageStrings = {
   ar: {
     pg_support: 'الدعم',
     pg_dev_team: 'فريق التطوير',
+    pg_join: ' و',
     pg_academic: 'السياق الأكاديمي',
     pg_university: 'جامعة حلوان الوطنية',
     pg_faculty: 'كلية الآداب والعلوم التجارية وإدارة الأعمال',

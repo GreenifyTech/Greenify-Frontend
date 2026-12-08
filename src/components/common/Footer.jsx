@@ -51,7 +51,18 @@ const Footer = () => {
           <div className="text-start">
             <h4 className="lab mb-3">{t('academic_context')}</h4>
             <div className="border border-line bg-surface p-4">
-              <p className="text-[14px] leading-[1.5] text-muted">{t('pg_footer_line')}</p>
+              <div className="flex items-start gap-3">
+                <img
+                  src="https://res.cloudinary.com/dvbpoxaae/image/upload/f_auto,q_auto,w_160,h_160,c_fit/v1796751598/image-b1be3ca2_yc3zlb.jpg"
+                  alt={`${t('pg_university')} seal`}
+                  width="56"
+                  height="56"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-14 w-14 shrink-0 rounded-full bg-white object-contain p-0.5 ring-1 ring-line"
+                />
+                <p className="text-[14px] leading-[1.5] text-muted">{t('pg_footer_line')}</p>
+              </div>
               <div className="mt-3 flex gap-2" aria-hidden="true">
                 <span className="h-2 w-2 rounded-full bg-brand" />
                 <span className="h-2 w-2 rounded-full bg-accent" />
