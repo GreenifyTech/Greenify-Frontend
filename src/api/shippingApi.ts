@@ -12,4 +12,8 @@ export interface ShippingTerms {
 
 export const shippingApi = {
   get: async (): Promise<ShippingTerms> => (await api.get<ShippingTerms>('/shipping')).data,
+  adminGet: async (): Promise<ShippingTerms> => (await api.get<ShippingTerms>('/admin/shipping')).data,
+  // Only the fields given are written; null clears one back to "not set".
+  adminSave: async (changes: Partial<ShippingTerms>): Promise<ShippingTerms> =>
+    (await api.put<ShippingTerms>('/admin/shipping', changes)).data,
 };

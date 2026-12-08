@@ -1,6 +1,6 @@
 import { useContext, useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { ArrowLeft, BookOpen, Flower2, History, LayoutDashboard, LogOut, Menu, MessageSquare, Package, ShoppingCart, Store, Tag, Users, X } from 'lucide-react';
+import { ArrowLeft, BookOpen, Flower2, History, LayoutDashboard, LogOut, Menu, MessageSquare, Package, ShoppingCart, Store, Tag, Truck, Users, X } from 'lucide-react';
 
 import { AuthContext } from '../../context/AuthContext';
 import { useLang } from '../../context/LangContext';
@@ -16,6 +16,7 @@ const AdminLayout = () => {
     { to: '/admin/products', label: t('admin_products'), Icon: Package },
     { to: '/admin/categories', label: t('admin_categories'), Icon: Tag },
     { to: '/admin/orders', label: t('admin_orders'), Icon: ShoppingCart },
+    { to: '/admin/shipping', label: t('admin_shipping'), Icon: Truck },
     { to: '/admin/sellers', label: t('admin_sellers'), Icon: Store },
     { to: '/admin/users', label: t('admin_users'), Icon: Users },
     { to: '/admin/support', label: t('admin_support'), Icon: MessageSquare },
