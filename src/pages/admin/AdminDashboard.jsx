@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
 
 import { dashboardApi } from '../../api/dashboardApi';
@@ -183,23 +183,100 @@ const AdminDashboard = () => {
         </dl>
       </section>
 
-      {/* Trend: one series, no gridlines, peak printed. */}
-      <section className="rounded-[6px] border border-line bg-surface p-5">
-        <div className="flex items-baseline justify-between">
-          <h2 className="text-[15px] font-semibold text-ink">{t('dash_trend')}</h2>
-          {data.sparkline_ready && (
-            <span className="text-[12px] text-muted">{formatPrice(Math.max(...data.trend.map((r) => r.revenue)), lang)}</span>
-          )}
-        </div>
-        {data.trend.some((row) => row.revenue > 0) ? (
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="mt-4 h-32 w-full" role="img" aria-label={t('dash_trend')}>
-            <polygon points={`0,100 ${trendPoints} 100,100`} fill="var(--brand)" opacity="0.08" />
-            <polyline points={trendPoints} fill="none" stroke="var(--brand)" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
-          </svg>
-        ) : (
-          <p className="mt-4 text-[13px] text-muted">{t('dash_trend_empty')}</p>
-        )}
-      </section>
+      {/* Trend: a ladder. The block is the same height in every state. */}
+      {(() => {
+        const view = data.trend_view;
+        const state = view.state;
+        const peakValue = Math.max(...data.trend.map((r) => r.revenue), 1);
+        const locale = lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB';
+        const dayLabel = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString(locale, { day: 'numeric', month: 'short' });
+        const stamp = (iso) => {
+          const d = new Date(iso.endsWith('Z') || iso.includes('+') ? iso : `${iso}Z`);
+          return `${d.toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' })}, ${d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`;
+        };
+        let sub = '';
+        if (state === 'list') sub = t('dash_trend_list', { n: view.orders_total });
+        if (state === 'bars') sub = t('dash_trend_bars', { days: view.active_days });
+        if (state === 'line') sub = t('dash_trend_line', { days: view.active_days, total: view.window_days });
+        const span = state === 'bars' ? data.trend.slice(Math.max(data.trend.findIndex((r) => r.date === view.first_active), 0)) : [];
+        const peakIndex = data.trend.findIndex((r) => r.revenue === peakValue);
+        const lineAxis = [0, 0.25, 0.5, 0.75, 1].map((f) => data.trend[Math.round(f * (data.trend.length - 1))]);
+        return (
+          <section className="rounded-[6px] border border-line bg-surface p-5">
+            <div className="flex items-baseline justify-between gap-3">
+              <h2 className="text-[15px] font-semibold text-ink">{t('dash_trend')}</h2>
+              <span className="text-[12px] text-muted">{t(`dash_rule_${state}`)}</span>
+            </div>
+            {sub && <p className="mt-1 text-[12px] text-ink-soft">{sub}</p>}
+            <p className="mt-1 text-[12px] font-semibold text-accent">{t('dash_state')}: {t(`dash_state_${state}`)}</p>
+            <div className="mt-3 flex h-44 flex-col">
+              {state === 'empty' && <p className="m-auto text-[13px] text-muted">{t('dash_trend_none')}</p>}
+              {state === 'list' && (
+                <div className="flex h-full flex-col">
+                  <ul className="divide-y divide-line text-[13px]">
+                    {view.orders.slice(0, 4).map((row) => (
+                      <li key={row.id} className="grid grid-cols-3 items-center gap-3 py-1.5">
+                        <bdi className="text-ink-soft">{stamp(row.at)}</bdi>
+                        <span className="text-center font-semibold text-ink">{t('order_number', { id: row.id })}</span>
+                        <bdi className="text-end font-semibold text-ink">{formatPrice(row.amount, lang)}</bdi>
+                      </li>
+                    ))}
+                  </ul>
+                  {view.orders_total > 4 && (
+                    <Link to="/admin/orders" className="mt-2 w-fit text-[13px] text-accent underline">
+                      {t('dash_show_all', { n: view.orders_total })}
+                    </Link>
+                  )}
+                </div>
+              )}
+              {state === 'bars' && (
+                <>
+                  <div className="flex min-h-0 flex-1 items-end gap-[3px] border-b border-line" role="img" aria-label={t('dash_trend')}>
+                    {span.map((row) => (
+                      <div key={row.date} className="flex h-full flex-1 flex-col justify-end" title={`${row.date} · ${formatPrice(row.revenue, lang)} · ${t('dash_orders')} ${row.orders}`}>
+                        {row.revenue > 0 && span.length <= 12 && (
+                          <bdi className="text-center text-[11px] text-ink-soft">{Math.round(row.revenue).toLocaleString('en-US')}</bdi>
+                        )}
+                        <div className="w-full rounded-t-[2px] bg-brand" style={{ height: `${row.revenue > 0 ? Math.max((row.revenue / peakValue) * 80, 3) : 0}%` }} />
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-1 flex h-4 gap-[3px] text-[11px] text-muted">
+                    {span.map((row, i) => (
+                      <span key={row.date} className="relative flex-1">
+                        {(i % 4 === 0 || i === span.length - 1) && <bdi className="absolute start-0 whitespace-nowrap">{dayLabel(row.date)}</bdi>}
+                      </span>
+                    ))}
+                  </div>
+                </>
+              )}
+              {state === 'line' && (
+                <>
+                  <div className="relative min-h-0 flex-1 border-b border-line">
+                    <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="h-full w-full" role="img" aria-label={t('dash_trend')}>
+                      <polygon points={`0,100 ${trendPoints} 100,100`} fill="var(--brand)" opacity="0.08" />
+                      <polyline points={trendPoints} fill="none" stroke="var(--brand)" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
+                    </svg>
+                    <span
+                      className="absolute h-[7px] w-[7px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand"
+                      style={{ left: `${(peakIndex / Math.max(data.trend.length - 1, 1)) * 100}%`, top: '8%' }}
+                    />
+                    <bdi
+                      className="absolute -translate-x-1/2 text-[11px] font-semibold text-ink"
+                      style={{ left: `${Math.min(Math.max((peakIndex / Math.max(data.trend.length - 1, 1)) * 100, 4), 96)}%`, top: '-6%' }}
+                    >
+                      {Math.round(peakValue).toLocaleString('en-US')}
+                    </bdi>
+                  </div>
+                  <div className="mt-1 flex h-4 justify-between text-[11px] text-muted">
+                    {lineAxis.map((row, i) => <bdi key={i}>{dayLabel(row.date)}</bdi>)}
+                  </div>
+                </>
+              )}
+            </div>
+          </section>
+        );
+      })()}
 
       {/* The rail: the shop's mechanism, traffic to money. */}
       <section className="grid grid-cols-2 gap-x-6 gap-y-4 border-y border-line py-4 sm:grid-cols-3 lg:grid-cols-6">
