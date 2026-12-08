@@ -91,6 +91,8 @@ const Register = () => {
             <label className="block text-sm">
               <span className="mb-1 block font-medium text-ink">{t('register_password')}</span>
               <input type="password" value={form.password} onChange={update('password')} autoComplete="new-password" dir="ltr" className={fieldClass} />
+              {/* The hint belongs to the field it describes, not to the row below it. */}
+              <span className="mt-1 block text-xs font-normal text-ink-soft">{t('register_password_short')}</span>
             </label>
             <label className="block text-sm">
               <span className="mb-1 block font-medium text-ink">{t('register_phone')}</span>
@@ -117,8 +119,6 @@ const Register = () => {
               <input value={form.area} onChange={update('area')} autoComplete="street-address" dir="auto" className={fieldClass} />
             </label>
           </div>
-
-          <p className="text-xs text-ink-soft">{t('register_password_short')}</p>
 
           <button
             type="submit"
