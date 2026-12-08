@@ -53,10 +53,6 @@ export const adminApi = {
     const response = await api.patch(`/admin/orders/${orderId}/status`, { status });
     return response.data;
   },
-  approvePayment: async (orderId) => {
-    const response = await api.patch(`/admin/orders/${orderId}/approve-payment`);
-    return response.data;
-  },
 
   // Users
   getUsers: async () => {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Banknote, Boxes, Clock, Package, ShoppingCart, Users } from 'lucide-react';
+import { Banknote, Boxes, Clock, ShoppingCart, Users } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 import { adminApi } from '../../api/adminApi';
@@ -50,7 +50,6 @@ const AdminDashboard = () => {
     { key: 'users', label: t('admin_customers'), value: stats?.total_users ?? 0, Icon: Users },
     { key: 'products', label: t('admin_live_products'), value: stats?.total_products ?? 0, Icon: Boxes },
     { key: 'pending', label: t('admin_pending_orders'), value: stats?.pending_orders ?? 0, Icon: Clock },
-    { key: 'payments', label: t('admin_pending_payments'), value: stats?.pending_payments ?? 0, Icon: Package },
   ];
 
   return (
