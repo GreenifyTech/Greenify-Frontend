@@ -106,31 +106,46 @@ export const legal = {
       kicker: 'Terms',
       title: 'What an order here means',
       intro:
-        'These are the terms of an academic demonstration. They are written to be true of what the software actually does, not to imitate a shop you would find on the high street.',
+        'These terms cover what happens when you order from Greenify: what you are buying, what you pay, how it reaches you, and what to do if something is wrong.',
       sections: [
         {
           heading: 'What Greenify is',
           body: [
-            'A graduation project built by students at Helwan National University, submitted as BIDT #15. It is not a registered business and it does not trade.',
+            'Greenify is an online plant shop selling houseplants, plant medicines and care supplies in Egypt. Orders are placed on this site and paid for in cash when they arrive.',
           ],
         },
         {
           heading: 'Placing an order',
           body: [
-            'Placing an order creates a record in the demonstration database: the items, the total, the address and the phone number you give. Payment is cash on delivery, so no money moves through the site.',
-            'Because this is a demonstration, an order is not a contract of sale and no goods are dispatched.',
+            'Placing an order records the items, the total, the delivery address and the phone number you give. We use that number to reach you about the order.',
+            'Payment is cash on delivery: you pay the courier when the order arrives. The site does not take card payments, and no card number, expiry or security code is collected, transmitted or stored anywhere.',
           ],
         },
         {
           heading: 'Prices and stock',
           body: [
-            'Prices are in Egyptian pounds and are demonstration values. Stock counts are seeded, not live, and the catalogue may be reset at any time.',
+            'Prices are in Egyptian pounds and cover the item only. Delivery is charged separately: 75 EGP per order in Cairo and Giza, free on orders of 1,500 EGP or more.',
+            'Stock counts are kept by the shop. If an item you ordered turns out to be unavailable, we will contact you on the number you gave before the order is sent, and you can take a replacement or leave that item out.',
+          ],
+        },
+        {
+          heading: 'Delivery',
+          body: [
+            'We deliver in Cairo and Giza, within 2 to 5 working days of the order being confirmed. We deliver to the address you give at checkout, so please check the address and the phone number before you place the order.',
+          ],
+        },
+        {
+          heading: 'Returns and exchange',
+          body: [
+            'Plants are living things, so a return has to happen quickly. If a plant arrives damaged or is not what you ordered, contact us within 48 hours of delivery with a photo of the plant as it arrived, and we will replace it or refund it.',
+            'Because of that, we cannot take back a plant that has been repotted, pruned, or kept beyond that window. Pots, soil and medicines can be returned unused, in their packaging, within 14 days.',
+            'A refund on an order paid in cash is made in cash or by transfer, at the time we agree the return.',
           ],
         },
         {
           heading: 'Accounts',
           body: [
-            'You are responsible for keeping your own login to yourself. The demonstration accounts exist so the project can be reviewed, and they may be removed when the project closes.',
+            'You are responsible for keeping your own login to yourself. If you think someone else has used your account, contact us and we will help you secure it.',
           ],
         },
         {
@@ -145,37 +160,52 @@ export const legal = {
       kicker: 'الشروط',
       title: 'ماذا يعني الطلب هنا',
       intro:
-        'هذه شروط عرض أكاديمي، مكتوبة لتكون صحيحة عمّا يفعله البرنامج فعلاً، لا لتشبه متجراً في الشارع.',
+        'تغطي هذه الشروط ما يحدث عند الطلب من جرينيفاي: ما تشتريه، وما تدفعه، وكيف يصل إليك، وما تفعله إن كان هناك خطأ.',
       sections: [
         {
           heading: 'ما هو جرينيفاي',
           body: [
-            'مشروع تخرّج لطلاب جامعة حلوان الوطنية، مقدَّم برقم BIDT #15. ليس شركة مسجّلة ولا يمارس التجارة.',
+            'جرينيفاي متجر نباتات أونلاين يبيع نباتات المنزل ومستحضرات النبات ومستلزمات العناية في مصر. تُسجَّل الطلبات على هذا الموقع ويُدفع ثمنها نقدًا عند الاستلام.',
           ],
         },
         {
           heading: 'إتمام الطلب',
           body: [
-            'إتمام الطلب ينشئ سجلاً في قاعدة بيانات العرض: الأصناف والإجمالي والعنوان ورقم الهاتف الذي تعطيه. الدفع عند الاستلام، فلا يمرّ أي مال عبر الموقع.',
-            'ولأنه عرض أكاديمي، فالطلب ليس عقد بيع ولا تُشحَن أي منتجات.',
+            'إتمام الطلب يسجّل الأصناف والإجمالي وعنوان التوصيل ورقم الهاتف الذي تعطيه، ونستخدم هذا الرقم للتواصل معك بشأن الطلب.',
+            'الدفع عند الاستلام: تدفع للمندوب عند وصول الطلب. الموقع لا يقبل الدفع بالبطاقة، ولا يُجمع أو يُرسَل أو يُخزَّن في النظام أي رقم بطاقة أو تاريخ انتهاء أو رمز تحقق.',
           ],
         },
         {
           heading: 'الأسعار والمخزون',
           body: [
-            'الأسعار بالجنيه المصري وهي قيم عرض. أعداد المخزون مُدخلة تجريبياً وليست حيّة، وقد يُعاد الكتالوج إلى حالته الأولى في أي وقت.',
+            'الأسعار بالجنيه المصري وتشمل الصنف فقط. التوصيل يُحسب بشكل منفصل: 75 جنيهًا للطلب في القاهرة والجيزة، ومجاني للطلبات التي تبلغ 1,500 جنيه أو أكثر.',
+            'أعداد المخزون محفوظة لدى المتجر. وإذا تبيّن أن صنفًا طلبته غير متاح، سنتواصل معك على الرقم الذي أعطيته قبل إرسال الطلب، ويمكنك اختيار بديل أو استبعاد هذا الصنف.',
+          ],
+        },
+        {
+          heading: 'التوصيل',
+          body: [
+            'نوصّل في القاهرة والجيزة، خلال 2 إلى 5 أيام عمل من تأكيد الطلب. التوصيل يتم إلى العنوان الذي تعطيه عند إتمام الطلب، فراجع العنوان ورقم الهاتف قبل الطلب.',
+          ],
+        },
+        {
+          heading: 'الاستبدال والاسترجاع',
+          body: [
+            'النباتات كائنات حيّة، فالإرجاع لا بد أن يكون سريعًا. إذا وصل النبات تالفًا أو مختلفًا عمّا طلبته، تواصل معنا خلال 48 ساعة من الاستلام مع صورة للنبات كما وصل، وسنستبدله أو نرد ثمنه.',
+            'ولهذا لا يمكن استرجاع نبات أُعيد تدويره في أصيص آخر، أو قُلمت أجزاؤه، أو مضى على استلامه أكثر من هذه المدة. الأصص والتربة والمستحضرات يمكن إرجاعها غير مستعملة وبعبوتها خلال 14 يومًا.',
+            'يُردّ ثمن الطلب المدفوع نقدًا نقدًا أو بتحويل، في الوقت الذي نتفق فيه على الإرجاع.',
           ],
         },
         {
           heading: 'الحسابات',
           body: [
-            'أنت مسؤول عن الحفاظ على بيانات دخولك. حسابات العرض موجودة لمراجعة المشروع، وقد تُحذف عند انتهائه.',
+            'أنت مسؤول عن الحفاظ على بيانات دخولك. وإذا ظننت أن أحدًا استخدم حسابك، تواصل معنا وسنساعدك في تأمينه.',
           ],
         },
         {
           heading: 'نصائح النبات',
           body: [
-            'ملاحظات العناية وإجابات طبيب النبات إرشاد عام لنباتات المنزل في مصر وليست ضماناً. النبات كائن حيّ والظروف في كل بيت تختلف، فاستخدم حكمك قبل تنفيذ أي نصيحة.',
+            'ملاحظات العناية وإجابات طبيب النبات إرشاد عام لنباتات المنزل في مصر وليست ضمانًا. النبات كائن حيّ والظروف في كل بيت تختلف، فاستخدم حكمك قبل تنفيذ أي نصيحة.',
           ],
         },
       ],

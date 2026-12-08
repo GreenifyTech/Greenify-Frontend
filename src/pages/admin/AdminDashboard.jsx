@@ -263,8 +263,8 @@ const AdminDashboard = () => {
                   <bdi className="shrink-0 text-[12px] text-muted">{count(row.count)}</bdi>
                 </span>
                 {row.example && (
-                  <span className="q-example mt-0.5 block truncate text-[12px] text-muted">
-                    <bdi dir="auto">{row.example}</bdi>
+                  <span className="q-example mt-0.5 block truncate text-[12px] text-muted" dir="auto">
+                    {row.example}
                   </span>
                 )}
               </span>

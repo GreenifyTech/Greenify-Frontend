@@ -6,40 +6,52 @@ import { governorateLabel } from '../constants/egypt';
 
 /* Everything on this page is either read from the terms the admin has set or
    says plainly that they are not set yet. Nothing here is a default. */
+/* Western digits with a thousands separator in both languages, so a figure on
+   this page reads the same as the same figure on the Terms page. */
+const money = (n) => Number(n).toLocaleString('en-US');
+
 const COPY = {
   en: {
     kicker: 'Shipping',
     title: 'How delivery works',
-    intro: 'What the shop charges for delivery, how long it takes and where it delivers. These come from the shop settings.',
-    pendingTitle: 'The shipping terms are being finalised',
-    pending: 'The fee, the free-delivery threshold, the delivery time and the list of governorates have not been published yet. Until they are, an order is placed with its shipping marked "to be confirmed" and no delivery fee is added.',
+    intro: 'What the shop charges for delivery, how long it takes and where it delivers.',
     payTitle: 'Payment',
     pay: 'Payment is cash on delivery. The site does not take card payments.',
     feeTitle: 'Delivery fee',
-    fee: (n) => `${n} EGP per order.`,
-    free: (n) => `Delivery is free on orders of ${n} EGP or more.`,
+    fee: (n) => `${money(n)} EGP per order, in Cairo and Giza.`,
+    free: (n) => `Delivery is free on orders of ${money(n)} EGP or more.`,
     noFree: 'There is no free-delivery threshold.',
     timeTitle: 'Delivery time',
-    days: (a, b) => (a === b ? `${a} working days.` : `${a} to ${b} working days.`),
+    days: (a, b) =>
+      a === b
+        ? `${a} working days from the day the order is confirmed.`
+        : `${a} to ${b} working days from the day the order is confirmed.`,
     whereTitle: 'Where we deliver',
+    wrongTitle: 'If something is wrong',
+    wrong: 'A plant that arrives damaged or is not what you ordered is replaced or refunded. The full policy is in the',
+    wrongLink: 'Terms',
     contact: 'A question about a delivery?',
     contactLink: 'Contact us',
   },
   ar: {
     kicker: 'الشحن',
     title: 'كيف يعمل التوصيل',
-    intro: 'ما يحسبه المتجر مقابل التوصيل، وكم يستغرق، وإلى أين يصل. هذه القيم تأتي من إعدادات المتجر.',
-    pendingTitle: 'شروط الشحن قيد الإعداد',
-    pending: 'لم تُنشر بعد قيمة رسوم التوصيل، ولا حدّ التوصيل المجاني، ولا مدة التوصيل، ولا قائمة المحافظات. إلى أن تُنشر، يُسجَّل الطلب وشحنه مكتوب عليه «يُحدَّد لاحقاً» ولا تُضاف أي رسوم توصيل.',
+    intro: 'ما يحسبه المتجر مقابل التوصيل، وكم يستغرق، وإلى أين يصل.',
     payTitle: 'الدفع',
     pay: 'الدفع عند الاستلام. الموقع لا يقبل الدفع بالبطاقة.',
     feeTitle: 'رسوم التوصيل',
-    fee: (n) => `${n} جنيهاً للطلب الواحد.`,
-    free: (n) => `التوصيل مجاني للطلبات التي تبلغ ${n} جنيهاً أو أكثر.`,
+    fee: (n) => `${money(n)} جنيهًا للطلب الواحد، في القاهرة والجيزة.`,
+    free: (n) => `التوصيل مجاني للطلبات التي تبلغ ${money(n)} جنيهًا أو أكثر.`,
     noFree: 'لا يوجد حدّ للتوصيل المجاني.',
     timeTitle: 'مدة التوصيل',
-    days: (a, b) => (a === b ? `${a} أيام عمل.` : `من ${a} إلى ${b} أيام عمل.`),
+    days: (a, b) =>
+      a === b
+        ? `${a} أيام عمل من يوم تأكيد الطلب.`
+        : `من ${a} إلى ${b} أيام عمل من يوم تأكيد الطلب.`,
     whereTitle: 'أين نوصّل',
+    wrongTitle: 'لو في مشكلة',
+    wrong: 'النبات الذي يصل تالفًا أو مختلفًا عمّا طلبته يُستبدل أو يُردّ ثمنه. السياسة كاملة في',
+    wrongLink: 'صفحة الشروط',
     contact: 'لديك سؤال عن توصيل؟',
     contactLink: 'تواصل معنا',
   },
@@ -66,13 +78,6 @@ const Shipping = () => {
       <p className="mt-5 max-w-[42rem] text-[17px] leading-[1.7] text-muted">{c.intro}</p>
 
       <div className="legal mt-4">
-        {!terms && !failed && <p className="text-muted" aria-live="polite">…</p>}
-        {(failed || (terms && !configured)) && (
-          <section>
-            <h2>{c.pendingTitle}</h2>
-            <p>{c.pending}</p>
-          </section>
-        )}
         <section>
           <h2>{c.payTitle}</h2>
           <p>{c.pay}</p>
@@ -94,6 +99,13 @@ const Shipping = () => {
             </section>
           </>
         )}
+        {!terms && !failed && <p className="text-muted" aria-live="polite">…</p>}
+        <section>
+          <h2>{c.wrongTitle}</h2>
+          <p>
+            {c.wrong} <Link to="/terms" className="underline">{c.wrongLink}</Link>
+          </p>
+        </section>
         <section>
           <p>{c.contact} <Link to="/support" className="underline">{c.contactLink}</Link></p>
         </section>
