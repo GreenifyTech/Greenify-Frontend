@@ -13,6 +13,7 @@ import { track } from '../utils/analytics';
 import { EGYPT_GOVERNORATES, governorateLabel } from '../constants/egypt';
 import { useLang } from '../context/LangContext';
 import { formatPrice } from '../utils/formatCurrency';
+import { productLineName } from '../utils/productName';
 
 
 /* Payment. Cash on delivery is the only method that takes money. The card form
@@ -434,7 +435,7 @@ const Checkout = () => {
           <ul className="mt-3 space-y-2 text-sm">
             {cartItems.map((item) => (
               <li key={item.id} className="flex justify-between gap-3">
-                <span className="truncate text-ink-soft">{item.product_name} x {item.quantity}</span>
+                <span className="truncate text-ink-soft">{productLineName(item, lang)} x {item.quantity}</span>
                 <span className="whitespace-nowrap font-semibold">{formatPrice(item.subtotal, lang)}</span>
               </li>
             ))}

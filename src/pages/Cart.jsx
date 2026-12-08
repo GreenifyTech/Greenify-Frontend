@@ -5,6 +5,7 @@ import { Banknote, Minus, Plus, Sprout, Trash2 } from 'lucide-react';
 import { CartContext } from '../context/CartContext';
 import { useLang } from '../context/LangContext';
 import { formatPrice } from '../utils/formatCurrency';
+import { productLineName } from '../utils/productName';
 import { shippingApi } from '../api/shippingApi';
 import { fromLabel, lowestFee, shippingWords, totalLabel } from '../components/common/shippingText';
 
@@ -83,7 +84,7 @@ const Cart = () => {
             <li key={item.id} className="flex gap-4 rounded-2xl border border-line bg-surface p-3 sm:p-4">
               <Link to={`/products/${item.product_id}`} className="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-primary-soft">
                 {item.product_image ? (
-                  <img src={item.product_image} alt={item.product_name} className="h-full w-full object-cover" />
+                  <img src={item.product_image} alt={productLineName(item, lang)} className="h-full w-full object-cover" />
                 ) : (
                   <span className="flex h-full w-full items-center justify-center text-primary">
                     <Sprout size={24} aria-hidden="true" />
@@ -94,13 +95,13 @@ const Cart = () => {
               <div className="flex min-w-0 flex-grow flex-col gap-1">
                 <div className="flex items-start justify-between gap-2">
                   <Link to={`/products/${item.product_id}`} className="truncate font-semibold text-ink hover:text-primary">
-                    {item.product_name}
+                    {productLineName(item, lang)}
                   </Link>
                   <button
                     type="button"
                     onClick={() => remove(item)}
                     disabled={busyId === item.id}
-                    aria-label={`${t('remove')}: ${item.product_name}`}
+                    aria-label={`${t('remove')}: ${productLineName(item, lang)}`}
                     className="rounded-lg p-1.5 text-ink-soft hover:bg-surface-2 hover:text-danger disabled:opacity-40"
                   >
                     <Trash2 size={16} aria-hidden="true" />
