@@ -2,6 +2,7 @@ import { useContext, useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { ArrowLeft, BookOpen, Flower2, History, LayoutDashboard, LogOut, Menu, MessageSquare, Package, ShoppingCart, Store, Tag, Truck, Users, X } from 'lucide-react';
 
+import { Emblem } from './Logo';
 import { AuthContext } from '../../context/AuthContext';
 import { useLang } from '../../context/LangContext';
 
@@ -55,7 +56,7 @@ const AdminLayout = () => {
       <div className="mx-auto flex max-w-7xl gap-6 px-4 py-6 sm:px-6 lg:px-8">
         <aside className="sticky top-6 hidden h-fit w-56 shrink-0 rounded-2xl border border-line bg-surface p-4 lg:block">
           <Link to="/" className="flex items-center gap-2 px-2 py-1 font-display text-lg font-bold">
-            <Store size={18} aria-hidden="true" className="text-primary" />
+            <Emblem height={20} className="text-ink" />
             {t('admin_title')}
           </Link>
           <div className="mt-4">

@@ -1,3 +1,4 @@
+import Logo, { Emblem } from '../common/Logo';
 import { Link } from 'react-router-dom';
 import { useLang } from '../../context/LangContext';
 
@@ -30,7 +31,7 @@ const Footer = () => {
         <div className="grid grid-cols-2 gap-x-6 gap-y-5 lg:grid-cols-4">
           <div className="col-span-2 text-start lg:col-span-1">
             <Link to="/" aria-label="Greenify">
-              <span className="wordmark">Greenify<span className="seed" aria-hidden="true" /></span>
+              <Logo size={15} />
             </Link>
             <p className="mt-2 max-w-[34ch] text-[14px] leading-[1.5] text-muted">{TAGLINE[lang] || TAGLINE.en}</p>
           </div>
@@ -54,6 +55,9 @@ const Footer = () => {
             <h4 className="lab mb-2">{t('academic_context')}</h4>
             <div className="border border-line bg-surface p-3">
               <div className="flex items-start gap-3">
+                <span className="shrink-0 text-ink" title="Greenify">
+                  <Emblem height={24} />
+                </span>
                 <img
                   src="https://res.cloudinary.com/dvbpoxaae/image/upload/f_auto,q_auto,w_160,h_160,c_fit/v1796751598/image-b1be3ca2_yc3zlb.jpg"
                   alt={`${t('pg_university')} seal`}

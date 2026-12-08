@@ -247,6 +247,15 @@
     .wordmark { font-size: 24px; }
   }
 
+  /* The same wordmark without the clay dot: the emblem carries the identity
+     wherever it appears, so the dot would be a second accent in one place. */
+  .wordmark-plain {
+    font: 700 1em/1 var(--f-disp);
+    color: var(--ink);
+    white-space: nowrap;
+    letter-spacing: -0.01em;
+  }
+
   .wordmark .seed {
     width: 7px; height: 7px;
     border-radius: 50%;

@@ -1,0 +1,5 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Greenify">
+  <path d="M22 62h56l-6 25a6 6 0 0 1-6 5H34a6 6 0 0 1-6-5z" stroke-width="10"/>
+  <path d="M50 58V30" stroke-width="10"/>
+  <path d="M50 42c-12-3-18-11-18-22 12 0 18 9 18 18 0-9 6-18 18-18 0 11-6 19-18 22z" fill="currentColor" stroke="none"/>
+  </svg>

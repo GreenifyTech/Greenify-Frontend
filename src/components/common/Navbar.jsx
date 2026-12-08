@@ -1,3 +1,4 @@
+import Logo from './Logo';
 import { useContext, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
@@ -111,7 +112,7 @@ const Navbar = () => {
       <header className="sticky top-0 z-[100] bg-page">
         <div className="mx-auto flex max-w-[1200px] items-center gap-x-3 px-4 py-3 sm:px-6">
           <Link to="/" className="shrink-0" aria-label="Greenify">
-            <span className="wordmark">Greenify<span className="seed" aria-hidden="true" /></span>
+            <Logo size={32} />
           </Link>
 
           <nav aria-label={t('pg_nav_main')} className="hidden shrink-0 items-center gap-x-4 xl:flex">
@@ -185,7 +186,7 @@ const Navbar = () => {
       >
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between border-b border-line px-4 py-3">
-            <span className="wordmark">Greenify<span className="seed" aria-hidden="true" /></span>
+            <Logo size={24} />
             <button
               type="button"
               onClick={closeMobileMenu}
