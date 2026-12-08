@@ -9,11 +9,12 @@ const fieldClass =
   'w-full rounded-xl border border-field-line bg-page px-3 py-2.5 text-sm text-ink focus:border-primary';
 
 /**
- * Password reset. The screen reports what the shop actually did, never what it
- * hoped to do: when no mailbox is connected the API answers "unavailable", and
- * this page tells the person to contact the shop instead of claiming a code was
- * sent. The same page is used whether or not the address has an account, so it
- * cannot be used to find out who is registered.
+ * Password reset. The screen reports which of three things the shop did, never
+ * what it hoped to do: a code went out, the address has no account, or the shop
+ * cannot send mail at the moment. Each needs a different next step, so the page
+ * repeats the API's answer instead of guessing. Telling "no account" apart from
+ * "code sent" does reveal whether an address is registered; the owner accepted
+ * that trade for a shop this size because a dead end is worse than the leak.
  */
 const ForgotPassword = () => {
   const { t } = useLang();
@@ -36,9 +37,17 @@ const ForgotPassword = () => {
     setBusy(true);
     try {
       const data = await authApi.requestPasswordReset(email.trim());
-      setStep(data?.delivery ? 'code' : 'cannot');
+      // The API says which of the three things happened. The screen repeats it
+      // rather than guessing, because "we cannot send" and "no account here"
+      // need different next steps and used to read the same.
+      if (data?.status === 'sent') setStep('code');
+      else if (data?.status === 'no_account') setStep('no_account');
+      else setStep('cannot');
     } catch (err) {
-      setError(err?.response?.data?.detail || t('pw_reset_failed'));
+      // A validation error answers with a list of objects, which would crash the
+      // page if rendered as a child. Only a plain sentence is shown.
+      const detail = err?.response?.data?.detail;
+      setError(typeof detail === 'string' ? detail : t('pw_reset_failed'));
     } finally {
       setBusy(false);
     }
@@ -98,6 +107,16 @@ const ForgotPassword = () => {
               </button>
             </form>
           </>
+        )}
+
+        {step === 'no_account' && (
+          <div className="mt-4 space-y-4">
+            <p className="text-sm font-semibold text-ink">{t('pw_reset_no_account_title')}</p>
+            <p className="text-sm text-ink-soft">{t('pw_reset_no_account_body')}</p>
+            <Link to="/register" className="btn2 inline-flex">
+              {t('pw_reset_no_account_cta')}
+            </Link>
+          </div>
         )}
 
         {step === 'cannot' && (
