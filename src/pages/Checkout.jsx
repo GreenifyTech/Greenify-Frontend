@@ -32,7 +32,7 @@ const Checkout = () => {
   const [placed, setPlaced] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [form, setForm] = useState({
-    governorate: 'Cairo',
+    governorate: '',
     area: '',
     name: user?.full_name || '',
     phone: user?.phone || '',
@@ -47,6 +47,10 @@ const Checkout = () => {
 
   const submit = async (event) => {
     event.preventDefault();
+    if (!form.governorate) {
+      toast.error(t('choose_governorate'));
+      return;
+    }
     if (!form.area.trim() || !form.phone.trim() || !form.name.trim()) {
       toast.error(t('required_field'));
       return;
@@ -60,16 +64,23 @@ const Checkout = () => {
         items: cartItems.map((item) => ({ product_id: item.product_id, quantity: item.quantity })),
         payment_method: 'cash_on_delivery',
         shipping_address: `${form.governorate}, ${form.area}`,
+        shipping_governorate: form.governorate,
         contact_name: form.name.trim(),
         contact_phone: form.phone.trim(),
         notes: form.notes,
         idempotency_key: attemptKey.current,
       });
       setPlaced(order);
-      await clearCart();
+      // The server already emptied the cart. Refreshing it here is housekeeping,
+      // and a failure must not read as a failed order.
+      clearCart().catch(() => {});
     } catch (err) {
       const detail = err?.response?.data?.detail;
-      toast.error(typeof detail === 'string' ? detail : t('no_results_body'));
+      // A validator rejection arrives as a list of field errors, not a sentence.
+      const fieldMessage = Array.isArray(detail)
+        ? detail.map((row) => String(row?.msg || '').replace(/^Value error,\s*/, '')).filter(Boolean)[0]
+        : null;
+      toast.error(typeof detail === 'string' ? detail : fieldMessage || t('order_failed'));
     } finally {
       inFlight.current = false;
       setSubmitting(false);
@@ -115,6 +126,7 @@ const Checkout = () => {
             <label className="block text-sm">
               <span className="mb-1 block font-medium text-ink">{t('governorate')}</span>
               <select value={form.governorate} onChange={update('governorate')} className={fieldClass}>
+                <option value="">{t('choose_governorate')}</option>
                 {EGYPT_GOVERNORATES.map((gov) => (
                   <option key={gov} value={gov}>{gov}</option>
                 ))}
