@@ -445,3 +445,10 @@ html[lang="ar"] p[class*="text-[10px]"],
 html[lang="ar"] span[class*="text-[10px]"] {
   font-size: 13px;
 }
+
+/* The quotation marks around a quoted example are drawn by CSS, not typed
+   into the string. The example itself carries its own direction on the bdi
+   element, so an Arabic sentence inside an English card (and the reverse)
+   keeps its quotes on the correct side. */
+.q-example::before { content: "\201C"; }
+.q-example::after { content: "\201D"; }

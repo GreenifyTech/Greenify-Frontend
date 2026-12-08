@@ -33,7 +33,14 @@ export interface DashboardReports {
   products: ReportBlock<{ name: string; name_ar: string | null; units: number }>;
   questions: {
     total: number;
-    groups: { condition: string; no_match: boolean; count: number; share: number; example: string }[];
+    groups: {
+      condition: string;
+      condition_ar: string;
+      no_match: boolean;
+      count: number;
+      share: number;
+      example: string;
+    }[];
     reason: string | null;
   };
 }

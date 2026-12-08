@@ -255,14 +255,16 @@ const AdminDashboard = () => {
               <span className="min-w-0 flex-1">
                 <span className="flex items-baseline gap-2">
                   <span className="min-w-0 flex-1 truncate text-ink" dir="auto">
-                    {row.no_match ? t('dash_rep_no_match') : row.condition}
+                    {row.no_match
+                      ? t('dash_rep_no_match')
+                      : (lang === 'ar' && row.condition_ar ? row.condition_ar : row.condition)}
                   </span>
                   <bdi className="shrink-0 font-semibold text-ink-soft">{row.share}%</bdi>
                   <bdi className="shrink-0 text-[12px] text-muted">{count(row.count)}</bdi>
                 </span>
                 {row.example && (
-                  <span className="mt-0.5 block truncate text-[12px] text-muted" dir="auto">
-                    &ldquo;{row.example}&rdquo;
+                  <span className="q-example mt-0.5 block truncate text-[12px] text-muted">
+                    <bdi dir="auto">{row.example}</bdi>
                   </span>
                 )}
               </span>
