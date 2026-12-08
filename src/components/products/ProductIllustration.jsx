@@ -16,12 +16,28 @@ const shapes = {
   // Monstera deliciosa: a split leaf on its petiole.
   'monstera': (
     <>
-      <path d="M100 132v-28" />
-      {/* Two deep splits cut into each side of a rounded blade: the notches are
-          gaps in the outline, not ticks drawn around it. */}
-      <path d="M100 104c-20 2-36-6-44-20l16-6c-10-6-16-16-16-28 10-2 18 0 24 6 2-14 10-22 20-22s18 8 20 22c6-6 14-8 24-6 0 12-6 22-16 28l16 6c-8 14-24 22-44 20Z" />
-      <path d="M100 102V36" />
-      <path d="M100 88 76 78M100 88l24-10M100 66 82 52M100 66l18-14" />
+      <path d="M100 132v-24" />
+      {/* Real gaps: the margin is four open subpaths a side that simply stop at
+          each split, and each split is a V of two strokes meeting near the
+          midrib. Nothing is painted over the leaf, so the drawing survives any
+          surface it sits on. */}
+      <g>
+        <path d="M100 108C86 107 78 103 72 95" />
+        <path d="M64 88C58 82 56 74 58 66" />
+        <path d="M62 56C64 48 70 42 76 38" />
+        <path d="M84 34C88 31 94 30 100 30" />
+        <path d="M100 108C114 107 122 103 128 95" />
+        <path d="M136 88C142 82 144 74 142 66" />
+        <path d="M138 56C136 48 130 42 124 38" />
+        <path d="M116 34C112 31 106 30 100 30" />
+        <path d="M72 95 88 88M64 88 88 84" />
+        <path d="M58 66 86 64M62 56 86 58" />
+        <path d="M76 38 92 46M84 34 94 42" />
+        <path d="M128 95 112 88M136 88 112 84" />
+        <path d="M142 66 114 64M138 56 114 58" />
+        <path d="M124 38 108 46M116 34 106 42" />
+        <path d="M100 106V32" />
+      </g>
     </>
   ),
 
@@ -113,13 +129,16 @@ const shapes = {
   // Watering can: body, top handle, long spout with a rose.
   'watering-can': (
     <>
-      <path d="M86 70h40l-4 58H90Z" />
-      <path d="M84 70h44" />
-      <path d="M110 70c0-24 26-24 26 0" />
-      <path d="M90 100C72 96 54 84 42 68" />
-      <path d="M42 68 28 62l2 14Z" />
-      <path d="M28 52l-6-4M22 68l-8 0M40 44l-2-8" />
-      <path d="M96 86h20" />
+      {/* One connected silhouette: body, tapered spout rising off the body, and
+          a wide rose at its end. The rose is the shape that makes it a can. */}
+      <path d="M92 78h40l-4 50H96Z" />
+      <path d="M90 78h44" />
+      <path d="M100 78c0-20 26-20 26 0" />
+      <path d="M92 94C76 92 60 82 46 68" />
+      <path d="M92 108C76 104 60 90 46 78" />
+      <path d="M46 68 28 56l-4 30 22-8Z" />
+      <path d="M34 60v22M40 62v18" strokeWidth="2" />
+      <path d="M100 92h22" />
     </>
   ),
 };
