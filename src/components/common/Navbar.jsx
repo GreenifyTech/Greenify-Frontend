@@ -1,5 +1,6 @@
 import { useContext, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { ShoppingCart } from 'lucide-react';
 import { AuthContext } from '../../context/AuthContext';
 import { CartContext } from '../../context/CartContext';
 import { useLang } from '../../context/LangContext';
@@ -75,7 +76,7 @@ const Navbar = () => {
             <span className="wordmark">Greenify<span className="seed" aria-hidden="true" /></span>
           </Link>
 
-          <nav aria-label="Main" className="order-4 flex w-full flex-wrap items-center gap-x-4 lg:order-none lg:w-auto">
+          <nav aria-label="Main" className="order-4 hidden w-full flex-wrap items-center gap-x-4 sm:flex lg:order-none lg:w-auto">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
@@ -90,14 +91,16 @@ const Navbar = () => {
 
           <div className="ms-auto flex flex-wrap items-center justify-end gap-1.5">
             <div className="hidden w-36 lg:block">{searchField('nav-search')}</div>
-            <button type="button" onClick={toggleTheme} className="btn2 !px-3 !text-[13px]" aria-label={themeLabel}>
+            <button type="button" onClick={toggleTheme} className="btn2 hidden !px-3 !text-[13px] sm:inline-flex" aria-label={themeLabel}>
               <span dir="auto">{themeLabel}</span>
             </button>
-            <button type="button" onClick={toggleLang} className="btn2 !px-3 !text-[13px]" aria-label={t('language_toggle')}>
+            <button type="button" onClick={toggleLang} className="btn2 hidden !px-3 !text-[13px] sm:inline-flex" aria-label={t('language_toggle')}>
               <span dir="auto">{langLabel}</span>
             </button>
-            <Link to="/cart" className="btn2 !px-3 !text-[13px]" aria-label={`${t('cart')} (${itemCount})`}>
-              <span dir="ltr">{t('cart')} ({itemCount})</span>
+            <Link to="/cart" className="btn2 !px-2 !text-[13px] sm:!px-3" aria-label={`${t('cart')} (${itemCount})`}>
+              <ShoppingCart size={16} className="sm:hidden" aria-hidden="true" />
+              <span className="hidden sm:inline" dir="ltr">{t('cart')}</span>
+              <span dir="ltr">({itemCount})</span>
             </Link>
             {isSeller && (
               <Link to="/seller" className="btn2 hidden lg:inline-flex !px-3 !text-[13px]">{t('seller_hub')}</Link>
@@ -111,9 +114,9 @@ const Navbar = () => {
                 <button type="button" onClick={logout} className="btn2 hidden sm:inline-flex !px-3 !text-[13px]">{t('logout')}</button>
               </>
             ) : (
-              <Link to="/login" className="btn !px-4 !text-[15px]">{t('login')}</Link>
+              <Link to="/login" className="btn hidden !px-4 !text-[15px] sm:inline-flex">{t('login')}</Link>
             )}
-            <button type="button" onClick={openMobileMenu} className="btn2 lg:hidden" aria-label="Menu">Menu</button>
+            <button type="button" onClick={openMobileMenu} className="btn2 !px-2 sm:!px-3 lg:hidden" aria-label={t('menu')}>{t('menu')}</button>
           </div>
         </div>
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
@@ -129,7 +132,7 @@ const Navbar = () => {
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between border-b border-line px-4 py-3">
             <span className="wordmark">Greenify<span className="seed" aria-hidden="true" /></span>
-            <button type="button" onClick={closeMobileMenu} className="btn2" aria-label="Close">Close</button>
+            <button type="button" onClick={closeMobileMenu} className="btn2" aria-label={t('close')}>{t('close')}</button>
           </div>
 
           <div className="space-y-2 overflow-y-auto p-4">
@@ -154,6 +157,18 @@ const Navbar = () => {
                 {t('admin')}
               </Link>
             )}
+
+            <div className="pt-4">
+              <p className="lab">{t('display_settings')}</p>
+              <div className="mt-3 flex gap-2">
+                <button type="button" onClick={toggleLang} className="btn2 flex-1">
+                  <span dir="auto">{langLabel}</span>
+                </button>
+                <button type="button" onClick={toggleTheme} className="btn2 flex-1">
+                  <span dir="auto">{themeLabel}</span>
+                </button>
+              </div>
+            </div>
           </div>
 
           <div className="mt-auto border-t border-line p-4">

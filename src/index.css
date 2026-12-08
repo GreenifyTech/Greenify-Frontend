@@ -234,6 +234,12 @@
     color: var(--ink);
     white-space: nowrap;
   }
+  /* Below the sm breakpoint the header is one row rather than two: the mark
+     shrinks so the cart and the menu sit beside it instead of wrapping under. */
+  @media (max-width: 639px) {
+    .wordmark { font-size: 24px; }
+  }
+
   .wordmark .seed {
     width: 7px; height: 7px;
     border-radius: 50%;
