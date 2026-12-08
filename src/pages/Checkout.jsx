@@ -6,7 +6,7 @@ import toast from 'react-hot-toast';
 import { CartContext } from '../context/CartContext';
 import { AuthContext } from '../context/AuthContext';
 import { orderApi } from '../api/orderApi';
-import { EGYPT_GOVERNORATES } from '../constants/egypt';
+import { EGYPT_GOVERNORATES, governorateLabel } from '../constants/egypt';
 import { useLang } from '../context/LangContext';
 import { formatPrice } from '../utils/formatCurrency';
 
@@ -110,7 +110,7 @@ const Checkout = () => {
     );
   }
 
-  const fieldClass = 'w-full rounded-xl border border-line bg-page px-3 py-2.5 text-sm text-ink focus:border-primary focus:outline-none';
+  const fieldClass = 'w-full rounded-xl border border-field-line bg-page px-3 py-2.5 text-sm text-ink focus:border-primary focus:outline-none';
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
@@ -125,10 +125,14 @@ const Checkout = () => {
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block text-sm">
               <span className="mb-1 block font-medium text-ink">{t('governorate')}</span>
-              <select value={form.governorate} onChange={update('governorate')} className={fieldClass}>
+              <select
+                value={form.governorate}
+                onChange={update('governorate')}
+                className={`${fieldClass} ${form.governorate ? '' : 'text-ink-soft'}`}
+              >
                 <option value="">{t('choose_governorate')}</option>
                 {EGYPT_GOVERNORATES.map((gov) => (
-                  <option key={gov} value={gov}>{gov}</option>
+                  <option key={gov.value} value={gov.value}>{governorateLabel(gov.value, lang)}</option>
                 ))}
               </select>
             </label>

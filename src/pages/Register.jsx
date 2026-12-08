@@ -4,7 +4,7 @@ import toast from 'react-hot-toast';
 import { Mail, Lock, User, Phone, MapPin, ArrowRight, Loader2, Globe, Leaf } from 'lucide-react';
 import { AuthContext } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
-import { EGYPT_GOVERNORATES } from '../constants/egypt';
+import { EGYPT_GOVERNORATES, governorateLabel } from '../constants/egypt';
 
 const Register = () => {
  const { lang, t } = useLang();
@@ -152,7 +152,7 @@ const Register = () => {
  className="w-full bg-slate-50 text-slate-900 pl-12 pr-5 py-3.5 rounded-xl outline-none focus:ring-2 focus:ring-green-500 transition-all appearance-none cursor-pointer border border-transparent focus:border-green-500"
  >
  {EGYPT_GOVERNORATES.map(gov => (
- <option key={gov} value={gov} className="">{gov}</option>
+ <option key={gov.value} value={gov.value} className="">{governorateLabel(gov.value, lang)}</option>
  ))}
  </select>
  <Globe size={20} className="absolute left-4 top-4 text-slate-400" />

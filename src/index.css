@@ -14,6 +14,7 @@
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-line: var(--line);
+  --color-field-line: var(--field-line);
   --color-primary: var(--primary);
   --color-primary-soft: var(--primary-soft);
   --color-on-primary: var(--on-primary);
@@ -33,6 +34,7 @@
   --ink: #1b1633;
   --ink-soft: #5b5670;
   --line: #ded7cb;
+  --field-line: #988c74;
   --primary: #3a2db8;
   --primary-soft: #e8e5fb;
   --on-primary: #ffffff;
@@ -55,6 +57,7 @@
   --ink: #f1eff8;
   --ink-soft: #a9a3c2;
   --line: #332e4a;
+  --field-line: #6f6a9c;
   --primary: #9a8cff;
   --primary-soft: #2a2450;
   --on-primary: #12101f;
@@ -80,6 +83,13 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+
+  /* A placeholder is text: it takes the muted ink instead of the browser's grey. */
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--ink-soft);
+    opacity: 1;
   }
 
   h1, h2, h3, h4, h5, h6 {

@@ -61,7 +61,7 @@ const AiDoctor = () => {
             maxLength={500}
             dir="auto"
             placeholder={t('doctor_placeholder')}
-            className="mt-1 min-h-28 w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm [unicode-bidi:plaintext]"
+            className="mt-1 min-h-28 w-full rounded-xl border border-field-line bg-surface px-3 py-2 text-sm [unicode-bidi:plaintext]"
           />
         </label>
         <p className="mt-1 text-end text-[11px] text-ink-soft">{symptoms.length}/500</p>

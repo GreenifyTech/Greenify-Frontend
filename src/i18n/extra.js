@@ -319,7 +319,7 @@ const base = {
     subtotal: 'المجموع الفرعي',
     total: 'الإجمالي',
     checkout: 'إتمام الطلب',
-    delivery_note: 'التوصيل يُنسّق مع المندوب. ادفع نقدًا عند وصول الصندوق.',
+    delivery_note: 'يتم التوصيل عن طريق المندوب. ادفع نقدًا عند وصول الصندوق.',
     continue_shopping: 'متابعة التسوق',
     remove: 'إزالة',
     items_count_zero: 'لا أصناف',
