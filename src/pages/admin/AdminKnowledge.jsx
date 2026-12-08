@@ -50,6 +50,12 @@ const AdminKnowledge = () => {
     Object.entries(entry.fields).forEach(([name, field]) => {
       next[name] = field.value ?? '';
     });
+    // The internal reference travels with the entry: document, page, and the
+    // sentence as the source wrote it. It is saved with the entry and never
+    // reaches a customer's answer.
+    Object.entries(entry.reference || {}).forEach(([name, value]) => {
+      next[name] = value ?? '';
+    });
     setForm(next);
   };
 
@@ -199,6 +205,55 @@ const AdminKnowledge = () => {
                     </div>
                   </div>
                 ))}
+              </div>
+
+              <div className="mt-6 rounded-xl border border-line bg-surface-2 p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-soft">
+                    {t('kb_ref_title')}
+                  </p>
+                  <span className="rounded-full border border-line px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-ink-soft">
+                    {t('kb_ref_kept')}
+                  </span>
+                </div>
+                <p className="mt-1 max-w-xl text-xs leading-relaxed text-ink-soft">{t('kb_ref_hint')}</p>
+                <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                  <div>
+                    <label className="text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-soft" htmlFor="kb-ref-document">
+                      {t('kb_ref_document')}
+                    </label>
+                    <input
+                      id="kb-ref-document"
+                      value={form.ref_document ?? ''}
+                      onChange={(event) => setForm({ ...form, ref_document: event.target.value })}
+                      dir="auto"
+                      className="mt-0.5 w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-primary focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-soft" htmlFor="kb-ref-page">
+                      {t('kb_ref_page')}
+                    </label>
+                    <input
+                      id="kb-ref-page"
+                      value={form.ref_page ?? ''}
+                      onChange={(event) => setForm({ ...form, ref_page: event.target.value })}
+                      dir="auto"
+                      className="mt-0.5 w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-primary focus:outline-none"
+                    />
+                  </div>
+                </div>
+                <label className="mt-2 block text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-soft" htmlFor="kb-ref-text">
+                  {t('kb_ref_text')}
+                </label>
+                <textarea
+                  id="kb-ref-text"
+                  rows={3}
+                  dir="auto"
+                  value={form.ref_text ?? ''}
+                  onChange={(event) => setForm({ ...form, ref_text: event.target.value })}
+                  className="mt-0.5 w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-primary focus:outline-none"
+                />
               </div>
 
               <div className="mt-5 flex flex-wrap items-center justify-end gap-2">

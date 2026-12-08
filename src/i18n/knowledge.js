@@ -41,6 +41,13 @@ export const knowledgeStrings = {
     kb_reset_done: 'The written text is back.',
     kb_kind_rule: 'Answer',
     kb_kind_plant: 'Plant',
+    kb_ref_title: 'Internal reference',
+    kb_ref_hint:
+      'Where this entry came from, and the sentence exactly as the document states it. Kept for the editor and for anyone checking an answer. Never shown to a customer, and never turned into advice: the label on the product is the authority on any amount.',
+    kb_ref_document: 'Document',
+    kb_ref_page: 'Page',
+    kb_ref_text: 'The sentence as written',
+    kb_ref_kept: 'internal only',
   },
   ar: {
     admin_knowledge: 'قاعدة معرفة المساعد',
@@ -83,5 +90,12 @@ export const knowledgeStrings = {
     kb_reset_done: 'النص الأصلي رجع.',
     kb_kind_rule: 'رد',
     kb_kind_plant: 'نبات',
+    kb_ref_title: 'مرجع داخلي',
+    kb_ref_hint:
+      'المدخل ده جه منين، والجملة زي ما المستند كتبها بالظبط. محفوظة للمحرر ولأي حد بيراجع رد. مبتظهرش للعميل أبداً، ومش بتتحول لنصيحة: الملصق على المنتج هو المرجع في أي كمية.',
+    kb_ref_document: 'المستند',
+    kb_ref_page: 'الصفحة',
+    kb_ref_text: 'الجملة زي ما هي مكتوبة',
+    kb_ref_kept: 'داخلي فقط',
   },
 };
