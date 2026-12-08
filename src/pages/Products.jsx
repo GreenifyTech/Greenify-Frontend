@@ -10,7 +10,6 @@ import { useLang } from '../context/LangContext';
 import ProductCard from '../components/products/ProductCard';
 
 const SORT_OPTIONS = [
-  { value: 'relevance', labelKey: 'sort_relevance' },
   { value: 'newest', labelKey: 'sort_newest' },
   { value: 'price_asc', labelKey: 'sort_price_low' },
   { value: 'price_desc', labelKey: 'sort_price_high' },
@@ -123,7 +122,12 @@ const Products = () => {
 
   const q = searchParams.get('q') || '';
   const category = searchParams.get('category') || '';
-  const sort = searchParams.get('sort') || 'relevance';
+  // "Best match" only exists when there is something to match. With no query the
+  // shop shows its own arrangement, which is a choice rather than a ranking.
+  const sortOptions = q
+    ? [{ value: 'relevance', labelKey: 'sort_best_match' }, ...SORT_OPTIONS]
+    : [{ value: 'featured', labelKey: 'sort_featured' }, ...SORT_OPTIONS];
+  const sort = searchParams.get('sort') || (q ? 'relevance' : 'featured');
   const minPrice = searchParams.get('min') || '';
   const maxPrice = searchParams.get('max') || '';
   const inStock = searchParams.get('stock') === '1';
@@ -271,7 +275,7 @@ const Products = () => {
             onChange={(event) => updateParams({ sort: event.target.value })}
             className="field h-11 min-w-[11.5rem] text-[15px]"
           >
-            {SORT_OPTIONS.map((option) => (
+            {sortOptions.map((option) => (
               <option key={option.value} value={option.value}>{t(option.labelKey)}</option>
             ))}
           </select>
