@@ -29,14 +29,14 @@ const FilterPanel = ({ facets, category, rating, stock, onCategory, onRating, on
   };
 
   const chip = (isActive) =>
-    `flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-start text-sm ${
-      isActive ? 'bg-primary-soft font-semibold text-primary' : 'text-ink hover:bg-surface-2'
+    `flex w-full items-center justify-between rounded-[4px] px-3 py-2 text-start text-[15px] ${
+      isActive ? 'bg-brand font-semibold text-on-brand' : 'text-ink hover:bg-surface-2'
     }`;
 
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">{t('category')}</h3>
+        <h3 className="mb-2 lab">{t('category')}</h3>
         <ul className="space-y-1">
           <li>
             <button type="button" onClick={() => onCategory('')} className={chip(category === '')}>
@@ -60,7 +60,7 @@ const FilterPanel = ({ facets, category, rating, stock, onCategory, onRating, on
       </div>
 
       <form onSubmit={submitPrice}>
-        <h3 className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">{t('price')}</h3>
+        <h3 className="mb-2 lab">{t('price')}</h3>
         <div className="flex items-center gap-2">
           <input
             type="number"
@@ -70,7 +70,7 @@ const FilterPanel = ({ facets, category, rating, stock, onCategory, onRating, on
             onChange={(event) => setMinDraft(event.target.value)}
             placeholder={t('min')}
             aria-label={t('min')}
-            className="w-full rounded-lg border border-line bg-surface px-2 py-1.5 text-sm text-ink focus:border-primary"
+            className="field h-10 w-full text-sm"
           />
           <span className="text-ink-soft">-</span>
           <input
@@ -81,20 +81,20 @@ const FilterPanel = ({ facets, category, rating, stock, onCategory, onRating, on
             onChange={(event) => setMaxDraft(event.target.value)}
             placeholder={t('max')}
             aria-label={t('max')}
-            className="w-full rounded-lg border border-line bg-surface px-2 py-1.5 text-sm text-ink focus:border-primary"
+            className="field h-10 w-full text-sm"
           />
         </div>
-        <button type="submit" className="mt-2 w-full rounded-lg border border-line px-2 py-1.5 text-sm font-semibold text-ink hover:border-primary hover:text-primary">
+        <button type="submit" className="btn1 mt-2 h-10 w-full">
           {t('apply_filters')}
         </button>
       </form>
 
       <div>
-        <h3 className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">{t('rating')}</h3>
+        <h3 className="mb-2 lab">{t('rating')}</h3>
         <select
           value={rating}
           onChange={(event) => onRating(event.target.value)}
-          className="w-full rounded-lg border border-line bg-surface px-2 py-1.5 text-sm text-ink focus:border-primary"
+          className="field h-10 w-full text-sm"
         >
           <option value="">{t('any_rating')}</option>
           {RATING_OPTIONS.map((value) => (
@@ -114,7 +114,7 @@ const FilterPanel = ({ facets, category, rating, stock, onCategory, onRating, on
       </label>
 
       {showClear ? (
-        <button type="button" onClick={onClear} className="text-sm font-semibold text-clay hover:underline">
+        <button type="button" onClick={onClear} className="text-sm font-semibold text-brand hover:underline">
           {clearLabel}
         </button>
       ) : null}
@@ -254,21 +254,21 @@ const Products = () => {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <header className="mb-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-clay">{t('shop_all')}</p>
-        <h1 className="mt-1 text-2xl font-extrabold sm:text-3xl">
+    <div className="mx-auto max-w-[1200px] px-5 py-12 sm:px-6 lg:px-8">
+      <header className="mb-10 max-w-[46rem]">
+        <p className="lab">{t('shop_all')}</p>
+        <h1 className="display-m mt-4">
           {q ? `${t('results_for')} "${q}"` : t('shop_all')}
         </h1>
-        <p className="mt-1 text-sm text-ink-soft">
+        <p className="mt-4 text-[17px] leading-[1.6] text-muted">
           {loading ? t('loading_products') : tCount('products_count', total)}
         </p>
       </header>
 
-      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-8 flex flex-col gap-3 border-b border-line pb-6 sm:flex-row sm:items-center sm:justify-between">
         <form onSubmit={submitSearch} role="search" className="relative w-full sm:max-w-md">
           <label htmlFor="results-search" className="sr-only">{t('search_label')}</label>
-          <Search size={16} aria-hidden="true" className="pointer-events-none absolute inset-y-0 start-3 my-auto text-ink-soft" />
+          <Search size={16} aria-hidden="true" className="pointer-events-none absolute inset-y-0 start-3 my-auto text-muted" />
           <input
             id="results-search"
             key={q}
@@ -276,17 +276,17 @@ const Products = () => {
             type="search"
             defaultValue={q}
             placeholder={t('search_placeholder')}
-            className="w-full rounded-xl border border-line bg-surface py-2.5 ps-9 pe-3 text-sm text-ink placeholder:text-ink-soft/70 focus:border-primary"
+            className="field h-11 w-full ps-10 text-[15px]"
           />
         </form>
 
         <div className="flex items-center gap-2">
-          <label htmlFor="sort" className="text-sm text-ink-soft">{t('sort_by_label')}</label>
+          <label htmlFor="sort" className="text-sm text-muted">{t('sort_by_label')}</label>
           <select
             id="sort"
             value={sort}
             onChange={(event) => updateParams({ sort: event.target.value })}
-            className="min-w-[10.5rem] rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-primary"
+            className="field h-11 min-w-[11.5rem] text-[15px]"
           >
             {SORT_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>{t(option.labelKey)}</option>
@@ -295,9 +295,9 @@ const Products = () => {
         </div>
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-[240px_1fr]">
+      <div className="grid gap-10 lg:grid-cols-[264px_1fr]">
         <aside className="hidden lg:block">
-          <div className="sticky top-24 rounded-2xl border border-line bg-surface p-4">
+          <div className="sticky top-28 rounded-[6px] border border-line bg-surface p-6">
             <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold text-ink">
               <SlidersHorizontal size={16} aria-hidden="true" /> {t('filters')}
             </h2>
@@ -305,12 +305,12 @@ const Products = () => {
           </div>
         </aside>
 
-        <details className="rounded-2xl border border-line bg-surface p-4 lg:hidden">
+        <details className="rounded-[6px] border border-line bg-surface p-6 lg:hidden">
           <summary className="flex cursor-pointer items-center justify-between text-sm font-semibold text-ink">
             <span className="flex items-center gap-2">
               <Filter size={16} aria-hidden="true" /> {t('filters')}
               {activeFilterCount > 0 && (
-                <span className="rounded-full bg-primary px-2 py-0.5 text-xs text-on-primary">{activeFilterCount}</span>
+                <span className="rounded-full bg-brand px-2 py-0.5 text-xs font-semibold text-on-brand">{activeFilterCount}</span>
               )}
             </span>
             <span className="text-xs text-ink-soft">{t('apply_filters')}</span>
@@ -322,27 +322,27 @@ const Products = () => {
 
         <section>
           {error && (
-            <div className="mb-4 rounded-xl border border-line bg-surface p-3 text-sm text-danger">{t('no_results_body')}</div>
+            <div className="mb-4 rounded-[4px] border border-danger/40 bg-surface p-4 text-sm text-danger">{t('no_results_body')}</div>
           )}
 
           {loading ? (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
               {[0, 1, 2, 3, 4, 5].map((key) => (
-                <div key={key} className="skeleton h-72 rounded-2xl" aria-hidden="true" />
+                <div key={key} className="skeleton h-[22rem] rounded-[6px]" aria-hidden="true" />
               ))}
             </div>
           ) : products.length === 0 ? (
-            <div className="rounded-2xl border border-line bg-surface p-10 text-center">
-              <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-primary-soft text-primary">
+            <div className="rounded-[6px] border border-line bg-surface px-8 py-16 text-center">
+              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-[6px] bg-surface-2 text-brand">
                 <Sprout size={24} aria-hidden="true" />
               </span>
-              <h2 className="mt-4 text-lg font-bold">{t('no_results_title')}</h2>
-              <p className="mt-1 text-sm text-ink-soft">{t('no_results_body')}</p>
+              <h2 className="display-s mt-6">{t('no_results_title')}</h2>
+              <p className="mt-3 text-[15px] leading-[1.6] text-muted">{t('no_results_body')}</p>
               {canClear ? (
                 <button
                   type="button"
                   onClick={clearAction}
-                  className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-on-primary"
+                  className="btn1 mt-8"
                 >
                   <X size={14} aria-hidden="true" /> {clearLabel}
                 </button>
@@ -350,7 +350,7 @@ const Products = () => {
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 {products.map((product) => (
                   <ProductCard key={product.id} product={product} onAddToCart={handleAddToCart} />
                 ))}
@@ -362,16 +362,16 @@ const Products = () => {
                     type="button"
                     onClick={() => updateParams({ page: String(page - 1) }, false)}
                     disabled={page <= 1}
-                    className="inline-flex items-center gap-1 rounded-xl border border-line bg-surface px-3 py-2 text-sm font-semibold text-ink disabled:opacity-40"
+                    className="btn1 inline-flex items-center gap-2 px-4 py-2.5 disabled:opacity-40"
                   >
                     <ChevronLeft size={16} className="rtl:rotate-180" aria-hidden="true" /> {t('prev_page')}
                   </button>
-                  <span className="text-sm text-ink-soft">{t('page_x_of_y', { page, pages })}</span>
+                  <span className="text-sm font-semibold text-muted">{t('page_x_of_y', { page, pages })}</span>
                   <button
                     type="button"
                     onClick={() => updateParams({ page: String(page + 1) }, false)}
                     disabled={page >= pages}
-                    className="inline-flex items-center gap-1 rounded-xl border border-line bg-surface px-3 py-2 text-sm font-semibold text-ink disabled:opacity-40"
+                    className="btn1 inline-flex items-center gap-2 px-4 py-2.5 disabled:opacity-40"
                   >
                     {t('next_page')} <ChevronRight size={16} className="rtl:rotate-180" aria-hidden="true" />
                   </button>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Loader2, Plus, Sprout, Star } from 'lucide-react';
+import { Plus, Sprout, Star } from 'lucide-react';
 import { useLang } from '../../context/LangContext';
 import { formatPrice } from '../../utils/formatCurrency';
 
@@ -19,11 +19,12 @@ const ProductCard = ({ product, onAddToCart }) => {
     lang === 'ar' && product.category?.name_ar ? product.category.name_ar : product.category?.name;
   const rating = Number(product.rating_avg) || 0;
   const ratingCount = Number(product.rating_count) || 0;
+  const soldOut = product.stock === 0;
 
   const handleAdd = async (event) => {
     event.preventDefault();
     event.stopPropagation();
-    if (product.stock === 0 || isAdding) return;
+    if (soldOut || isAdding) return;
     setIsAdding(true);
     try {
       await onAddToCart(product);
@@ -33,71 +34,75 @@ const ProductCard = ({ product, onAddToCart }) => {
   };
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-shadow hover:shadow-lg">
+    <article className="flex flex-col overflow-hidden rounded-[6px] border border-line bg-surface">
       <Link to={`/products/${product.id}`} className="relative block">
-        <div className="aspect-[4/3] overflow-hidden bg-surface-2">
+        <div className="aspect-[4/3] overflow-hidden border-b border-line bg-surface-2">
           {product.image_url ? (
-            <img
-              src={product.image_url}
-              alt={title}
-              loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
+            <img src={product.image_url} alt={title} loading="lazy" className="h-full w-full object-cover" />
           ) : (
-            <div className="flex h-full w-full items-center justify-center bg-primary-soft text-primary">
-              <Sprout size={40} aria-hidden="true" />
+            <div className="flex h-full w-full items-center justify-center">
+              <Sprout size={56} strokeWidth={1.25} className="text-brand opacity-40" aria-hidden="true" />
             </div>
           )}
         </div>
 
         {hasDiscount && (
-          <span className="absolute end-3 top-3 rounded-lg bg-clay px-2 py-1 text-[11px] font-bold text-white">
+          <span className="absolute end-3 top-3 rounded-[2px] bg-accent px-2 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-on-brand">
             -{off}%
           </span>
         )}
-        {product.stock === 0 && (
-          <span className="absolute start-3 top-3 rounded-lg bg-ink px-2 py-1 text-[11px] font-semibold text-page">
+        {soldOut && (
+          <span className="absolute start-3 top-3 rounded-[2px] bg-ink px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-page">
             {t('out_of_stock')}
           </span>
         )}
       </Link>
 
-      <div className="flex flex-grow flex-col gap-2 p-4">
-        <div className="flex items-center justify-between gap-2 text-xs text-ink-soft">
-          <span className="truncate rounded-md bg-surface-2 px-2 py-0.5 font-medium">
-            {categoryName || t('shop_all')}
-          </span>
+      <div className="flex flex-grow flex-col gap-2 p-[20px]">
+        <div className="flex items-center justify-between gap-2">
+          <span className="lab truncate">{categoryName || t('shop_all')}</span>
           {ratingCount > 0 && (
-            <span className="inline-flex shrink-0 items-center gap-1" aria-label={tCount('reviews_short', ratingCount)}>
-              <Star size={13} className="fill-wheat text-wheat" aria-hidden="true" />
+            <span
+              className="inline-flex shrink-0 items-center gap-1 text-[13px] text-muted"
+              aria-label={tCount('reviews_short', ratingCount)}
+            >
+              <Star size={13} className="fill-warn text-warn" aria-hidden="true" />
               <span className="font-semibold text-ink">{rating.toFixed(1)}</span>
               <span>({ratingCount})</span>
             </span>
           )}
         </div>
 
-        <Link to={`/products/${product.id}`} className="line-clamp-2 text-base font-semibold leading-snug text-ink hover:text-primary">
+        <Link
+          to={`/products/${product.id}`}
+          className="line-clamp-2 font-display text-[18px] font-semibold leading-snug text-ink transition-colors hover:text-brand"
+        >
           {title}
         </Link>
 
         {product.seller?.full_name && (
-          <p className="text-xs text-ink-soft">{t('by_seller', { name: product.seller.full_name })}</p>
+          <p className="text-[13px] text-muted">{t('by_seller', { name: product.seller.full_name })}</p>
         )}
 
-        <div className="mt-auto space-y-2.5 pt-3">
+        <div className="mt-auto space-y-3 pt-2">
           <div className="flex items-baseline gap-2">
-            <p className="whitespace-nowrap font-display text-lg font-bold text-clay">{formatPrice(effective, lang)}</p>
-            {hasDiscount && <p className="whitespace-nowrap text-xs text-ink-soft line-through">{formatPrice(price, lang)}</p>}
+            <p className="whitespace-nowrap font-display text-[19px] font-semibold text-ink">
+              {formatPrice(effective, lang)}
+            </p>
+            {hasDiscount && (
+              <p className="whitespace-nowrap text-[13px] text-muted line-through">{formatPrice(price, lang)}</p>
+            )}
           </div>
           <button
             type="button"
             onClick={handleAdd}
-            disabled={product.stock === 0 || isAdding}
+            disabled={soldOut || isAdding}
             aria-label={`${t('add_to_cart')}: ${title}`}
-            className="inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-primary px-3 py-2 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+            aria-busy={isAdding}
+            className="btn2 w-full whitespace-nowrap"
           >
-            {isAdding ? <Loader2 size={16} className="animate-spin" /> : <Plus size={16} />}
-            <span>{t('add_to_cart')}</span>
+            <Plus size={16} aria-hidden="true" />
+            <span>{isAdding ? t('adding') : t('add_to_cart')}</span>
           </button>
         </div>
       </div>
