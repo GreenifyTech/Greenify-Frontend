@@ -330,6 +330,27 @@ export interface SellerOrderLine {
 // The admin endpoints return hand-built dicts rather than declared models, so
 // these follow what the screens read. A backend response model would let them
 // be exact; until then they are the contract by agreement.
+export interface KnowledgeField {
+  default: string;
+  value: string;
+  edited: boolean;
+}
+
+export interface KnowledgeEntry {
+  key: string;
+  kind: 'rule' | 'plant';
+  label: string;
+  label_ar: string;
+  keywords: string;
+  fields: Record<string, KnowledgeField>;
+  edited: boolean;
+}
+
+export interface KnowledgeOverview {
+  entries: KnowledgeEntry[];
+  count: number;
+}
+
 export interface ActivityRow {
   id: number;
   actor_id: number | null;

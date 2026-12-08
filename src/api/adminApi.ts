@@ -1,9 +1,22 @@
 import api from './axios';
 import type {
-  ActivityRow, AdminOrderLine, AdminStats, AnalyticsSummary, AdminSellerRow, Category, Order, Product, User,
+  ActivityRow, AdminOrderLine, AdminStats, KnowledgeEntry, KnowledgeOverview, AnalyticsSummary, AdminSellerRow, Category, Order, Product, User,
 } from '../types/api';
 
 export const adminApi = {
+  getKnowledge: async (params: { q?: string; kind?: string } = {}): Promise<KnowledgeOverview> => {
+    const response = await api.get<KnowledgeOverview>('/admin/knowledge', { params });
+    return response.data;
+  },
+  saveKnowledge: async (key: string, values: Record<string, string>): Promise<KnowledgeEntry> => {
+    const response = await api.put<KnowledgeEntry>(`/admin/knowledge/${key}`, values);
+    return response.data;
+  },
+  resetKnowledge: async (key: string): Promise<KnowledgeEntry> => {
+    const response = await api.delete<KnowledgeEntry>(`/admin/knowledge/${key}`);
+    return response.data;
+  },
+
   getActivity: async (params: { entity_type?: string; action?: string; q?: string; limit?: number } = {}): Promise<ActivityRow[]> => {
     const response = await api.get<ActivityRow[]>('/admin/activity', { params });
     return response.data;
