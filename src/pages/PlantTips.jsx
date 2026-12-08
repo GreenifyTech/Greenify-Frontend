@@ -10,10 +10,14 @@ const ScaleStrip = ({ zone, ends, best }) => (
       <rect className="z" x={zone[0]} y="5" width={zone[1]} height="6" />
     </svg>
     <div className="ends">
-      <span>{ends[0]}</span>
+      <span dir="ltr">{ends[0]}</span>
       <span dir="ltr">{ends[1]}</span>
     </div>
-    <p className="best">{best}</p>
+    <p className="best">
+      {best.pre}
+      {best.num ? <span dir="ltr">{best.num}</span> : null}
+      {best.post}
+    </p>
   </div>
 );
 
@@ -21,19 +25,19 @@ const COPY = {
   en: {
     kicker: 'Notes from the nursery',
     strips: [
-      { zone: [55, 60], ends: ['Shade', 'Full sun'], best: 'Best: bright, indirect light' },
-      { zone: [15, 20], ends: ['Dry', 'Soaked'], best: 'Best: top 2-3 cm of soil dry' },
-      { zone: [80, 40], ends: ['0 %', '100 %'], best: 'Best: 40-60 % humidity' },
-      { zone: [60, 34], ends: ['10 °', '35 °'], best: 'Best: 18-27 °C' },
+      { zone: [55, 60], ends: ['Shade', 'Full sun'], best: { pre: 'Best: ', num: '', post: 'bright, indirect light' } },
+      { zone: [15, 20], ends: ['Dry', 'Soaked'], best: { pre: 'Best: ', num: '2-3', post: ' cm of soil dry' } },
+      { zone: [80, 40], ends: ['0 %', '100 %'], best: { pre: 'Best: ', num: '40-60', post: ' % humidity' } },
+      { zone: [64, 48], ends: ['10 °', '35 °'], best: { pre: 'Best: ', num: '18-24', post: ' °C' } },
     ],
   },
   ar: {
     kicker: 'ملاحظات من المشتل',
     strips: [
-      { zone: [55, 60], ends: ['ظل', 'شمس كاملة'], best: 'الأفضل: ضوء ساطع غير مباشر' },
-      { zone: [15, 20], ends: ['جاف', 'مشبع'], best: 'الأفضل: أول 2-3 سم من التربة جافة' },
-      { zone: [80, 40], ends: ['0 %', '100 %'], best: 'الأفضل: رطوبة 40-60 %' },
-      { zone: [60, 34], ends: ['10 °', '35 °'], best: 'الأفضل: 18-27 °م' },
+      { zone: [55, 60], ends: ['ظل', 'شمس كاملة'], best: { pre: 'الأفضل: ', num: '', post: 'ضوء ساطع غير مباشر' } },
+      { zone: [15, 20], ends: ['جاف', 'مشبع'], best: { pre: 'الأفضل: ', num: '2-3', post: ' سم من التربة جافة' } },
+      { zone: [80, 40], ends: ['0 %', '100 %'], best: { pre: 'الأفضل: رطوبة ', num: '40-60', post: ' %' } },
+      { zone: [64, 48], ends: ['10 °', '35 °'], best: { pre: 'الأفضل: ', num: '18-24', post: ' °م' } },
     ],
   },
 };

@@ -171,7 +171,7 @@ const BouquetBuilder = () => {
   }, [selectedFlowers, quantity]);
 
   return (
-    <div dir="ltr" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-16 w-full flex-grow bg-page text-left text-ink transition-all duration-300 antialiased">
+    <div dir="ltr" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-16 w-full flex-grow bg-page text-left text-ink duration-300 antialiased">
       <div className="mb-12 md:mb-16 text-center lg:text-left">
         <h1 className="text-3xl md:text-5xl font-display font-bold text-ink flex items-center justify-center lg:justify-start gap-4 mb-3">
           <Sparkles className="text-brand animate-pulse" size={40} /> Bouquet Builder
@@ -187,7 +187,7 @@ const BouquetBuilder = () => {
             <div className="flex items-center justify-between mb-8">
               <div className="flex items-center gap-4">
                 <span className="num">01</span>
-                <h3 className="text-2xl font-display font-bold text-ink">Select Species</h3>
+                <h2>Select Species</h2>
               </div>
               <Info size={20} className="text-muted hover:text-brand transition-colors cursor-help" />
             </div>
@@ -199,13 +199,13 @@ const BouquetBuilder = () => {
                   <button
                     key={flower.id}
                     onClick={() => toggleFlower(flower)}
-                    className={`p-6 md:p-8 rounded-[6px] border-2 transition-all flex flex-col items-center gap-3 cursor-pointer relative ${
+                    className={`p-6 md:p-8 rounded-[6px] border-2 flex flex-col items-center gap-3 cursor-pointer relative ${
                       isSelected 
-                        ? 'border-brand bg-page text-brand   ring-2 ring-brand/20 scale-[1.02]' 
+                        ? 'border-brand bg-page text-brand   ring-2 ring-brand/20 ' 
                         : 'border-line bg-page text-muted hover:border-emerald-200 hover:bg-surface '
                     }`}
                   >
-                    <span className="text-5xl md:text-6xl mb-2 drop- group-active:scale-90 transition-transform">
+                    <span className="text-5xl md:text-6xl mb-2 drop-  transition-transform">
                       {flower.icon}
                     </span>
                     <span className="font-black text-xs uppercase tracking-[0.2em]">{flower.name}</span>
@@ -226,7 +226,7 @@ const BouquetBuilder = () => {
           <section className="tagcard p-8 md:p-12">
             <div className="flex items-center gap-4 mb-10">
               <span className="num">02</span>
-              <h3 className="text-2xl font-display font-bold text-ink">Color Palette</h3>
+              <h2>Color Palette</h2>
             </div>
             <div className="flex flex-wrap gap-6 md:gap-10 justify-center md:justify-start">
               {COLORS.map((color) => {
@@ -237,10 +237,10 @@ const BouquetBuilder = () => {
                     onClick={() => toggleColor(color.id)}
                     className={`group relative flex flex-col items-center gap-4 cursor-pointer`}
                   >
-                    <div className={`w-16 h-16 md:w-20 md:h-20 rounded-[2px] border-[6px] border-white  transition-all ${color.class} ${
+                    <div className={`w-16 h-16 md:w-20 md:h-20 rounded-[2px] border-[6px] border-white  ${color.class} ${
                       isSelected 
                         ? 'ring-4 ring-brand ring-offset-4 scale-110' 
-                        : 'scale-100 hover:scale-110'
+                        : ' '
                     }`}>
                       {isSelected && (
                         <div className="w-full h-full flex items-center justify-center text-on-brand">
@@ -262,12 +262,12 @@ const BouquetBuilder = () => {
             <section className="tagcard p-8 md:p-12">
               <div className="flex items-center gap-4 mb-8">
                 <span className="num">03</span>
-                <h3 className="text-2xl font-display font-bold text-ink">Stem Count</h3>
+                <h2>Stem Count</h2>
               </div>
               <div className="flex items-center justify-between bg-page border border-line rounded-[6px] p-3">
                 <button 
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  className="w-14 h-14 flex items-center justify-center bg-surface rounded-[4px] text-muted hover:text-brand  transition-all active:scale-90 cursor-pointer"
+                  className="w-14 h-14 flex items-center justify-center bg-surface rounded-[4px] text-muted hover:text-brand  transition-colors cursor-pointer"
                 >
                   <Minus size={24} />
                 </button>
@@ -276,7 +276,7 @@ const BouquetBuilder = () => {
                 </span>
                 <button 
                   onClick={() => setQuantity(Math.min(30, quantity + 1))}
-                  className="w-14 h-14 flex items-center justify-center bg-surface rounded-[4px] text-muted hover:text-brand  transition-all active:scale-90 cursor-pointer"
+                  className="w-14 h-14 flex items-center justify-center bg-surface rounded-[4px] text-muted hover:text-brand  transition-colors cursor-pointer"
                 >
                   <Plus size={24} />
                 </button>
@@ -286,20 +286,20 @@ const BouquetBuilder = () => {
             <section className="tagcard p-8 md:p-12">
               <div className="flex items-center gap-4 mb-8">
                 <span className="num">04</span>
-                <h3 className="text-2xl font-display font-bold text-ink">Notes</h3>
+                <h2>Notes</h2>
               </div>
               <textarea
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Special requests..."
-                className="w-full px-6 py-5 bg-page border border-line rounded-[6px] focus:border-brand focus:bg-surface outline-none transition-all h-32 resize-none text-sm font-medium text-ink"
+                className="field resize-none" style={{ height: 128, paddingBlock: 12, lineHeight: 1.5 }}
               />
             </section>
 
             <section className="tagcard p-8 md:p-12">
               <div className="flex items-center gap-4 mb-4">
                 <span className="num">05</span>
-                <h3 className="text-2xl font-display font-bold text-ink">Reference Photo</h3>
+                <h2>Reference Photo</h2>
               </div>
               <p className="text-sm text-muted mb-6">Optional. Upload a photo of an arrangement you like and the florist will match it.</p>
               {referencePreview ? (
@@ -387,40 +387,43 @@ const BouquetBuilder = () => {
       {/* SAVED BOUQUETS GRID */}
       <section className="mt-20 md:mt-32">
         <div className="flex items-center justify-between mb-12 border-b border-line pb-6">
-          <h2 className="text-2xl md:text-4xl font-display font-bold text-ink">Floral Archive</h2>
+          <h2>Floral Archive</h2>
           <span className="text-[10px] font-black text-muted uppercase tracking-widest bg-line px-4 py-2 rounded-[2px]">
             {savedBouquets.length} Saved
           </span>
         </div>
         
         {isLoadingBouquets ? (
-          <div className="flex justify-center py-24">
-            <Loader2 className="animate-spin text-brand" size={48} />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
+            <span className="sr-only">Loading</span>
+            {[0, 1, 2].map((key) => (
+              <div key={key} className="skeleton h-[184px]" aria-hidden="true" />
+            ))}
           </div>
         ) : savedBouquets.length === 0 ? (
-          <div className="text-center py-32 bg-surface rounded-[6px] border-2 border-dashed border-line ">
-            <div className="w-20 h-20 bg-page rounded-[2px] flex items-center justify-center mx-auto mb-6 text-line">
-              <Flower2 size={40} />
+          <div className="border border-line bg-surface px-6 py-12 text-center">
+            <p className="text-[17px] text-muted">Nothing saved yet. Build an arrangement above and it lands here.</p>
+            <div className="mt-4 flex justify-center">
+              <Link to="/products" className="btn2">Browse flowers</Link>
             </div>
-            <p className="text-muted italic text-sm font-bold uppercase tracking-widest">No saved creations.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
             {savedBouquets.map((bouquet) => (
-              <div key={bouquet.id} className="bg-surface rounded-[6px] p-8  border border-line   transition-all group relative overflow-hidden">
+              <div key={bouquet.id} className="bg-surface rounded-[6px] p-8  border border-line   group relative overflow-hidden">
                 <div className="flex justify-between items-start mb-6">
                   <div className="w-14 h-14 bg-page rounded-[4px] flex items-center justify-center text-brand border border-line/50 ">
                     <Flower2 size={28} />
                   </div>
                   <button 
                     onClick={() => handleDelete(bouquet.id)}
-                    className="p-3 text-muted hover:text-error hover:bg-page rounded-[4px] transition-all cursor-pointer active:scale-90"
+                    className="p-3 text-muted hover:text-error hover:bg-page rounded-[4px] cursor-pointer active:scale-90"
                   >
                     <Trash2 size={20} />
                   </button>
                 </div>
                 
-                <h3 className="font-display font-bold text-ink mb-4 truncate text-xl" title={bouquet.name}>{bouquet.name}</h3>
+                <h2 className="mb-3 truncate text-[20px] font-semibold text-ink" title={bouquet.name}>{bouquet.name}</h2>
                 
                 <div className="space-y-4 mb-8">
                   <div className="flex justify-between items-center text-sm">
@@ -435,12 +438,12 @@ const BouquetBuilder = () => {
                 
                 <Link 
                   to="/cart" 
-                  className="w-full py-4 rounded-[4px] bg-brand text-on-brand text-sm font-bold flex items-center justify-center gap-3 hover:bg-ink transition-all   active:scale-95"
+                  className="w-full py-4 rounded-[4px] bg-brand text-on-brand text-sm font-bold flex items-center justify-center gap-3 hover:bg-ink   "
                 >
                   Place Order <ArrowRight size={18} />
                 </Link>
                 
-                <div className="absolute -bottom-6 -right-6 w-24 h-24 bg-page/30 rounded-[2px] blur-2xl group-hover:bg-line/40 transition-all"></div>
+                <div className="absolute -bottom-6 -right-6 w-24 h-24 bg-page/30 rounded-[2px] blur-2xl group-hover:bg-line/40"></div>
               </div>
             ))}
           </div>
