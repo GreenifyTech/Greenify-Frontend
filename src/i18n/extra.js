@@ -1,4 +1,5 @@
 import { adminStrings } from './admin';
+import { supportStrings } from './support';
 
 // Strings for the marketplace shell, home and search screens (EN/AR).
 const base = {
@@ -561,6 +562,6 @@ const base = {
 };
 
 export const extra = {
-  en: { ...base.en, ...adminStrings.en },
-  ar: { ...base.ar, ...adminStrings.ar },
+  en: { ...base.en, ...adminStrings.en, ...supportStrings.en },
+  ar: { ...base.ar, ...adminStrings.ar, ...supportStrings.ar },
 };

@@ -1,6 +1,6 @@
 import { useContext, useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { ArrowLeft, LayoutDashboard, LogOut, Menu, Package, ShoppingCart, Store, Tag, Users, X } from 'lucide-react';
+import { ArrowLeft, LayoutDashboard, LogOut, Menu, MessageSquare, Package, ShoppingCart, Store, Tag, Users, X } from 'lucide-react';
 
 import { AuthContext } from '../../context/AuthContext';
 import { useLang } from '../../context/LangContext';
@@ -18,6 +18,7 @@ const AdminLayout = () => {
     { to: '/admin/orders', label: t('admin_orders'), Icon: ShoppingCart },
     { to: '/admin/sellers', label: t('admin_sellers'), Icon: Store },
     { to: '/admin/users', label: t('admin_users'), Icon: Users },
+    { to: '/admin/support', label: t('admin_support'), Icon: MessageSquare },
   ];
 
   const navLink = ({ isActive }) =>

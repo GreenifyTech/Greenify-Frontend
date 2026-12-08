@@ -35,6 +35,7 @@ const Security = lazy(() => import('./pages/Security'));
 const Terms = lazy(() => import('./pages/Terms'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Support = lazy(() => import('./pages/Support'));
+const SupportTicket = lazy(() => import('./pages/SupportTicket'));
 
 // Admin Pages
 const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
@@ -42,6 +43,7 @@ const AdminProducts = lazy(() => import('./pages/admin/AdminProducts'));
 const AdminCategories = lazy(() => import('./pages/admin/AdminCategories'));
 const AdminOrders = lazy(() => import('./pages/admin/AdminOrders'));
 const AdminUsers = lazy(() => import('./pages/admin/AdminUsers'));
+const AdminSupport = lazy(() => import('./pages/admin/AdminSupport'));
 const AdminSellers = lazy(() => import('./pages/admin/AdminSellers'));
 
 function App() {
@@ -90,6 +92,7 @@ function App() {
  <Route path="orders/:id" element={<ProtectedRoute><OrderDetail /></ProtectedRoute>} />
  <Route path="bouquets" element={<ProtectedRoute><BouquetBuilder /></ProtectedRoute>} />
  <Route path="ai-doctor" element={<AiDoctor />} />
+ <Route path="support/:id" element={<ProtectedRoute><SupportTicket /></ProtectedRoute>} />
  <Route path="profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
  <Route path="seller" element={<SellerRoute><SellerDashboard /></SellerRoute>} />
  <Route path="seller/products" element={<SellerRoute><SellerProducts /></SellerRoute>} />
@@ -106,6 +109,7 @@ function App() {
  <Route path="orders" element={<AdminOrders />} />
  <Route path="sellers" element={<AdminSellers />} />
  <Route path="users" element={<AdminUsers />} />
+ <Route path="support" element={<AdminSupport />} />
  </Route>
  </Routes>
  </Suspense>

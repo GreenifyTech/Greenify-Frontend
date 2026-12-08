@@ -1,5 +1,7 @@
 import { GraduationCap, Users, Mail } from 'lucide-react';
 
+import TicketPanel from '../components/support/TicketPanel';
+
 const team = [
   { 
     name: "Youssef Tarek Mohammed", 
@@ -40,6 +42,8 @@ export default function Support() {
             A Helwan National University Graduation Project.
           </p>
         </div>
+
+        <TicketPanel />
 
         {/* ACADEMIC CONTEXT */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-20">
