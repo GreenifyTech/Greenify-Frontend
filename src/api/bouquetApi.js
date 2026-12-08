@@ -1,6 +1,10 @@
 import api from './axios';
 
 export const bouquetApi = {
+  quote: async (flowerTypes, totalQuantity) => {
+    const { data } = await api.post('/bouquets/quote', { flower_types: flowerTypes, total_quantity: totalQuantity });
+    return data;
+  },
   createBouquet: async (data) => {
     const response = await api.post('/bouquets', data);
     return response.data;

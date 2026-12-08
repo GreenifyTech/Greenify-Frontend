@@ -28,105 +28,6 @@ const COLORS = [
   { id: 'blue', name: 'Blue', hex: '#3B82F6', class: 'bg-blue-500' },
 ];
 
-const BASE_STEMS_URL = "https://images.unsplash.com/photo-1599148482840-d7d8e8282c7c?auto=format&fit=crop&q=80&w=600";
-
-// Mapping of Species Names to Photorealistic PNG Assets (Simulated Cloudinary/High-Res Links)
-const REALISTIC_ASSETS = {
-  'Rose': 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&q=80&w=400',
-  'Lily': 'https://images.unsplash.com/photo-1508784411316-02b8cd4d3a3a?auto=format&fit=crop&q=80&w=400',
-  'Tulip': 'https://images.unsplash.com/photo-1520323232427-6b6230f3ef51?auto=format&fit=crop&q=80&w=400',
-  'Sunflower': 'https://images.unsplash.com/photo-1470509037663-253afd7f0f51?auto=format&fit=crop&q=80&w=400',
-  'Orchid': 'https://images.unsplash.com/photo-1534885391148-bcc48c06242e?auto=format&fit=crop&q=80&w=400',
-  'Daisy': 'https://images.unsplash.com/photo-1464973347741-26743b71593c?auto=format&fit=crop&q=80&w=400',
-};
-
-const LiveBouquetSimulation = ({ selectedFlowers, selectedColors }) => {
-  const getFlowerColor = (index) => {
-    if (selectedColors.length === 0) return '#FFFFFF'; 
-    return COLORS.find(c => c.id === selectedColors[index % selectedColors.length])?.hex || '#FFFFFF';
-  };
-
-  const positions = [
-    { bottom: '40%', left: '30%', rotate: -25, scale: 0.9 },
-    { bottom: '45%', left: '50%', rotate: 0, scale: 1.1 },
-    { bottom: '40%', left: '70%', rotate: 25, scale: 0.9 },
-    { bottom: '55%', left: '40%', rotate: -15, scale: 0.8 },
-    { bottom: '55%', left: '60%', rotate: 15, scale: 0.8 },
-    { bottom: '30%', left: '50%', rotate: 10, scale: 1 },
-  ];
-
-  return (
-    <div className="bg-slate-50 border border-slate-100 shadow-inner rounded-3xl h-80 w-full relative overflow-hidden flex items-center justify-center mb-8 group transition-all duration-500 hover:shadow-lg">
-      <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-emerald-50/50 to-transparent opacity-60"></div>
-      
-      <div className="relative w-full h-full flex items-end justify-center pb-6 z-10">
-        {selectedFlowers.length === 0 ? (
-          <div className="flex flex-col items-center animate-pulse">
-            <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-xl border border-emerald-50 mb-4 text-emerald-400">
-              <Leaf size={40} strokeWidth={1.5} />
-            </div>
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Begin your floral masterpiece...</span>
-          </div>
-        ) : (
-          <div className="relative w-full h-full">
-            <div className="absolute inset-0 flex items-end justify-center overflow-hidden rounded-b-3xl">
-              <img 
-                src={BASE_STEMS_URL} 
-                className="w-full h-full object-cover opacity-80 mix-blend-multiply" 
-                alt="Bouquet Base" 
-              />
-            </div>
-
-            {selectedFlowers.map((flower, idx) => {
-              const basePos = positions[idx % positions.length];
-              const color = getFlowerColor(idx);
-              const rotationVar = (idx * 13) % 20 - 10; 
-              const scaleVar = ((idx * 7) % 5) / 20; 
-              const finalRotate = basePos.rotate + rotationVar;
-              const finalScale = basePos.scale + scaleVar;
-              const realisticUrl = REALISTIC_ASSETS[flower.name];
-
-              return (
-                <div 
-                  key={`${flower.id}-${idx}`}
-                  className="absolute transition-all duration-700 ease-out animate-pop-in"
-                  style={{ 
-                    bottom: basePos.bottom, 
-                    left: basePos.left, 
-                    transform: `translate(-50%, 0) rotate(${finalRotate}deg) scale(${finalScale})`,
-                  }}
-                >
-                  <div className="relative group/flower">
-                    <img 
-                      src={realisticUrl} 
-                      className="w-24 h-24 md:w-32 md:h-32 object-contain drop-shadow-2xl rounded-full"
-                      style={{ 
-                        filter: color === '#FFFFFF' ? 'none' : 'grayscale(1) brightness(0.8)',
-                      }}
-                      alt={flower.name}
-                    />
-                    {color !== '#FFFFFF' && (
-                      <div 
-                        className="absolute inset-0 rounded-full mix-blend-color opacity-90 transition-all duration-700"
-                        style={{ backgroundColor: color }}
-                      ></div>
-                    )}
-                    <div className="absolute top-0 right-0 animate-bounce delay-150">
-                      <Sparkles size={16} className="text-white/40" />
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </div>
-
-      <div className="absolute inset-0 bg-gradient-to-tr from-white/20 via-transparent to-white/10 pointer-events-none border border-white/40 rounded-3xl m-2"></div>
-    </div>
-  );
-};
-
 const BouquetBuilder = () => {
   const { user } = useContext(AuthContext);
   const [selectedFlowers, setSelectedFlowers] = useState([]);
@@ -202,10 +103,6 @@ const BouquetBuilder = () => {
     }
   };
 
-  const calculateEstimate = () => {
-    const basePrice = selectedFlowers.reduce((sum, f) => sum + f.price, 0);
-    return basePrice * quantity;
-  };
 
   const handleSubmit = async () => {
     if (selectedFlowers.length === 0) {
@@ -256,7 +153,22 @@ const BouquetBuilder = () => {
     }
   };
 
-  const estimate = calculateEstimate();
+  const [estimate, setEstimate] = useState(0);
+  useEffect(() => {
+    let alive = true;
+    const types = selectedFlowers.map((f) => f.id);
+    if (!types.length) {
+      setEstimate(0);
+      return undefined;
+    }
+    bouquetApi
+      .quote(types, quantity)
+      .then((r) => alive && setEstimate(Number(r.total)))
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [selectedFlowers, quantity]);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-16 w-full flex-grow bg-slate-50 text-slate-900 transition-all duration-300 antialiased">
@@ -414,49 +326,38 @@ const BouquetBuilder = () => {
           </div>
         </div>
 
-        {/* RIGHT COLUMN: STICKY SUMMARY CARD WITH REALISTIC PREVIEW */}
+        {/* RIGHT COLUMN: STICKY SUMMARY CARD */}
         <aside className="lg:sticky lg:top-24">
           <div className="bg-white rounded-[3rem] p-10 shadow-2xl shadow-emerald-900/10 border border-slate-100 relative overflow-hidden flex flex-col">
-            <LiveBouquetSimulation selectedFlowers={selectedFlowers} selectedColors={selectedColors} />
-            
-            <h2 className="text-3xl font-serif font-bold text-slate-900 mb-10">Your Creation</h2>
-            
-            <div className="space-y-10 mb-12">
-              <div className="relative">
-                <h4 className="text-[10px] font-black text-slate-300 uppercase tracking-[0.3em] mb-4">Composition</h4>
-                {selectedFlowers.length > 0 ? (
-                  <div className="flex flex-wrap gap-3">
-                    {selectedFlowers.map(f => (
-                      <span key={f.id} className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-emerald-800 bg-emerald-50/80 px-4 py-2.5 rounded-2xl border border-emerald-100/50">
-                        {f.icon} {quantity}x {f.name}
-                      </span>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="text-sm italic text-slate-400 font-medium ml-1">Select your species above.</p>
-                )}
+            <div className="mb-6 rounded-3xl border border-slate-100 bg-slate-50 p-6">
+              <p className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">What you are ordering</p>
+              <p className="mt-3 font-serif text-lg font-bold text-slate-900">
+                {selectedFlowers.length ? `${quantity} ${quantity === 1 ? 'stem' : 'stems'}: ${selectedFlowers.map((f) => f.name).join(', ')}` : 'Nothing selected yet'}
+              </p>
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                {selectedColors.map((id) => {
+                  const colour = COLORS.find((col) => col.id === id);
+                  if (!colour) return null;
+                  return (
+                    <span key={id} className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-600">
+                      <span className="h-3 w-3 rounded-full border border-slate-300" style={{ backgroundColor: colour.hex }} />
+                      {colour.hex}
+                    </span>
+                  );
+                })}
               </div>
-             
-              <div>
-                <h4 className="text-[10px] font-black text-slate-300 uppercase tracking-[0.3em] mb-4">Palette</h4>
-                {selectedColors.length > 0 ? (
-                  <div className="flex gap-4">
-                    {selectedColors.map(c => (
-                      <div 
-                        key={c} 
-                        className={`w-10 h-10 rounded-2xl border-4 border-white shadow-lg ${COLORS.find(col => col.id === c)?.class}`} 
-                        title={c}
-                      />
-                    ))}
-                  </div>
-                ) : (
-                  <p className="text-sm italic text-slate-400 font-medium ml-1">Choose colors above.</p>
-                )}
-              </div>
-             
+              {referencePreview ? (
+                <img src={referencePreview} alt="Your reference" className="mt-4 h-24 w-full rounded-2xl object-cover" />
+              ) : null}
+              <p className="mt-4 text-xs text-slate-500">This is exactly what the florist receives. An illustration of the arrangement is coming.</p>
+            </div>
+            
+            <h2 className="text-3xl font-serif font-bold text-slate-900 mb-6">Your Creation</h2>
+            
+            <div className="mb-10">
               <div className="pt-8 border-t border-slate-50 flex justify-between items-end">
                 <div>
-                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] mb-2">Total Estimate</p>
+                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] mb-2">Total</p>
                   <span className="text-4xl md:text-5xl font-serif font-bold text-emerald-600">{formatPrice(estimate)}</span>
                 </div>
                 <div className="w-12 h-12 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-600 mb-1">
