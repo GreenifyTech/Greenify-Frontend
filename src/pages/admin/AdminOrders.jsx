@@ -1,3 +1,4 @@
+import { orderShipping, shippingWords } from '../../components/common/shippingText';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
@@ -136,7 +137,10 @@ const AdminOrders = () => {
                         year: 'numeric',
                       })}
                     </td>
-                    <td className="px-4 py-3 text-end font-semibold tabular-nums">{formatPrice(order.total_amount, lang)}</td>
+                    <td className="px-4 py-3 text-end font-semibold tabular-nums">
+                      {formatPrice(order.total_amount, lang)}
+                      <span className="block text-xs font-normal text-ink-soft">{shippingWords(lang).label}: {orderShipping(order, lang, formatPrice)}</span>
+                    </td>
                     <td className="px-4 py-3">
                       <span className="text-xs font-semibold text-ink-soft">
                         {order.payment_status === 'paid' ? t('adm_paid') : t('adm_unpaid')}

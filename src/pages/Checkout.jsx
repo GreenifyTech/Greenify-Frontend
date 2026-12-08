@@ -1,3 +1,5 @@
+import { shippingWords } from '../components/common/shippingText';
+import { shippingApi } from '../api/shippingApi';
 import { useContext, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { CheckCircle2, Loader2, MapPin } from 'lucide-react';
@@ -31,6 +33,8 @@ const Checkout = () => {
   const inFlight = useRef(false);
 
   const [placed, setPlaced] = useState(null);
+  const [terms, setTerms] = useState(null);
+  useEffect(() => { shippingApi.get().then(setTerms).catch(() => setTerms(null)); }, []);
   const [submitting, setSubmitting] = useState(false);
   const [form, setForm] = useState({
     governorate: '',
@@ -191,6 +195,10 @@ const Checkout = () => {
             <span className="font-semibold">{t('total')}</span>
             <span className="font-display text-lg font-extrabold text-clay">{formatPrice(cart?.total || 0, lang)}</span>
           </div>
+          <p className="mt-2 flex items-center justify-between text-xs text-ink-soft">
+            <span>{shippingWords(lang).label}</span>
+            <span>{terms && terms.configured ? ((terms.fee === 0 || (terms.free_over != null && Number(cart?.total || 0) >= terms.free_over)) ? shippingWords(lang).free : formatPrice(terms.fee, lang)) : shippingWords(lang).pending}</span>
+          </p>
           <p className="mt-3 text-xs text-ink-soft">{t('delivery_note')}</p>
         </aside>
       </div>

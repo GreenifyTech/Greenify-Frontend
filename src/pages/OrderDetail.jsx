@@ -1,3 +1,4 @@
+import { orderShipping, shippingWords } from '../components/common/shippingText';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Banknote, MapPin, MessageSquare, Package, Sprout } from 'lucide-react';
@@ -210,7 +211,11 @@ const OrderDetail = () => {
             <dl className="mt-3 space-y-2 text-sm">
               <div className="flex justify-between">
                 <dt className="text-ink-soft">{t('subtotal')}</dt>
-                <dd>{formatPrice(order.total_amount, lang)}</dd>
+                <dd>{formatPrice(Number(order.total_amount) - Number(order.shipping_fee || 0), lang)}</dd>
+              </div>
+              <div className="flex justify-between">
+                <dt className="text-ink-soft">{shippingWords(lang).label}</dt>
+                <dd>{orderShipping(order, lang, formatPrice)}</dd>
               </div>
               {removed > 0 ? (
                 <div className="flex justify-between">
@@ -218,10 +223,6 @@ const OrderDetail = () => {
                   <dd className="text-ink-soft" dir="ltr">−{formatPrice(removed, lang)}</dd>
                 </div>
               ) : null}
-              <div className="flex justify-between">
-                <dt className="text-ink-soft">{t('delivery')}</dt>
-                <dd>{t('included')}</dd>
-              </div>
               <div className="flex justify-between border-t border-line pt-2 text-base font-bold">
                 <dt>{removed > 0 ? t('total_due') : t('total')}</dt>
                 <dd>{formatPrice(due, lang)}</dd>
