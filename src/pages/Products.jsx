@@ -84,7 +84,7 @@ const FilterPanel = ({ facets, category, rating, stock, onCategory, onRating, on
             className="field h-10 w-full text-sm"
           />
         </div>
-        <button type="submit" className="btn1 mt-2 h-10 w-full">
+        <button type="submit" className="btn mt-2 h-10 w-full">
           {t('apply_filters')}
         </button>
       </form>
@@ -342,7 +342,7 @@ const Products = () => {
                 <button
                   type="button"
                   onClick={clearAction}
-                  className="btn1 mt-8"
+                  className="btn mt-8"
                 >
                   <X size={14} aria-hidden="true" /> {clearLabel}
                 </button>
@@ -362,7 +362,7 @@ const Products = () => {
                     type="button"
                     onClick={() => updateParams({ page: String(page - 1) }, false)}
                     disabled={page <= 1}
-                    className="btn1 inline-flex items-center gap-2 px-4 py-2.5 disabled:opacity-40"
+                    className="btn inline-flex items-center gap-2 px-4 py-2.5 disabled:opacity-40"
                   >
                     <ChevronLeft size={16} className="rtl:rotate-180" aria-hidden="true" /> {t('prev_page')}
                   </button>
@@ -371,7 +371,7 @@ const Products = () => {
                     type="button"
                     onClick={() => updateParams({ page: String(page + 1) }, false)}
                     disabled={page >= pages}
-                    className="btn1 inline-flex items-center gap-2 px-4 py-2.5 disabled:opacity-40"
+                    className="btn inline-flex items-center gap-2 px-4 py-2.5 disabled:opacity-40"
                   >
                     {t('next_page')} <ChevronRight size={16} className="rtl:rotate-180" aria-hidden="true" />
                   </button>

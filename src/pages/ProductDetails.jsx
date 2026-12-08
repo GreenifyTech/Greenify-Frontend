@@ -142,7 +142,7 @@ const ProductDetails = () => {
             <img src={product.image_url} alt={title} className="aspect-[4/3] w-full object-cover" />
           ) : (
             <div className="flex aspect-[4/3] w-full items-center justify-center px-12 py-10">
-              <ProductIllustration slug={product.slug} className="h-full w-full text-ink/70" />
+              <ProductIllustration slug={product.slug} className="h-full w-full max-w-[340px] text-ink/70" />
             </div>
           )}
         </div>
@@ -233,7 +233,7 @@ const ProductDetails = () => {
               type="button"
               onClick={handleAddToCart}
               disabled={soldOut || adding}
-              className="btn1 mt-5 w-full"
+              className="btn mt-5 w-full"
             >
               {adding ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : <Plus size={16} aria-hidden="true" />}
               {soldOut ? t('out_of_stock') : t('add_to_cart')}
