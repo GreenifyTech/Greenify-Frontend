@@ -99,7 +99,7 @@ const PlantTips = () => {
             >
               {t('critical_warning')}
             </p>
-            <h2 className="mt-4" style={{ fontSize: 'clamp(32px, 4.4vw, 44px)', lineHeight: 1.1 }}>
+            <h2 className="display-m mt-4">
               {t('yellow_leaf_mystery')}
             </h2>
             <p className="mt-4 max-w-[52ch] text-[17px] leading-[1.6]" style={{ color: 'var(--on-band)' }}>
