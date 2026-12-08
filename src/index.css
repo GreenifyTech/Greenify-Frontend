@@ -3,10 +3,12 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-display: "Bricolage Grotesque", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-arabic: "IBM Plex Sans Arabic", ui-sans-serif, sans-serif;
-  --font-arabic-display: "Reem Kufi", "IBM Plex Sans Arabic", ui-sans-serif, sans-serif;
+  /* Nursery Label: a printed plant tag. Fraunces for display, Source Serif for
+     reading, Amiri (a Bulaq Press revival) for Arabic. */
+  --font-display: "Fraunces", "Source Serif 4", Georgia, serif;
+  --font-sans: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-arabic: "Amiri", "Source Serif 4", serif;
+  --font-arabic-display: "Amiri", "Source Serif 4", serif;
 
   --color-page: var(--page);
   --color-surface: var(--surface);
@@ -53,51 +55,52 @@
   --spacing-band: 4rem;
 }
 
-/* Crate Label palette: indigo ink on warm paper, clay accents, wheat + sprout stickers. */
+/* Nursery Label: ink green on unbleached paper, terracotta as the one accent,
+   mustard only inside the green band. */
 :root {
-  --page: #f6f4f0;
-  --surface: #ffffff;
-  --surface-2: #efeae1;
-  --ink: #1b1633;
-  --ink-soft: #5b5670;
-  --line: #ded7cb;
-  --field-line: #988c74;
-  --primary: #3a2db8;
-  --primary-soft: #e8e5fb;
-  --on-primary: #ffffff;
-  --clay: #b4562f;
-  --clay-soft: #f7e5db;
-  --wheat: #e8c97a;
+  --page: #f7f1e2;
+  --surface: #fcf8ee;
+  --surface-2: #efe7d6;
+  --ink: #13261c;
+  --ink-soft: #4a5a4e;
+  --line: #ded4bf;
+  --field-line: #b9ac91;
+  --primary: #1e5b3a;
+  --primary-soft: #e4ebdd;
+  --on-primary: #fbf7ec;
+  --clay: #c0552c;
+  --clay-soft: #f3e1d4;
+  --wheat: #e2a62a;
   --on-wheat: #241a12;
-  --sprout: #3f7a55;
-  --danger: #b42318;
-  --tile-shadow: #1b1633;
-  --toast-bg: #ffffff;
-  --toast-color: #1b1633;
-  --toast-border: #ded7cb;
+  --sprout: #4e7a4a;
+  --danger: #a8341f;
+  --tile-shadow: #ded4bf;
+  --toast-bg: #fcf8ee;
+  --toast-color: #13261c;
+  --toast-border: #ded4bf;
 }
 
 .dark {
-  --page: #12101f;
-  --surface: #1c1930;
-  --surface-2: #262139;
-  --ink: #f1eff8;
-  --ink-soft: #a9a3c2;
-  --line: #332e4a;
-  --field-line: #6f6a9c;
-  --primary: #9a8cff;
-  --primary-soft: #2a2450;
-  --on-primary: #12101f;
+  --page: #10201a;
+  --surface: #16281f;
+  --surface-2: #1d3227;
+  --ink: #f3eee0;
+  --ink-soft: #b9c3b4;
+  --line: #2c3e33;
+  --field-line: #6f8577;
+  --primary: #7cc49a;
+  --primary-soft: #1f3a2c;
+  --on-primary: #0f1f18;
   --clay: #e08a63;
   --clay-soft: #3a2a26;
-  --wheat: #f0d79a;
+  --wheat: #e8c069;
   --on-wheat: #241a12;
-  --sprout: #7fc59a;
+  --sprout: #8fc48a;
   --danger: #ff8a7a;
-  --tile-shadow: #0a0916;
-  --toast-bg: #1c1930;
-  --toast-color: #f1eff8;
-  --toast-border: #332e4a;
+  --tile-shadow: #2c3e33;
+  --toast-bg: #16281f;
+  --toast-color: #f3eee0;
+  --toast-border: #2c3e33;
 }
 
 @layer base {
@@ -157,8 +160,9 @@
 
 @layer utilities {
   /* Hard offset shadow: reserved for home tiles and the buy box. */
-  .tile-shadow { box-shadow: 6px 6px 0 0 var(--tile-shadow); }
-  .tile-shadow-sm { box-shadow: 3px 3px 0 0 var(--tile-shadow); }
+  /* A tag on paper: a hairline offset, never a glow. */
+  .tile-shadow { box-shadow: 4px 4px 0 0 var(--tile-shadow); }
+  .tile-shadow-sm { box-shadow: 2px 2px 0 0 var(--tile-shadow); }
 
   .animate-fade-in-up { animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
