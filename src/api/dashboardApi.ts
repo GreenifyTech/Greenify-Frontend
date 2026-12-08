@@ -1,0 +1,29 @@
+import api from './axios';
+
+export interface DashFigure {
+  value: number | null;
+  previous: number | null;
+  change_pct: number | null;
+  reason: string | null;
+}
+
+export interface DashboardData {
+  window: { key: string; days: number; start: string; end: string };
+  compare: { start: string; end: string };
+  today: { pending_orders: number; out_of_stock: number; stale_tickets: number };
+  figures: Record<string, DashFigure>;
+  trend: { date: string; revenue: number; orders: number }[];
+  sparkline_ready: boolean;
+  funnel: { stage: string; count: number; step_rate: number | null; reason: string | null }[];
+  mix: { name: string; name_ar: string | null; revenue: number; share: number }[];
+  movers: { top: { name: string; name_ar: string | null; units: number }[]; slow: { name: string; name_ar: string | null; units: number }[]; ranked: boolean };
+  thresholds: Record<string, number>;
+  sample: boolean;
+}
+
+export const dashboardApi = {
+  get: async (window: string): Promise<DashboardData> => {
+    const response = await api.get<DashboardData>('/admin/dashboard', { params: { window } });
+    return response.data;
+  },
+};
