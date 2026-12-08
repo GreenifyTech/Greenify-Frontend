@@ -10,7 +10,9 @@ export const CATEGORIES = ['order', 'plant', 'account', 'payment', 'other'];
 export const STATUSES = ['open', 'in_progress', 'resolved', 'closed'];
 
 export const formatWhen = (value, lang) =>
-  new Date(value).toLocaleString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', {
+  !value
+    ? ''
+    : new Date(value).toLocaleString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', {
     day: 'numeric',
     month: 'short',
     hour: '2-digit',

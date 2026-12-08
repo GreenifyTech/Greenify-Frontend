@@ -172,7 +172,17 @@ export interface Bouquet {
   notes: string | null;
   reference_image_url: string | null;
   status: string;
+  admin_note: string | null;
+  admin_replied_at: string | null;
   created_at: string;
+}
+
+export interface BouquetAdmin extends Bouquet {
+  customer_name: string;
+  customer_email: string;
+  customer_phone: string | null;
+  order_id: number | null;
+  order_status: string | null;
 }
 
 export interface OrderItem {

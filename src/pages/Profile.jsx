@@ -11,12 +11,15 @@ import { profileApi } from '../api/profileApi';
 import { orderApi } from '../api/orderApi';
 import { bouquetApi } from '../api/bouquetApi';
 import { AuthContext } from '../context/AuthContext';
+import { useLang } from '../context/LangContext';
 import { uploadImageToCloudinary } from '../utils/cloudinary';
 import { formatPrice } from '../utils/formatCurrency';
+import { listText } from '../utils/bouquetText';
 
 const Profile = () => {
   const { user, setUser, logout } = useContext(AuthContext);
   const navigate = useNavigate();
+  const { t, lang } = useLang();
   const [activeTab, setActiveTab] = useState('personal'); 
   const [loading, setLoading] = useState(true);
   const [loadingData, setLoadingData] = useState(false);
@@ -514,11 +517,30 @@ const Profile = () => {
                               <span className="text-white text-xs font-bold uppercase tracking-widest">View Design</span>
                             </div>
                           </div>
-                          <h4 className="text-lg font-bold text-slate-900 mb-2">Bouquet #{bouquet.id}</h4>
-                          <div className="flex justify-between items-center pt-4 border-t border-slate-100 ">
-                            <p className="text-xl font-serif font-bold text-emerald-600 ">{formatPrice(bouquet.total_price)}</p>
-                            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{bouquet.items?.length || 0} Flowers</span>
+                          <div className="flex items-start justify-between gap-2 mb-2">
+                            <h4 className="text-lg font-bold text-slate-900">Bouquet #{bouquet.id}</h4>
+                            <span className="shrink-0 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
+                              {t(`bq_status_${bouquet.status}`)}
+                            </span>
                           </div>
+                          <p className="text-sm text-slate-500 mb-3" dir="auto">{listText(bouquet.flower_types, lang)}</p>
+                          <div className="flex justify-between items-center pt-4 border-t border-slate-100 ">
+                            <p className="text-xl font-serif font-bold text-emerald-600 ">{formatPrice(bouquet.estimated_price)}</p>
+                            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                              {bouquet.total_quantity} {t('bq_stems')}
+                            </span>
+                          </div>
+                          {bouquet.admin_note && (
+                            <div className="mt-4 rounded-2xl border border-emerald-200 bg-white p-4">
+                              <p className="text-[10px] font-bold uppercase tracking-widest text-emerald-700 mb-1">{t('bq_note_title')}</p>
+                              <p className="text-sm text-slate-700 whitespace-pre-line" dir="auto">{bouquet.admin_note}</p>
+                              {bouquet.admin_replied_at && (
+                                <p className="mt-2 text-[11px] text-slate-400" dir="auto">
+                                  {new Date(bouquet.admin_replied_at).toLocaleString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
+                                </p>
+                              )}
+                            </div>
+                          )}
                         </div>
                       ))}
                     </div>

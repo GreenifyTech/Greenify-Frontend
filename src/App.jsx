@@ -44,6 +44,7 @@ const AdminCategories = lazy(() => import('./pages/admin/AdminCategories'));
 const AdminOrders = lazy(() => import('./pages/admin/AdminOrders'));
 const AdminUsers = lazy(() => import('./pages/admin/AdminUsers'));
 const AdminSupport = lazy(() => import('./pages/admin/AdminSupport'));
+const AdminBouquets = lazy(() => import('./pages/admin/AdminBouquets'));
 const AdminSellers = lazy(() => import('./pages/admin/AdminSellers'));
 
 function App() {
@@ -110,6 +111,7 @@ function App() {
  <Route path="sellers" element={<AdminSellers />} />
  <Route path="users" element={<AdminUsers />} />
  <Route path="support" element={<AdminSupport />} />
+ <Route path="bouquets" element={<AdminBouquets />} />
  </Route>
  </Routes>
  </Suspense>
