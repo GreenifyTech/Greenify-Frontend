@@ -15,6 +15,11 @@ const COPY = {
     sub: 'What the shop charges for delivery, how long it takes and where it delivers. The shipping page and checkout read these.',
     published: 'Published. The shipping page shows these terms and new orders are quoted this fee.',
     unpublished: 'Not published yet. The shipping page says the terms are being finalised and new orders are marked "shipping to be confirmed" with no fee added.',
+    missing: 'Still needed:',
+    missFee: 'the delivery fee',
+    missDays: 'the delivery days',
+    missFree: 'the free-delivery threshold, or a tick in "no free-delivery threshold"',
+    missGov: 'at least one governorate (with none ticked the shop would deliver nowhere)',
     fee: 'Delivery fee (EGP)',
     freeOver: 'Free delivery from (EGP)',
     noFree: 'No free-delivery threshold',
@@ -28,13 +33,18 @@ const COPY = {
     saved: 'Shipping terms saved',
     failed: 'Could not save the shipping terms',
     loadFailed: 'Could not load the shipping terms',
-    hint: 'Leave a field empty to keep it unpublished.',
+    hint: 'The fee, the delivery days and at least one governorate are required. The free-delivery threshold is optional.',
   },
   ar: {
     title: 'شروط الشحن',
     sub: 'ما يحسبه المتجر مقابل التوصيل، وكم يستغرق، وإلى أين يصل. صفحة الشحن وإتمام الطلب يقرآن هذه القيم.',
     published: 'منشورة. صفحة الشحن تعرض هذه الشروط والطلبات الجديدة تُحسب برسوم التوصيل هذه.',
     unpublished: 'غير منشورة بعد. صفحة الشحن تقول إن الشروط قيد الإعداد، والطلبات الجديدة تُسجَّل «الشحن يُحدَّد لاحقاً» دون إضافة رسوم.',
+    missing: 'المطلوب بعد:',
+    missFee: 'رسوم التوصيل',
+    missDays: 'مدة التوصيل',
+    missFree: 'حدّ التوصيل المجاني، أو تحديد «لا يوجد حدّ للتوصيل المجاني»',
+    missGov: 'محافظة واحدة على الأقل (بدون أي محافظة لن يوصّل المتجر إلى أي مكان)',
     fee: 'رسوم التوصيل (جنيه)',
     freeOver: 'توصيل مجاني بدءاً من (جنيه)',
     noFree: 'لا يوجد حدّ للتوصيل المجاني',
@@ -48,7 +58,7 @@ const COPY = {
     saved: 'تم حفظ شروط الشحن',
     failed: 'تعذّر حفظ شروط الشحن',
     loadFailed: 'تعذّر تحميل شروط الشحن',
-    hint: 'اترك أي حقل فارغاً ليبقى غير منشور.',
+    hint: 'رسوم التوصيل ومدة التوصيل ومحافظة واحدة على الأقل مطلوبة. حدّ التوصيل المجاني اختياري.',
   },
 };
 
@@ -120,6 +130,12 @@ const AdminShipping = () => {
     }
   };
 
+  const missing = [];
+  if (form.fee === '') missing.push(c.missFee);
+  if (form.days_min === '' || form.days_max === '') missing.push(c.missDays);
+  if (form.free_over === '' && !form.no_free_shipping) missing.push(c.missFree);
+  if (form.governorates.length === 0) missing.push(c.missGov);
+
   if (loading) {
     return (
       <div className="flex items-center gap-2 p-8 text-sm text-ink-soft">
@@ -140,6 +156,9 @@ const AdminShipping = () => {
         aria-live="polite"
       >
         {configured ? c.published : c.unpublished}
+        {!configured && missing.length > 0 && (
+          <span className="mt-1 block">{c.missing} {missing.join(lang === 'ar' ? '، ' : ', ')}.</span>
+        )}
       </p>
 
       <div className="mt-6 grid max-w-[46rem] gap-4 sm:grid-cols-2">
