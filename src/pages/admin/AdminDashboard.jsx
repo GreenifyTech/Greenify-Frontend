@@ -312,6 +312,19 @@ const AdminDashboard = () => {
         })}
       </section>
 
+      {fig.orders.value > 0 && fig.sessions.value === 0 && (
+        <p className="text-[12px] text-muted">
+          {data.tracking?.since
+            ? t('dash_no_visits', {
+                date: new Date(data.tracking.since).toLocaleDateString(
+                  lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB',
+                  { day: 'numeric', month: 'short' },
+                ),
+              })
+            : t('dash_no_visits_never')}
+        </p>
+      )}
+
       {/* Funnel: bars scaled to the top stage, step rate beside each. */}
       <section className="rounded-[6px] border border-line bg-surface p-5">
         <h2 className="text-[15px] font-semibold text-ink">{t('dash_funnel')}</h2>

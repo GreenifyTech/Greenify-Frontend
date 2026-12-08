@@ -18,4 +18,20 @@ export const authApi = {
     const response = await api.post<{ message?: string }>('/auth/forgot-password', { email });
     return response.data;
   },
+  // The answer says whether a code was actually sent. The screen must show that,
+  // not assume it: with no mailbox connected the shop refuses and says so.
+  requestPasswordReset: async (
+    email: string,
+  ): Promise<{ status: string; delivery: boolean; expires_minutes: number | null }> => {
+    const response = await api.post('/auth/password-reset/request', { email });
+    return response.data;
+  },
+  confirmPasswordReset: async (payload: {
+    email: string;
+    code: string;
+    new_password: string;
+  }): Promise<{ status: string }> => {
+    const response = await api.post('/auth/password-reset/confirm', payload);
+    return response.data;
+  },
 };

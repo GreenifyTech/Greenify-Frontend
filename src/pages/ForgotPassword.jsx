@@ -1,108 +1,193 @@
-import { useLang } from '../context/LangContext';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import toast from 'react-hot-toast';
-import { Mail, ArrowRight, Loader2, Leaf, CheckCircle2 } from 'lucide-react';
-import { authApi } from '../api/authApi';
+import { Eye, EyeOff, KeyRound, Loader2, Mail } from 'lucide-react';
 
+import { authApi } from '../api/authApi';
+import { useLang } from '../context/LangContext';
+
+const fieldClass =
+  'w-full rounded-xl border border-field-line bg-page px-3 py-2.5 text-sm text-ink focus:border-primary';
+
+/**
+ * Password reset. The screen reports what the shop actually did, never what it
+ * hoped to do: when no mailbox is connected the API answers "unavailable", and
+ * this page tells the person to contact the shop instead of claiming a code was
+ * sent. The same page is used whether or not the address has an account, so it
+ * cannot be used to find out who is registered.
+ */
 const ForgotPassword = () => {
   const { t } = useLang();
- const [email, setEmail] = useState('');
- const [isSubmitting, setIsSubmitting] = useState(false);
- const [isSubmitted, setIsSubmitted] = useState(false);
+  const [step, setStep] = useState('ask');
+  const [email, setEmail] = useState('');
+  const [code, setCode] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirm, setConfirm] = useState('');
+  const [shown, setShown] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
 
- const handleSubmit = async (e) => {
- e.preventDefault();
- if (!email) {
- toast.error("Please enter your email address");
- return;
- }
- 
- setIsSubmitting(true);
- try {
- await authApi.forgotPassword(email);
- setIsSubmitted(true);
- toast.success("Reset link sent!");
- } catch (error) {
- console.error("Forgot password error", error);
- toast.error(error.response?.data?.detail || "Failed to send reset link. Please try again.");
- } finally {
- setIsSubmitting(false);
- }
- };
+  const ask = async (event) => {
+    event.preventDefault();
+    setError('');
+    if (!email.trim()) {
+      setError(t('required_field'));
+      return;
+    }
+    setBusy(true);
+    try {
+      const data = await authApi.requestPasswordReset(email.trim());
+      setStep(data?.delivery ? 'code' : 'cannot');
+    } catch (err) {
+      setError(err?.response?.data?.detail || t('pw_reset_failed'));
+    } finally {
+      setBusy(false);
+    }
+  };
 
- return (
- <div className="min-h-[80vh] flex items-center justify-center py-12 px-4 bg-slate-50 transition-colors duration-300">
- <div className="bg-white w-full max-w-md p-8 rounded-[2rem] shadow-2xl shadow-green-900/5 border border-slate-100 ">
- 
- {/* LOGO ICON */}
- <div className="flex justify-center mb-6">
- <div className="w-16 h-16 bg-green-50 rounded-2xl flex items-center justify-center text-green-600">
- <Leaf size={32} />
- </div>
- </div>
+  const change = async (event) => {
+    event.preventDefault();
+    setError('');
+    if (password.length < 8) {
+      setError(t('pw_reset_short'));
+      return;
+    }
+    if (password !== confirm) {
+      setError(t('pw_reset_mismatch'));
+      return;
+    }
+    setBusy(true);
+    try {
+      await authApi.confirmPasswordReset({ email: email.trim(), code, new_password: password });
+      setStep('done');
+    } catch (err) {
+      setError(err?.response?.status === 429 ? t('pw_reset_too_many') : t('pw_reset_invalid'));
+    } finally {
+      setBusy(false);
+    }
+  };
 
- {isSubmitted ? (
- <div className="text-center space-y-6 py-4">
- <div className="flex justify-center">
- <CheckCircle2 size={64} className="text-green-600 duration-500" />
- </div>
- <div>
- <h2 className="text-3xl font-bold text-slate-900 mb-3">{t('pg_check_email')}</h2>
- <p className="text-slate-500 font-medium leading-relaxed">{t('pg_sent_to')}<span className="text-slate-900 font-bold">{email}</span>.
- </p>
- </div>
- <Link 
- to="/login" 
- className="inline-flex items-center gap-2 text-green-600 hover:text-green-700 font-bold tracking-tight"
- >{t('pg_back_login')}<ArrowRight size={18} />
- </Link>
- </div>
- ) : (
- <>
- <div className="text-center mb-8">
- <h1 className="text-3xl font-bold text-slate-900 mb-2">{t('pg_reset')}</h1>
- <p className="text-slate-500 font-medium leading-relaxed">{t('pg_reset_sub')}</p>
- </div>
+  return (
+    <div className="min-h-[80vh] bg-page px-4 py-10">
+      <div className="mx-auto w-full max-w-md rounded-2xl border border-line bg-surface p-6 md:p-8">
+        <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-soft text-primary">
+          <KeyRound size={22} aria-hidden="true" />
+        </span>
+        <h1 className="mt-4 font-display text-2xl font-extrabold text-ink md:text-3xl">
+          {t('pw_reset_title')}
+        </h1>
 
- <form onSubmit={handleSubmit} className="space-y-6">
- <div>
- <label className="text-sm font-medium text-slate-700 mb-1.5 block ml-1">{t('pg_email')}</label>
- <div className="relative group">
- <input
- type="email"
- value={email}
- onChange={(e) => setEmail(e.target.value)}
- className="w-full bg-slate-50 text-slate-900 pl-12 pr-5 py-3.5 rounded-xl outline-none focus:ring-2 focus:ring-green-500 transition-all border border-transparent focus:border-green-500"
- placeholder="you@example.com"
- required
- />
- <Mail size={20} className="absolute left-4 top-4 text-slate-400 group-focus-within:text-green-600 transition-colors" />
- </div>
- </div>
+        {step === 'ask' && (
+          <>
+            <p className="mt-1 text-sm text-ink-soft">{t('pw_reset_sub')}</p>
+            <form onSubmit={ask} className="mt-6 space-y-4">
+              <label className="block text-sm">
+                <span className="mb-1 block font-medium text-ink">{t('pw_reset_email')}</span>
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  className={fieldClass}
+                  autoComplete="email"
+                  required
+                />
+              </label>
+              {error && <p className="text-sm text-danger">{error}</p>}
+              <button type="submit" disabled={busy} className="btn2 w-full justify-center">
+                {busy ? <Loader2 size={18} className="animate-spin" /> : <Mail size={18} />}
+                {t('pw_reset_send')}
+              </button>
+            </form>
+          </>
+        )}
 
- <button
- type="submit"
- disabled={isSubmitting}
- className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 mt-6 shadow-lg shadow-green-900/20 active:scale-[0.98] disabled:opacity-70 cursor-pointer"
- >
- {isSubmitting ? (
- <Loader2 size={24} className="animate-spin" />
- ) : (
- <>{t('pg_send_link')}<ArrowRight size={20} />
- </>
- )}
- </button>
- </form>
+        {step === 'cannot' && (
+          <div className="mt-4 space-y-4">
+            <p className="text-sm font-semibold text-ink">{t('pw_reset_cant_title')}</p>
+            <p className="text-sm text-ink-soft">{t('pw_reset_cant_body')}</p>
+            <Link to="/support" className="btn2 inline-flex">
+              {t('pw_reset_contact')}
+            </Link>
+          </div>
+        )}
 
- <div className="mt-10 text-center">
- <Link to="/login" className="text-slate-500 hover:text-slate-900 font-bold text-sm transition-colors">{t('pg_back_login')}</Link>
- </div>
- </>
- )}
- </div>
- </div>
- );
+        {step === 'code' && (
+          <>
+            <p className="mt-1 text-sm text-ink-soft">{t('pw_reset_sent_body')}</p>
+            <form onSubmit={change} className="mt-6 space-y-4">
+              <label className="block text-sm">
+                <span className="mb-1 block font-medium text-ink">{t('pw_reset_code')}</span>
+                <input
+                  inputMode="numeric"
+                  pattern="[0-9]{6}"
+                  maxLength={6}
+                  value={code}
+                  onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
+                  className={`${fieldClass} text-center text-lg tracking-[0.4em]`}
+                  autoComplete="one-time-code"
+                  required
+                />
+              </label>
+              <label className="block text-sm">
+                <span className="mb-1 block font-medium text-ink">{t('pw_reset_new')}</span>
+                <span className="relative block">
+                  <input
+                    type={shown ? 'text' : 'password'}
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
+                    className={`${fieldClass} pe-11`}
+                    autoComplete="new-password"
+                    required
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShown((value) => !value)}
+                    aria-label={shown ? t('pw_hide') : t('pw_show')}
+                    aria-pressed={shown}
+                    className="absolute end-2 top-1/2 -translate-y-1/2 rounded p-1.5 text-ink-soft hover:text-ink"
+                  >
+                    {shown ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
+                </span>
+              </label>
+              <label className="block text-sm">
+                <span className="mb-1 block font-medium text-ink">{t('pw_reset_confirm')}</span>
+                <input
+                  type={shown ? 'text' : 'password'}
+                  value={confirm}
+                  onChange={(event) => setConfirm(event.target.value)}
+                  className={fieldClass}
+                  autoComplete="new-password"
+                  required
+                />
+              </label>
+              {error && <p className="text-sm text-danger">{error}</p>}
+              <button type="submit" disabled={busy || code.length !== 6} className="btn2 w-full justify-center">
+                {busy ? <Loader2 size={18} className="animate-spin" /> : null}
+                {t('pw_reset_change')}
+              </button>
+            </form>
+          </>
+        )}
+
+        {step === 'done' && (
+          <div className="mt-4 space-y-4">
+            <p className="text-sm font-semibold text-ink">{t('pw_reset_changed')}</p>
+            <Link to="/login" className="btn2 inline-flex">
+              {t('pg_back_login')}
+            </Link>
+          </div>
+        )}
+
+        {step !== 'done' && (
+          <p className="mt-6 text-sm text-ink-soft">
+            <Link to="/login" className="font-semibold text-primary">
+              {t('pg_back_login')}
+            </Link>
+          </p>
+        )}
+      </div>
+    </div>
+  );
 };
 
 export default ForgotPassword;
