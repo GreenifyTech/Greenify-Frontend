@@ -1,10 +1,48 @@
 import { useContext, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ShoppingCart } from 'lucide-react';
+import {
+  Flower2, Globe, House, LayoutDashboard, LogIn, LogOut, Menu, Moon, Phone,
+  ShoppingBag, Sprout, Stethoscope, Store, Sun, User, X,
+} from 'lucide-react';
 import { AuthContext } from '../../context/AuthContext';
 import { CartContext } from '../../context/CartContext';
 import { useLang } from '../../context/LangContext';
 import { useTheme } from '../../context/ThemeContext';
+
+
+const ICON = 16;
+
+/* One chip for every item in the utility row: a line icon that carries the
+   meaning, and the word beside it. Same stroke weight as the rest of the set. */
+const Chip = ({ as: Tag = 'button', icon: Icon, label, children, className = '', ...rest }) => (
+  <Tag className={`btn2 !min-h-[36px] !gap-1.5 !px-2.5 !text-[13px] ${className}`} {...rest}>
+    <Icon size={ICON} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
+    <span className="hidden sm:inline" dir="auto">{label}</span>
+    {children}
+  </Tag>
+);
+
+const NAV_ICONS = {
+  '/products': ShoppingBag,
+  '/bouquets': Flower2,
+  '/ai-doctor': Stethoscope,
+  '/plant-tips': Sprout,
+};
+
+/* One row shape for the drawer: icon, label, and the current page marked. */
+const DrawerItem = ({ to, icon: Icon, label, onNavigate, active }) => (
+  <Link
+    to={to}
+    onClick={onNavigate}
+    aria-current={active ? 'page' : undefined}
+    className={`flex items-center gap-3 border px-4 py-3 text-[17px] font-semibold ${
+      active ? 'border-primary bg-primary/5 text-primary' : 'border-line bg-surface text-ink'
+    }`}
+  >
+    <Icon size={18} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
+    <span dir="auto">{label}</span>
+  </Link>
+);
 
 const Navbar = () => {
   const { user, logout } = useContext(AuthContext);
@@ -91,32 +129,46 @@ const Navbar = () => {
 
           <div className="ms-auto flex flex-wrap items-center justify-end gap-1.5">
             <div className="hidden w-36 lg:block">{searchField('nav-search')}</div>
-            <button type="button" onClick={toggleTheme} className="btn2 hidden !px-3 !text-[13px] sm:inline-flex" aria-label={themeLabel}>
-              <span dir="auto">{themeLabel}</span>
-            </button>
-            <button type="button" onClick={toggleLang} className="btn2 hidden !px-3 !text-[13px] sm:inline-flex" aria-label={t('language_toggle')}>
-              <span dir="auto">{langLabel}</span>
-            </button>
-            <Link to="/cart" className="btn2 !px-2 !text-[13px] sm:!px-3" aria-label={`${t('cart')} (${itemCount})`}>
-              <ShoppingCart size={16} className="sm:hidden" aria-hidden="true" />
-              <span className="hidden sm:inline" dir="ltr">{t('cart')}</span>
-              <span dir="ltr">({itemCount})</span>
+
+            <Chip as={Link} to="/" icon={House} label={t('nav_home')} aria-label={t('nav_home')} className="hidden sm:inline-flex" />
+            <Chip type="button" onClick={toggleTheme} icon={theme === 'dark' ? Sun : Moon} label={themeLabel} aria-label={themeLabel} className="hidden sm:inline-flex" />
+            <Chip type="button" onClick={toggleLang} icon={Globe} label={langLabel} aria-label={t('language_toggle')} className="hidden sm:inline-flex" />
+            <Link to="/cart" className="btn2 relative !min-h-[36px] !gap-1.5 !px-2.5 !text-[13px]" aria-label={`${t('cart')} (${itemCount})`}>
+              <ShoppingBag size={ICON} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
+              <span className="hidden sm:inline" dir="auto">{t('cart')}</span>
+              {itemCount > 0 && (
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-1.5 -end-1.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold leading-none text-on-brand"
+                >
+                  {itemCount}
+                </span>
+              )}
             </Link>
+            <Chip as={Link} to="/support" icon={Phone} label={t('support_contact')} className="hidden xl:inline-flex" />
             {isSeller && (
-              <Link to="/seller" className="btn2 hidden lg:inline-flex !px-3 !text-[13px]">{t('seller_hub')}</Link>
+              <Chip as={Link} to="/seller" icon={Store} label={t('seller_hub')} className="hidden lg:inline-flex" />
             )}
             {isAdmin && (
-              <Link to="/admin" className="btn2 hidden lg:inline-flex !px-3 !text-[13px]">{t('admin')}</Link>
+              <Chip as={Link} to="/admin" icon={LayoutDashboard} label={t('admin')} className="hidden lg:inline-flex" />
             )}
             {user ? (
               <>
-                <Link to="/profile" className="btn2 hidden sm:inline-flex !px-3 !text-[13px]">{t('profile')}</Link>
-                <button type="button" onClick={logout} className="btn2 hidden sm:inline-flex !px-3 !text-[13px]">{t('logout')}</button>
+                <Chip as={Link} to="/profile" icon={User} label={t('profile')} className="hidden sm:inline-flex" />
+                <Chip type="button" onClick={logout} icon={LogOut} label={t('logout')} className="hidden sm:inline-flex" />
               </>
             ) : (
-              <Link to="/login" className="btn hidden !px-4 !text-[15px] sm:inline-flex">{t('login')}</Link>
+              <Chip as={Link} to="/login" icon={LogIn} label={t('login')} />
             )}
-            <button type="button" onClick={openMobileMenu} className="btn2 !px-2 sm:!px-3 lg:hidden" aria-label={t('menu')}>{t('menu')}</button>
+            <button
+              type="button"
+              onClick={openMobileMenu}
+              className="btn2 !min-h-[36px] !px-2.5 lg:hidden"
+              aria-label={t('menu')}
+              aria-expanded={isMobileMenuOpen}
+            >
+              <Menu size={ICON} strokeWidth={1.75} aria-hidden="true" />
+            </button>
           </div>
         </div>
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
@@ -126,36 +178,42 @@ const Navbar = () => {
 
       <dialog
         ref={mobileMenuRef}
-        className="fixed inset-0 m-0 h-[100dvh] max-h-[100dvh] w-full max-w-full bg-page p-0 text-ink outline-none"
+        className="fixed inset-y-0 end-0 m-0 h-[100dvh] max-h-[100dvh] w-[86%] max-w-sm border-s border-line bg-page p-0 text-ink outline-none"
         onClick={(event) => event.target === mobileMenuRef.current && closeMobileMenu()}
       >
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between border-b border-line px-4 py-3">
             <span className="wordmark">Greenify<span className="seed" aria-hidden="true" /></span>
-            <button type="button" onClick={closeMobileMenu} className="btn2" aria-label={t('close')}>{t('close')}</button>
+            <button
+              type="button"
+              onClick={closeMobileMenu}
+              className="btn2 !min-h-[36px] !gap-1.5 !px-2.5 !text-[13px]"
+              aria-label={t('close')}
+            >
+              <X size={ICON} strokeWidth={1.75} aria-hidden="true" />
+              <span className="hidden sm:inline" dir="auto">{t('close')}</span>
+            </button>
           </div>
 
           <div className="space-y-2 overflow-y-auto p-4">
             {searchField('nav-search-mobile')}
+            <DrawerItem to="/" icon={House} label={t('nav_home')} onNavigate={closeMobileMenu} active={pathname === '/'} />
             {navLinks.map((link) => (
-              <Link
+              <DrawerItem
                 key={link.path}
                 to={link.path}
-                onClick={closeMobileMenu}
-                className="flex items-center justify-between border border-line bg-surface px-4 py-3 text-[17px] font-semibold"
-              >
-                {link.name}
-              </Link>
+                icon={NAV_ICONS[link.path]}
+                label={link.name}
+                onNavigate={closeMobileMenu}
+                active={pathname === link.path}
+              />
             ))}
+            <DrawerItem to="/support" icon={Phone} label={t('support_contact')} onNavigate={closeMobileMenu} active={pathname === '/support'} />
             {isSeller && (
-              <Link to="/seller" onClick={closeMobileMenu} className="flex items-center justify-between border border-line bg-surface px-4 py-3 text-[17px] font-semibold">
-                {t('seller_hub')}
-              </Link>
+              <DrawerItem to="/seller" icon={Store} label={t('seller_hub')} onNavigate={closeMobileMenu} active={pathname === '/seller'} />
             )}
             {isAdmin && (
-              <Link to="/admin" onClick={closeMobileMenu} className="flex items-center justify-between border border-line bg-surface px-4 py-3 text-[17px] font-semibold">
-                {t('admin')}
-              </Link>
+              <DrawerItem to="/admin" icon={LayoutDashboard} label={t('admin')} onNavigate={closeMobileMenu} active={pathname === '/admin'} />
             )}
 
             <div className="pt-4">
