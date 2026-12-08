@@ -143,8 +143,8 @@ export default function Support() {
               <Mail className="text-primary" size={24} />{t('pg_need_help')}</h4>
             <p className="text-ink-soft font-medium">{t('pg_need_help_sub')}</p>
           </div>
-          <a href="mailto:support@greenify.com" className="bg-primary text-white px-8 py-4 rounded-2xl font-bold shadow-lg shadow-emerald-200 hover:bg-primary transition-all active:scale-95 cursor-pointer">
-            support@greenify.com
+          <a href="mailto:greenify.eg@gmail.com" className="bg-primary text-white px-8 py-4 rounded-2xl font-bold shadow-lg shadow-emerald-200 hover:bg-primary transition-all active:scale-95 cursor-pointer">
+            greenify.eg@gmail.com
           </a>
         </div>
       </div>
