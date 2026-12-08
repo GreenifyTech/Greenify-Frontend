@@ -1,5 +1,6 @@
-import { shippingWords, totalLabel } from '../components/common/shippingText';
+import { feeForGovernorate, shippingWords, totalLabel } from '../components/common/shippingText';
 import { shippingApi } from '../api/shippingApi';
+import { profileApi } from '../api/profileApi';
 import { useContext, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { CheckCircle2, Loader2, MapPin } from 'lucide-react';
@@ -54,6 +55,31 @@ const PAY = {
     errCvc: 'اتأكد من رمز التحقق.',
     demo: 'الطلب بيتدفع كاش عند الاستلام. نموذج البطاقة للعرض بس: مفيش أي مبلغ بيتحصل، وأي حاجة بتكتبها مش بتخرج من الصفحة. للتجربة استخدم ⁦4242 4242 4242 4242⁩ مع أي تاريخ مستقبلي وأي ⁦CVC⁩.',
   },
+};
+
+/* What a delivery needs before an order can be placed, in the page's language.
+   These are our own messages, not the browser's English tooltip. */
+const FIELD_COPY = {
+  en: {
+    governorate: 'Choose the governorate we deliver to.',
+    name: 'Write the name the courier should ask for, at least 3 letters.',
+    phone: 'Write an 11-digit mobile number starting 01, or the +20 form.',
+    area: 'Write the street and building, at least 10 characters.',
+  },
+  ar: {
+    governorate: 'اختار المحافظة اللي هنوصّل لها.',
+    name: 'اكتب الاسم اللي المندوب يسأل عليه، 3 حروف على الأقل.',
+    phone: 'اكتب رقم موبايل 11 رقم يبدأ بـ 01، أو بصيغة +20.',
+    area: 'اكتب الشارع ورقم العمارة، 10 حروف على الأقل.',
+  },
+};
+
+// 01012345678, or +201012345678, or 00201012345678.
+const phoneOk = (value) => {
+  const raw = String(value || '').replace(/[\s-]/g, '');
+  if (/^01\d{9}$/.test(raw)) return true;
+  const international = raw.replace(/^\+?20/, '0').replace(/^0020/, '0');
+  return /^01\d{9}$/.test(international);
 };
 
 const cardDigits = (value) => String(value || '').replace(/\D/g, '');
@@ -111,9 +137,22 @@ const Checkout = () => {
   // Card values live here and nowhere else: they are never put in the order
   // payload, never logged, and gone when the page is left.
   const [card, setCard] = useState({ number: '', expiry: '', cvc: '' });
+  const [fieldErrors, setFieldErrors] = useState({});
   const [cardErrors, setCardErrors] = useState({});
   const [terms, setTerms] = useState(null);
   useEffect(() => { shippingApi.get().then(setTerms).catch(() => setTerms(null)); }, []);
+  // The governorate is known from the profile, so the customer confirms a filled
+  // field instead of walking a list of 27. The picker stays, as a change.
+  const [profileGovernorate, setProfileGovernorate] = useState('');
+  useEffect(() => {
+    profileApi.getMe()
+      .then((data) => {
+        if (!data?.governorate) return;
+        setProfileGovernorate(data.governorate);
+        setForm((prev) => (prev.governorate ? prev : { ...prev, governorate: data.governorate }));
+      })
+      .catch(() => {});
+  }, []);
   const [submitting, setSubmitting] = useState(false);
   const [form, setForm] = useState({
     governorate: '',
@@ -136,14 +175,14 @@ const Checkout = () => {
 
   const submit = async (event) => {
     event.preventDefault();
-    if (!form.governorate) {
-      toast.error(t('choose_governorate'));
-      return;
-    }
-    if (!form.area.trim() || !form.phone.trim() || !form.name.trim()) {
-      toast.error(t('required_field'));
-      return;
-    }
+    const copy = FIELD_COPY[lang === 'ar' ? 'ar' : 'en'];
+    const missing = {};
+    if (!form.governorate) missing.governorate = copy.governorate;
+    if (form.name.trim().length < 3) missing.name = copy.name;
+    if (!phoneOk(form.phone)) missing.phone = copy.phone;
+    if (form.area.trim().length < 10) missing.area = copy.area;
+    setFieldErrors(missing);
+    if (Object.keys(missing).length > 0) return;
     if (payMethod === 'card_demo') {
       const found = {};
       if (!luhnOk(card.number)) found.number = pay.errNumber;
@@ -169,6 +208,10 @@ const Checkout = () => {
       });
       setPlaced(order);
       track('order_placed', { orderId: order.order_id });
+      // Save the address the order went to, so the next checkout opens prefilled.
+      if (!profileGovernorate && form.governorate) {
+        profileApi.updateMe({ governorate: form.governorate }).catch(() => {});
+      }
       // The server already emptied the cart. Refreshing it here is housekeeping,
       // and a failure must not read as a failed order.
       clearCart().catch(() => {});
@@ -210,12 +253,25 @@ const Checkout = () => {
 
   const fieldClass = 'w-full rounded-xl border border-field-line bg-page px-3 py-2.5 text-sm text-ink focus:border-primary';
 
+  // Shipping comes from the tier the chosen governorate falls in, so the customer
+  // sees the exact amount before confirming rather than a "from" price.
+  const itemsTotal = Number(cart?.total || 0);
+  const shippingFee = feeForGovernorate(terms, form.governorate);
+  const shippingFree = terms?.configured && terms.free_over != null && itemsTotal >= terms.free_over;
+  const shippingText = !terms || !terms.configured
+    ? shippingWords(lang).pending
+    : shippingFree
+      ? shippingWords(lang).free
+      : shippingFee != null
+        ? formatPrice(shippingFee, lang)
+        : shippingWords(lang).pending;
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
       <h1 className="text-2xl font-extrabold sm:text-3xl">{t('checkout_title')}</h1>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_340px]">
-        <form onSubmit={submit} className="space-y-4 rounded-2xl border border-line bg-surface p-5">
+        <form onSubmit={submit} noValidate className="space-y-4 rounded-2xl border border-line bg-surface p-5">
           <h2 className="flex items-center gap-2 text-base font-bold">
             <MapPin size={18} aria-hidden="true" /> {t('delivery_details')}
           </h2>
@@ -233,6 +289,7 @@ const Checkout = () => {
                   <option key={gov.value} value={gov.value}>{governorateLabel(gov.value, lang)}</option>
                 ))}
               </select>
+              {fieldErrors.governorate && <span className="mt-1 block text-xs text-danger">{fieldErrors.governorate}</span>}
             </label>
 
             <label className="block text-sm">
@@ -241,20 +298,23 @@ const Checkout = () => {
                 value={form.name}
                 onChange={update('name')}
                 autoComplete="name"
-                className={fieldClass}
+                className={`${fieldClass} ${fieldErrors.name ? 'border-danger' : ''}`}
                 dir="auto"
               />
+              {fieldErrors.name && <span className="mt-1 block text-xs text-danger">{fieldErrors.name}</span>}
             </label>
 
             <label className="block text-sm">
               <span className="mb-1 block font-medium text-ink">{t('phone')}</span>
-              <input value={form.phone} onChange={update('phone')} inputMode="tel" autoComplete="tel" placeholder="01xxxxxxxxx" className={fieldClass} />
+              <input value={form.phone} onChange={update('phone')} inputMode="tel" autoComplete="tel" placeholder="01xxxxxxxxx" dir="ltr" className={`${fieldClass} ${fieldErrors.phone ? 'border-danger' : ''}`} />
+              {fieldErrors.phone && <span className="mt-1 block text-xs text-danger">{fieldErrors.phone}</span>}
             </label>
           </div>
 
           <label className="block text-sm">
             <span className="mb-1 block font-medium text-ink">{t('area')}</span>
-            <input value={form.area} onChange={update('area')} autoComplete="street-address" className={fieldClass} />
+            <input value={form.area} onChange={update('area')} autoComplete="street-address" className={`${fieldClass} ${fieldErrors.area ? 'border-danger' : ''}`} />
+            {fieldErrors.area && <span className="mt-1 block text-xs text-danger">{fieldErrors.area}</span>}
           </label>
 
           <label className="block text-sm">
@@ -361,12 +421,14 @@ const Checkout = () => {
             ))}
           </ul>
           <div className="mt-3 flex items-center justify-between border-t border-line pt-3 text-sm">
-            <span className="font-semibold">{terms && terms.configured ? t('total') : totalLabel(null, lang, t('total'))}</span>
-            <span className="font-display text-lg font-extrabold text-clay">{formatPrice(cart?.total || 0, lang)}</span>
+            <span className="font-semibold">{shippingFee != null || shippingFree ? t('total') : totalLabel(null, lang, t('total'))}</span>
+            <span className="font-display text-lg font-extrabold text-clay">
+              {formatPrice(shippingFee != null ? itemsTotal + shippingFee : itemsTotal, lang)}
+            </span>
           </div>
           <p className="mt-2 flex items-center justify-between text-xs text-ink-soft">
-            <span>{shippingWords(lang).label}</span>
-            <span>{terms && terms.configured ? ((terms.fee === 0 || (terms.free_over != null && Number(cart?.total || 0) >= terms.free_over)) ? shippingWords(lang).free : formatPrice(terms.fee, lang)) : shippingWords(lang).pending}</span>
+            <span>{form.governorate ? `${shippingWords(lang).label} · ${governorateLabel(form.governorate, lang)}` : shippingWords(lang).label}</span>
+            <span>{shippingText}</span>
           </p>
           <p className="mt-3 text-xs text-ink-soft">{t('delivery_note')}</p>
         </aside>

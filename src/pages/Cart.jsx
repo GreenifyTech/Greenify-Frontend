@@ -1,15 +1,19 @@
-import { useContext, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Banknote, Minus, Plus, Sprout, Trash2 } from 'lucide-react';
 
 import { CartContext } from '../context/CartContext';
 import { useLang } from '../context/LangContext';
 import { formatPrice } from '../utils/formatCurrency';
+import { shippingApi } from '../api/shippingApi';
+import { fromLabel, lowestFee, shippingWords, totalLabel } from '../components/common/shippingText';
 
 const Cart = () => {
   const { cart, loading, updateQuantity, removeItem, clearCart } = useContext(CartContext);
   const { t, tCount, lang } = useLang();
   const [busyId, setBusyId] = useState(null);
+  const [terms, setTerms] = useState(null);
+  useEffect(() => { shippingApi.get().then(setTerms).catch(() => setTerms(null)); }, []);
 
   const items = cart?.items || [];
   const total = Number(cart?.total) || 0;
@@ -139,8 +143,18 @@ const Cart = () => {
               <dt className="text-ink-soft">{t('subtotal')}</dt>
               <dd className="font-semibold">{formatPrice(total, lang)}</dd>
             </div>
+            <div className="flex items-center justify-between">
+              <dt className="text-ink-soft">{shippingWords(lang).label}</dt>
+              <dd className="font-semibold">
+                {lowestFee(terms) == null
+                  ? shippingWords(lang).pending
+                  : (terms.free_over != null && total >= terms.free_over
+                    ? shippingWords(lang).free
+                    : `${fromLabel(lang)} ${formatPrice(lowestFee(terms), lang)}`)}
+              </dd>
+            </div>
             <div className="flex items-center justify-between border-t border-line pt-2">
-              <dt className="font-semibold">{t('total')}</dt>
+              <dt className="font-semibold">{totalLabel(null, lang, t('total'))}</dt>
               <dd className="font-display text-xl font-extrabold text-clay">{formatPrice(total, lang)}</dd>
             </div>
           </dl>

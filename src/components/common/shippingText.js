@@ -4,6 +4,25 @@ export const shippingWords = (lang) => (lang === 'ar'
   ? { label: 'الشحن', pending: 'يُحدَّد لاحقاً', free: 'مجاني' }
   : { label: 'Shipping', pending: 'To be confirmed', free: 'Free' });
 
+/* Before an address is chosen the shop can only say where its fees start. */
+export const fromLabel = (lang) => (lang === 'ar' ? 'يبدأ من' : 'From');
+
+/* The fee for a governorate, straight from the shop's own tiers. */
+export const feeForGovernorate = (terms, governorate) => {
+  if (!terms || !terms.configured) return null;
+  if (governorate && terms.fees && terms.fees[governorate] != null) return Number(terms.fees[governorate]);
+  if (terms.fee != null) return Number(terms.fee);
+  return null;
+};
+
+/* The smallest fee the shop charges, for a cart that has no address yet. */
+export const lowestFee = (terms) => {
+  if (!terms || !terms.configured) return null;
+  const fees = Object.values(terms.fees || {}).map(Number);
+  if (fees.length) return Math.min(...fees);
+  return terms.fee != null ? Number(terms.fee) : null;
+};
+
 export const orderShipping = (order, lang, formatPrice) => {
   const w = shippingWords(lang);
   if (!order || order.shipping_status !== 'quoted') return w.pending;

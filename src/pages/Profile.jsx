@@ -14,6 +14,7 @@ import { AuthContext } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
 import { uploadImageToCloudinary } from '../utils/cloudinary';
 import { formatPrice } from '../utils/formatCurrency';
+import { EGYPT_GOVERNORATES, governorateLabel } from '../constants/egypt';
 import { listText } from '../utils/bouquetText';
 
 const Profile = () => {
@@ -31,6 +32,7 @@ const Profile = () => {
     phone: '',
     address: '',
     city: '',
+    governorate: '',
     postal_code: '',
     date_of_birth: '',
     gender: '',
@@ -51,6 +53,7 @@ const Profile = () => {
           phone: data.phone || '',
           address: data.address || '',
           city: data.city || '',
+          governorate: data.governorate || '',
           postal_code: data.postal_code || '',
           date_of_birth: data.date_of_birth || '',
           gender: data.gender || '',
@@ -128,6 +131,7 @@ const Profile = () => {
         phone: profile.phone?.trim() || null,
         address: profile.address?.trim() || null,
         city: profile.city?.trim() || null,
+        governorate: profile.governorate || null,
         postal_code: profile.postal_code?.trim() || null,
         date_of_birth: profile.date_of_birth || null,
         gender: profile.gender || null,
@@ -365,6 +369,31 @@ const Profile = () => {
                             />
                           ) : (
                             <p className="w-full pl-14 pr-4 py-4 bg-surface-2/50 border-2 border-transparent rounded-2xl text-ink font-bold">{profile.address || t('prf_not_set')}</p>
+                          )}
+                          <MapPin size={20} className="absolute left-5 top-4.5 text-primary " />
+                        </div>
+                      </div>
+
+                      {/* GOVERNORATE */}
+                      <div>
+                        <label className="block text-[10px] font-bold text-ink-soft uppercase tracking-widest mb-3 ml-1">{t('prf_governorate')}</label>
+                        <div className="relative">
+                          {isEditing ? (
+                            <select
+                              name="governorate"
+                              value={profile.governorate}
+                              onChange={handleChange}
+                              className="w-full pl-14 pr-4 py-4 bg-surface-2 border-2 border-line rounded-2xl focus:border-primary outline-none transition-all text-ink font-bold"
+                            >
+                              <option value="">{t('prf_not_set')}</option>
+                              {EGYPT_GOVERNORATES.map((gov) => (
+                                <option key={gov.value} value={gov.value}>{governorateLabel(gov.value, lang)}</option>
+                              ))}
+                            </select>
+                          ) : (
+                            <p className="w-full pl-14 pr-4 py-4 bg-surface-2/50 border-2 border-transparent rounded-2xl text-ink font-bold">
+                              {profile.governorate ? governorateLabel(profile.governorate, lang) : t('prf_not_set')}
+                            </p>
                           )}
                           <MapPin size={20} className="absolute left-5 top-4.5 text-primary " />
                         </div>
