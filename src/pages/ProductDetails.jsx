@@ -174,7 +174,9 @@ const ProductDetails = () => {
               <span>{t('no_reviews_yet')}</span>
             )}
             {product.seller?.full_name && (
-              <span>{t('seller_label')}: {product.seller.full_name}</span>
+              <span>
+                {t('seller_label')}: <bdi>{product.seller.full_name}</bdi>
+              </span>
             )}
           </div>
 
@@ -201,25 +203,38 @@ const ProductDetails = () => {
             )}
           </p>
 
-          {product.care && (
-            <section className="mt-8 rounded-[6px] border border-line bg-surface p-6">
-              <p className="lab">{t('care_title')}</p>
-              <div className="mt-4 divide-y divide-line">
-                <div className="pb-4">
-                  <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">{t('care_light')}</p>
-                  <p className="mt-1 text-[16px] leading-[1.6] text-ink">
-                    {lang === 'ar' ? product.care.light_ar : product.care.light_en}
-                  </p>
-                </div>
-                <div className="pt-4">
-                  <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">{t('care_water')}</p>
-                  <p className="mt-1 text-[16px] leading-[1.6] text-ink">
-                    {lang === 'ar' ? product.care.water_ar : product.care.water_en}
-                  </p>
-                </div>
-              </div>
-            </section>
-          )}
+          {product.care &&
+            (() => {
+              // Only the facts that exist for this species are shown: a species
+              // whose size could not be sourced shows three lines, not a fourth
+              // line with a number nobody stands behind.
+              const rows = [
+                ['care_light', product.care.light_en, product.care.light_ar],
+                ['care_water', product.care.water_en, product.care.water_ar],
+                ['care_soil', product.care.soil_en, product.care.soil_ar],
+                ['care_size', product.care.size_en, product.care.size_ar],
+              ].filter(([, en, ar]) => (lang === 'ar' ? ar : en));
+              return (
+                <section className="mt-8 rounded-[6px] border border-line bg-surface p-6">
+                  <p className="lab">{t('care_title')}</p>
+                  <div className="mt-4 divide-y divide-line">
+                    {rows.map(([labelKey, en, ar], index) => (
+                      <div
+                        key={labelKey}
+                        className={index === 0 ? 'pb-4' : index === rows.length - 1 ? 'pt-4' : 'py-4'}
+                      >
+                        <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">
+                          {t(labelKey)}
+                        </p>
+                        <p className="mt-1 text-[16px] leading-[1.6] text-ink">
+                          <bdi>{lang === 'ar' ? ar : en}</bdi>
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              );
+            })()}
 
           <div className="mt-8 rounded-[6px] border border-line bg-surface p-6">
             <div className="flex items-center justify-between gap-4">
