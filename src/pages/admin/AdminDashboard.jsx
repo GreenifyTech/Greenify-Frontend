@@ -238,11 +238,14 @@ const AdminDashboard = () => {
             {/* The line is reserved even when it is empty: the block keeps one
                 height in all four states, so the page never jumps. */}
             <p className="mt-1 h-[18px] text-[12px] leading-[18px] text-ink-soft">{sub}</p>
-            <p className="mt-1 text-[12px] font-semibold text-accent">{t('dash_state')}: {t(`dash_state_${state}`)}</p>
             <div className="mt-3 flex h-44 flex-col">
               {state === 'empty' && (
                 <p className="m-auto max-w-sm text-center text-[13px] text-muted">
-                  {data.sample.rows_available > 0 ? t('dash_trend_none') : t('dash_trend_none_real')}
+                  {data.sample.included
+                    ? t('dash_trend_none_sampled')
+                    : data.sample.rows_available > 0
+                      ? t('dash_trend_none')
+                      : t('dash_trend_none_real')}
                 </p>
               )}
               {state === 'list' && (
