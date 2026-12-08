@@ -14,12 +14,10 @@ const SORT_OPTIONS = [
   { value: 'newest', labelKey: 'sort_newest' },
   { value: 'price_asc', labelKey: 'sort_price_low' },
   { value: 'price_desc', labelKey: 'sort_price_high' },
-  { value: 'rating', labelKey: 'sort_rating' },
 ];
 
-const RATING_OPTIONS = ['4.5', '4', '3'];
 
-const FilterPanel = ({ facets, category, rating, stock, onCategory, onRating, onStock, onPrice, onClear, clearLabel, showClear, t, lang }) => {
+const FilterPanel = ({ facets, category, stock, onCategory, onStock, onPrice, onClear, clearLabel, showClear, t, lang }) => {
   const [minDraft, setMinDraft] = useState('');
   const [maxDraft, setMaxDraft] = useState('');
 
@@ -88,20 +86,6 @@ const FilterPanel = ({ facets, category, rating, stock, onCategory, onRating, on
           {t('apply_filters')}
         </button>
       </form>
-
-      <div>
-        <h3 className="mb-2 lab">{t('rating')}</h3>
-        <select
-          value={rating}
-          onChange={(event) => onRating(event.target.value)}
-          className="field h-10 w-full text-sm"
-        >
-          <option value="">{t('any_rating')}</option>
-          {RATING_OPTIONS.map((value) => (
-            <option key={value} value={value}>{value}+</option>
-          ))}
-        </select>
-      </div>
 
       <label className="flex items-center gap-2 text-sm text-ink">
         <input
@@ -240,10 +224,8 @@ const Products = () => {
   const filterProps = {
     facets,
     category,
-    rating,
     stock: inStock,
     onCategory: (value) => updateParams({ category: value }),
-    onRating: (value) => updateParams({ rating: value }),
     onStock: (value) => updateParams({ stock: value ? '1' : '' }),
     onPrice: (min, max) => updateParams({ min, max }),
     onClear: clearAction,

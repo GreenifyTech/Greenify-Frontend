@@ -137,11 +137,11 @@ const ProductDetails = () => {
       </Link>
 
       <div className="mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <div className="overflow-hidden rounded-[6px] border border-line bg-surface-2">
+        <div className="overflow-hidden rounded-[6px] border border-line bg-surface-2 lg:sticky lg:top-24">
           {product.image_url ? (
-            <img src={product.image_url} alt={title} className="aspect-[4/3] w-full object-cover" />
+            <img src={product.image_url} alt={title} className="aspect-[4/3] w-full object-cover lg:aspect-auto lg:h-[740px]" />
           ) : (
-            <div className="flex aspect-[4/3] w-full items-center justify-center px-12 py-10">
+            <div className="flex aspect-[4/3] w-full items-center justify-center px-12 py-10 lg:aspect-auto lg:h-[740px]">
               <ProductIllustration slug={product.slug} className="h-full w-full max-w-[340px] text-ink/70" />
             </div>
           )}
@@ -152,9 +152,15 @@ const ProductDetails = () => {
           <h1 className="display-m mt-4">{title}</h1>
 
           <div className="mt-4 flex flex-wrap items-center gap-3 text-[15px] text-muted">
-            <Stars value={rating} />
-            <span className="font-semibold text-ink">{rating.toFixed(1)}</span>
-            <span>({tCount('reviews_short', ratingCount)})</span>
+            {ratingCount > 0 ? (
+              <>
+                <Stars value={rating} />
+                <span className="font-semibold text-ink">{rating.toFixed(1)}</span>
+                <span>({tCount('reviews_short', ratingCount)})</span>
+              </>
+            ) : (
+              <span>{t('no_reviews_yet')}</span>
+            )}
             {product.seller?.full_name && (
               <span>{t('seller_label')}: {product.seller.full_name}</span>
             )}

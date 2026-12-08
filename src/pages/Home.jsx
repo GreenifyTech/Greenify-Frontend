@@ -80,7 +80,7 @@ const Home = () => {
     <div className="bg-page">
       <section className="mx-auto max-w-7xl px-4 pb-12 pt-10 sm:px-6 sm:pt-16 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="animate-fade-in-up">
+          <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-wheat/25 px-3 py-1 text-xs font-semibold text-clay">
               <Sprout size={14} aria-hidden="true" />
               {t('home_eyebrow')}

@@ -43,7 +43,7 @@ const ForgotPassword = () => {
  {isSubmitted ? (
  <div className="text-center space-y-6 py-4">
  <div className="flex justify-center">
- <CheckCircle2 size={64} className="text-green-600 animate-in zoom-in duration-500" />
+ <CheckCircle2 size={64} className="text-green-600 duration-500" />
  </div>
  <div>
  <h2 className="text-3xl font-bold text-slate-900 mb-3">Check Your Email</h2>

@@ -203,9 +203,12 @@
   .display-xl { font: 700 clamp(40px, 9.5vw, 132px)/0.92 var(--f-disp); letter-spacing: -0.02em; }
   .display-l { font: 600 clamp(38px, 6.5vw, 88px)/0.98 var(--f-disp); letter-spacing: -0.015em; }
   .display-m { font: 600 clamp(34px, 5vw, 64px)/1.02 var(--f-disp); letter-spacing: -0.01em; }
+  /* Section heading: the role below display-m, used for in-page headings. */
+  .display-s { font: 600 clamp(24px, 2.6vw, 32px)/1.18 var(--f-disp); letter-spacing: -0.005em; }
   html[lang="ar"] .display-xl { font-family: var(--font-arabic-display); font-weight: 700; line-height: var(--lh-display-xl); letter-spacing: 0; }
   html[lang="ar"] .display-l { font-family: var(--font-arabic-display); font-weight: 700; line-height: var(--lh-display-l); letter-spacing: 0; }
   html[lang="ar"] .display-m { font-family: var(--font-arabic-display); font-weight: 700; line-height: var(--lh-display-m); letter-spacing: 0; }
+  html[lang="ar"] .display-s { font-family: var(--font-arabic-display); font-weight: 700; line-height: var(--lh-display-l); letter-spacing: 0; }
 
   /* Fully vocalised Arabic needs the extra air at any display size. */
   html[lang="ar"] :is(.display-xl, .display-l, .display-m).vocalised { line-height: var(--lh-display-vocalised); }
@@ -302,6 +305,16 @@
   }
   .field:focus { border-color: var(--brand); }
   .field[aria-invalid="true"] { border-color: var(--error); }
+
+  /* Long-form pages: legal, privacy, security. One class so the three pages
+     cannot drift from each other or from the type scale. */
+  .legal { max-width: 42rem; }
+  .legal p { margin-top: var(--s4); font-size: 17px; line-height: 1.7; color: var(--muted); }
+  .legal h2 { margin-top: var(--s8); font: 600 clamp(22px, 2.2vw, 28px)/1.2 var(--f-disp); letter-spacing: -0.005em; color: var(--ink); }
+  html[lang="ar"] .legal p { font-size: 18px; line-height: 1.85; }
+  html[lang="ar"] .legal h2 { font-family: var(--font-arabic-display); font-weight: 700; line-height: 1.45; letter-spacing: 0; }
+  .legal ul { margin-top: var(--s3); padding-inline-start: var(--s5); list-style: disc; color: var(--muted); }
+  .legal li { margin-top: var(--s2); font-size: 17px; line-height: 1.7; }
 
   /* The signature object: a plant tag with a punched hole. */
   .tagcard {
