@@ -279,6 +279,9 @@
   }
 
   .band { background: var(--band); color: var(--on-band); }
+  /* Everything inside the band reads in the band's own ink, including headings
+     that the base layer colours with --ink. */
+  .band :is(h1,h2,h3,h4,h5,h6,p,li,span,strong,em) { color: var(--on-band); }
 
   /* Scale strip: the diagram that replaces the icon. Ends follow reading
      order, the zone is data, and the whole thing mirrors in Arabic. */
