@@ -13,6 +13,10 @@ export const productApi = {
     const response = await api.get(`/products/${id}`);
     return response.data;
   },
+  getStats: async () => {
+    const response = await api.get('/stats');
+    return response.data;
+  },
   getCategories: async () => {
     const response = await api.get('/categories');
     return response.data;

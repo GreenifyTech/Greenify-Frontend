@@ -240,7 +240,7 @@ const Products = () => {
       <header className="mb-6">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-clay">{t('shop_all')}</p>
         <h1 className="mt-1 text-2xl font-extrabold sm:text-3xl">
-          {q ? `${t('results_for')} "${q}"` : t('shop_by_crate')}
+          {q ? `${t('results_for')} "${q}"` : t('shop_all')}
         </h1>
         <p className="mt-1 text-sm text-ink-soft">
           {loading ? t('loading_products') : tCount('products_count', total)}

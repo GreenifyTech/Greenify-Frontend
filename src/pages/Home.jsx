@@ -12,13 +12,14 @@ import { useLang } from '../context/LangContext';
 import ProductCard from '../components/products/ProductCard';
 
 const Home = () => {
-  const { t, tCount, lang } = useLang();
+  const { t, lang } = useLang();
   const navigate = useNavigate();
   const { user } = useContext(AuthContext);
   const { addItem } = useContext(CartContext);
 
   const [picks, setPicks] = useState([]);
   const [totalProducts, setTotalProducts] = useState(0);
+  const [sellerCount, setSellerCount] = useState(0);
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState('');
@@ -28,13 +29,15 @@ const Home = () => {
 
     const load = async () => {
       try {
-        const [products, cats] = await Promise.all([
+        const [products, cats, stats] = await Promise.all([
           productApi.getAllProducts({ sort: 'rating', in_stock: true, page_size: 4 }),
           productApi.getCategories(),
+          productApi.getStats(),
         ]);
         if (!active) return;
         setPicks(products.items || []);
-        setTotalProducts(products.total || 0);
+        setTotalProducts(stats?.products ?? products.total ?? 0);
+        setSellerCount(stats?.sellers ?? 0);
         setCategories((cats || []).filter((cat) => !cat.parent_id).slice(0, 4));
       } catch (error) {
         console.error('Home data failed', error);
@@ -132,12 +135,12 @@ const Home = () => {
                 <div className="col-span-2 flex items-center justify-between rounded-2xl bg-surface p-4">
                   <div>
                     <p className="font-display text-2xl font-extrabold text-ink">{totalProducts}</p>
-                    <p className="text-xs text-ink-soft">{tCount('stat_plants', totalProducts)}</p>
+                    <p className="text-xs text-ink-soft">{t('stat_plants')}</p>
                   </div>
                   <Sprout size={36} className="text-sprout" aria-hidden="true" />
                 </div>
                 <div className="rounded-2xl bg-surface p-4">
-                  <p className="font-display text-2xl font-extrabold text-ink">12</p>
+                  <p className="font-display text-2xl font-extrabold text-ink">{sellerCount}</p>
                   <p className="text-xs text-ink-soft">{t('stat_sellers')}</p>
                 </div>
                 <div className="rounded-2xl bg-surface p-4">
