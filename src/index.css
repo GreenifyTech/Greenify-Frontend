@@ -221,12 +221,16 @@
 
   .rule-double { border: 0; border-block-start: 3px double var(--ink); height: 0; margin: 0; }
 
+  /* The header's bottom rule: heavier on the home page, a hairline elsewhere. */
+  .rule-header { border: 0; border-block-start: 1px solid var(--line); height: 0; margin: 0; }
+  .rule-header-home { border: 0; border-block-start: 2px solid var(--ink); height: 0; margin: 0; }
+
   /* The wordmark is Latin in both languages and is laid out left-to-right even
      inside an Arabic page, so the seed dot can never move in front of it. */
   .wordmark {
     display: inline-flex; align-items: baseline; gap: 3px;
     direction: ltr;
-    font: 700 28px/1 var(--f-disp);
+    font: 700 clamp(30px, 2.6vw, 36px)/1 var(--f-disp);
     color: var(--ink);
     white-space: nowrap;
   }
@@ -271,7 +275,10 @@
 
   /* On a green field the primary is paper, the secondary is an outline in the
      field's own ink, and the ring switches to it. */
-  .greenfield .btn, .panel-green .btn { background: var(--page); color: var(--deep); border-color: var(--page); }
+  /* On a field the primary is paper: --on-deep is the paper that survives the
+     theme change, so the button is light on green in both. Using --page here
+     made it near-black on green in dark, at 1.32:1. */
+  .greenfield .btn, .panel-green .btn { background: var(--on-deep); color: var(--deep); border-color: var(--on-deep); }
   .greenfield .btn:hover, .panel-green .btn:hover { background: transparent; color: var(--on-deep); border-color: var(--on-deep); }
   .greenfield .btn2, .panel-green .btn2 { border-color: var(--on-deep); color: var(--on-deep); }
   .greenfield .btn2:hover, .panel-green .btn2:hover { background: var(--on-deep); color: var(--deep); border-color: var(--on-deep); }
@@ -363,8 +370,8 @@
 
   .navlink {
     display: inline-flex; align-items: center;
-    min-height: 44px;
-    font: 600 15px/1 var(--f-body);
+    min-height: 48px;
+    font: 600 16px/1 var(--f-body);
     color: var(--ink);
     border-block-end: 2px solid transparent;
     padding-inline: 2px;

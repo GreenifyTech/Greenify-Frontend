@@ -70,7 +70,7 @@ const Navbar = () => {
   return (
     <>
       <header className="sticky top-0 z-[100] bg-page">
-        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 sm:px-6">
+        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-4 gap-y-2 px-4 py-5 sm:px-6">
           <Link to="/" className="shrink-0" aria-label="Greenify">
             <span className="wordmark">Greenify<span className="seed" aria-hidden="true" /></span>
           </Link>
@@ -117,7 +117,7 @@ const Navbar = () => {
           </div>
         </div>
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-          <hr className="rule-double" />
+          <hr className={pathname === '/' ? 'rule-header-home' : 'rule-header'} />
         </div>
       </header>
 

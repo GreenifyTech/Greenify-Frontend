@@ -25,8 +25,8 @@ const Footer = () => {
   );
 
   return (
-    <footer className="mt-auto border-t border-line bg-page">
-      <div className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6">
+    <footer className="mt-auto border-t-2 border-ink bg-page">
+      <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
           <div className="text-start">
             <Link to="/" aria-label="Greenify">

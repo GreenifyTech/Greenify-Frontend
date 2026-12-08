@@ -57,7 +57,7 @@ const PlantMedicines = () => {
           </section>
 
           <section className="flex flex-col gap-3 border p-8" style={{ background: 'var(--surface)', borderColor: 'var(--field)' }}>
-            <p className="lab">{t('professional_consultation')}</p>
+            <p className="lab">{t('talk_to_us')}</p>
             <h2>{t('professional_consultation')}</h2>
             <p className="max-w-[46ch] text-[17px] leading-[1.6] text-muted">{t('professional_consultation_desc')}</p>
             <div className="mt-auto pt-4">
