@@ -330,6 +330,18 @@ export interface SellerOrderLine {
 // The admin endpoints return hand-built dicts rather than declared models, so
 // these follow what the screens read. A backend response model would let them
 // be exact; until then they are the contract by agreement.
+export interface ActivityRow {
+  id: number;
+  actor_id: number | null;
+  actor_name: string;
+  actor_role: string;
+  action: string;
+  entity_type: string;
+  entity_id: number | null;
+  summary: string;
+  created_at: string;
+}
+
 export interface AdminStats {
   total_orders: number;
   total_revenue: number;

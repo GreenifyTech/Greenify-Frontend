@@ -1,9 +1,14 @@
 import api from './axios';
 import type {
-  AdminOrderLine, AdminStats, AnalyticsSummary, AdminSellerRow, Category, Order, Product, User,
+  ActivityRow, AdminOrderLine, AdminStats, AnalyticsSummary, AdminSellerRow, Category, Order, Product, User,
 } from '../types/api';
 
 export const adminApi = {
+  getActivity: async (params: { entity_type?: string; action?: string; q?: string; limit?: number } = {}): Promise<ActivityRow[]> => {
+    const response = await api.get<ActivityRow[]>('/admin/activity', { params });
+    return response.data;
+  },
+
   getStats: async (): Promise<AdminStats> => {
     const response = await api.get<AdminStats>('/admin/stats');
     return response.data;
