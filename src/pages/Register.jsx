@@ -1,203 +1,142 @@
 import { useState, useContext } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { Mail, Lock, User, Phone, MapPin, ArrowRight, Loader2, Globe, Leaf } from 'lucide-react';
+import { Leaf, Loader2 } from 'lucide-react';
+
 import { AuthContext } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
 import { EGYPT_GOVERNORATES, governorateLabel } from '../constants/egypt';
 
+const fieldClass = 'w-full rounded-xl border border-field-line bg-page px-3 py-2.5 text-sm text-ink focus:border-primary focus:outline-none';
+
 const Register = () => {
- const { lang, t } = useLang();
- const [formData, setFormData] = useState({
- full_name: '',
- email: '',
- password: '',
- phone: '',
- governorate: 'Cairo',
- address: ''
- });
- const [isSubmitting, setIsSubmitting] = useState(false);
- 
- const { register, login } = useContext(AuthContext);
- const navigate = useNavigate();
+  const { lang, t } = useLang();
+  const { register, login } = useContext(AuthContext);
+  const navigate = useNavigate();
 
- const handleChange = (e) => {
- setFormData({ ...formData, [e.target.name]: e.target.value });
- };
+  const [form, setForm] = useState({
+    full_name: '',
+    email: '',
+    password: '',
+    phone: '',
+    governorate: '',
+    area: '',
+  });
+  const [submitting, setSubmitting] = useState(false);
 
- const handleSubmit = async (e) => {
- e.preventDefault();
- if (!formData.full_name || !formData.email || !formData.password) {
- toast.error("Name, email, and password are required");
- return;
- }
- 
- if (formData.password.length < 6) {
- toast.error("Password must be at least 6 characters long");
- return;
- }
+  const update = (field) => (event) => setForm((prev) => ({ ...prev, [field]: event.target.value }));
 
- setIsSubmitting(true);
- try {
- const payload = {
- ...formData,
- address: `${formData.governorate}, ${formData.address}`
- };
- 
- await register(payload);
- toast.success("Account created successfully!");
- 
- await login({ email: formData.email, password: formData.password });
- navigate('/products');
- } catch (error) {
- console.error("Registration error", error);
- toast.error(error.response?.data?.detail || "Registration failed. Please try again.");
- } finally {
- setIsSubmitting(false);
- }
- };
+  const submit = async (event) => {
+    event.preventDefault();
+    if (!form.full_name.trim() || !form.email.trim() || !form.password) {
+      toast.error(t('required_field'));
+      return;
+    }
+    if (form.password.length < 8) {
+      toast.error(t('register_password_short'));
+      return;
+    }
+    if (form.area.trim() && !form.governorate) {
+      toast.error(t('choose_governorate'));
+      return;
+    }
 
- const fullNamePlaceholder = lang.toUpperCase() === 'AR' ? 'محمود أحمد' : 'khalid samy';
+    setSubmitting(true);
+    try {
+      const address = form.area.trim() ? `${form.governorate}, ${form.area.trim()}` : undefined;
+      await register({
+        full_name: form.full_name.trim(),
+        email: form.email.trim(),
+        password: form.password,
+        phone: form.phone.trim() || undefined,
+        address,
+      });
+      toast.success(t('register_created'));
+      await login({ email: form.email.trim(), password: form.password });
+      navigate('/products');
+    } catch (err) {
+      const detail = err?.response?.data?.detail;
+      // A validator rejection arrives as a list of field errors, not a sentence.
+      const fieldMessage = Array.isArray(detail)
+        ? detail.map((row) => String(row?.msg || '').replace(/^Value error,\s*/, '')).filter(Boolean)[0]
+        : null;
+      toast.error(typeof detail === 'string' ? detail : fieldMessage || t('register_failed'));
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
- return (
- <div className="min-h-[80vh] flex items-center justify-center py-6 md:py-12 px-4 bg-slate-50 transition-colors duration-300">
- <div className="bg-white w-[95%] md:w-full max-w-lg p-5 md:p-10 rounded-3xl md:rounded-[2.5rem] shadow-2xl shadow-green-900/5 border border-slate-100 ">
- 
- {/* LOGO ICON */}
- <div className="flex justify-center mb-6">
- <div className="w-16 h-16 bg-green-50 rounded-2xl flex items-center justify-center text-green-600">
- <Leaf size={32} />
- </div>
- </div>
+  return (
+    <div className="min-h-[80vh] bg-page px-4 py-10">
+      <div className="mx-auto w-full max-w-lg rounded-2xl border border-line bg-surface p-6 md:p-8">
+        <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-soft text-primary">
+          <Leaf size={22} aria-hidden="true" />
+        </span>
+        <h1 className="mt-4 font-display text-2xl font-extrabold text-ink md:text-3xl">{t('register_title')}</h1>
+        <p className="mt-1 text-sm text-ink-soft">{t('register_sub')}</p>
 
- <div className="text-center mb-6 md:mb-10">
- <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-slate-900 mb-2">Create Account</h2>
- <p className="text-slate-500 font-medium text-xs md:text-base">Join our community of botanical lovers</p>
- </div>
+        <form onSubmit={submit} className="mt-6 space-y-4">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className="block text-sm">
+              <span className="mb-1 block font-medium text-ink">{t('register_full_name')}</span>
+              <input value={form.full_name} onChange={update('full_name')} autoComplete="name" dir="auto" className={fieldClass} />
+            </label>
+            <label className="block text-sm">
+              <span className="mb-1 block font-medium text-ink">{t('register_email')}</span>
+              <input type="email" value={form.email} onChange={update('email')} autoComplete="email" dir="ltr" className={fieldClass} />
+            </label>
+          </div>
 
- <form onSubmit={handleSubmit} className="space-y-6">
- <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
- <div>
- <label className="text-sm font-medium text-slate-700 mb-1.5 block ml-1">Full Name</label>
- <div className="relative group">
- <input
- type="text"
- name="full_name"
- value={formData.full_name}
- onChange={handleChange}
- className="w-full bg-slate-50 text-slate-900 pl-12 pr-5 py-3.5 rounded-xl outline-none focus:ring-2 focus:ring-green-500 transition-all border border-transparent focus:border-green-500"
- placeholder={fullNamePlaceholder}
- required
- />
- <User size={20} className="absolute left-4 top-4 text-slate-400 group-focus-within:text-green-600 transition-colors" />
- </div>
- </div>
- <div>
- <label className="text-sm font-medium text-slate-700 mb-1.5 block ml-1">Email Address</label>
- <div className="relative group">
- <input
- type="email"
- name="email"
- value={formData.email}
- onChange={handleChange}
- className="w-full bg-slate-50 text-slate-900 pl-12 pr-5 py-3.5 rounded-xl outline-none focus:ring-2 focus:ring-green-500 transition-all border border-transparent focus:border-green-500"
- placeholder="jane@example.com"
- required
- />
- <Mail size={20} className="absolute left-4 top-4 text-slate-400 group-focus-within:text-green-600 transition-colors" />
- </div>
- </div>
- </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className="block text-sm">
+              <span className="mb-1 block font-medium text-ink">{t('register_password')}</span>
+              <input type="password" value={form.password} onChange={update('password')} autoComplete="new-password" dir="ltr" className={fieldClass} />
+            </label>
+            <label className="block text-sm">
+              <span className="mb-1 block font-medium text-ink">{t('register_phone')}</span>
+              <input value={form.phone} onChange={update('phone')} inputMode="tel" autoComplete="tel" placeholder="01xxxxxxxxx" dir="ltr" className={fieldClass} />
+            </label>
+          </div>
 
- <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
- <div>
- <label className="text-sm font-medium text-slate-700 mb-1.5 block ml-1">Password</label>
- <div className="relative group">
- <input
- type="password"
- name="password"
- value={formData.password}
- onChange={handleChange}
- className="w-full bg-slate-50 text-slate-900 pl-12 pr-5 py-3.5 rounded-xl outline-none focus:ring-2 focus:ring-green-500 transition-all border border-transparent focus:border-green-500"
- placeholder="••••••••"
- required
- />
- <Lock size={20} className="absolute left-4 top-4 text-slate-400 group-focus-within:text-green-600 transition-colors" />
- </div>
- </div>
- <div>
- <label className="text-sm font-medium text-slate-700 mb-1.5 block ml-1">Phone Number</label>
- <div className="relative group">
- <input
- type="text"
- name="phone"
- value={formData.phone}
- onChange={handleChange}
- className="w-full bg-slate-50 text-slate-900 pl-12 pr-5 py-3.5 rounded-xl outline-none focus:ring-2 focus:ring-green-500 transition-all border border-transparent focus:border-green-500"
- placeholder="+20 1..."
- />
- <Phone size={20} className="absolute left-4 top-4 text-slate-400 group-focus-within:text-green-600 transition-colors" />
- </div>
- </div>
- </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className="block text-sm">
+              <span className="mb-1 block font-medium text-ink">{t('governorate')}</span>
+              <select
+                value={form.governorate}
+                onChange={update('governorate')}
+                className={`${fieldClass} ${form.governorate ? '' : 'text-ink-soft'}`}
+              >
+                <option value="">{t('choose_governorate')}</option>
+                {EGYPT_GOVERNORATES.map((gov) => (
+                  <option key={gov.value} value={gov.value}>{governorateLabel(gov.value, lang)}</option>
+                ))}
+              </select>
+            </label>
+            <label className="block text-sm">
+              <span className="mb-1 block font-medium text-ink">{t('area')}</span>
+              <input value={form.area} onChange={update('area')} autoComplete="street-address" dir="auto" className={fieldClass} />
+            </label>
+          </div>
 
- <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
- <div>
- <label className="text-sm font-medium text-slate-700 mb-1.5 block ml-1">Governorate</label>
- <div className="relative">
- <select
- name="governorate"
- value={formData.governorate}
- onChange={handleChange}
- className="w-full bg-slate-50 text-slate-900 pl-12 pr-5 py-3.5 rounded-xl outline-none focus:ring-2 focus:ring-green-500 transition-all appearance-none cursor-pointer border border-transparent focus:border-green-500"
- >
- {EGYPT_GOVERNORATES.map(gov => (
- <option key={gov.value} value={gov.value} className="">{governorateLabel(gov.value, lang)}</option>
- ))}
- </select>
- <Globe size={20} className="absolute left-4 top-4 text-slate-400" />
- </div>
- </div>
- <div>
- <label className="text-sm font-medium text-slate-700 mb-1.5 block ml-1">City/Area</label>
- <div className="relative group">
- <input
- type="text"
- name="address"
- value={formData.address}
- onChange={handleChange}
- className="w-full bg-slate-50 text-slate-900 pl-12 pr-5 py-3.5 rounded-xl outline-none focus:ring-2 focus:ring-green-500 transition-all border border-transparent focus:border-green-500"
- placeholder="e.g. Maadi"
- />
- <MapPin size={20} className="absolute left-4 top-4 text-slate-400 group-focus-within:text-green-600 transition-colors" />
- </div>
- </div>
- </div>
+          <p className="text-xs text-ink-soft">{t('register_password_short')}</p>
 
- <button
- type="submit"
- disabled={isSubmitting}
- className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 mt-6 shadow-lg shadow-green-900/20 active:scale-[0.98] disabled:opacity-70 cursor-pointer"
- >
- {isSubmitting ? (
- <Loader2 size={24} className="animate-spin" />
- ) : (
- <>Create Account <ArrowRight size={20} /></>
- )}
- </button>
- </form>
+          <button
+            type="submit"
+            disabled={submitting}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90 disabled:opacity-50"
+          >
+            {submitting && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
+            {submitting ? t('register_creating') : t('register_submit')}
+          </button>
+        </form>
 
- <div className="mt-10 text-center">
- <p className="text-slate-500 font-medium">
- Already have an account?{' '}
- <Link to="/login" className="text-green-600 hover:text-green-700 font-bold">
- Sign In
- </Link>
- </p>
- </div>
- </div>
- </div>
- );
+        <p className="mt-6 text-center text-sm text-ink-soft">
+          {t('register_have_account')}{' '}
+          <Link to="/login" className="font-semibold text-primary">{t('register_sign_in')}</Link>
+        </p>
+      </div>
+    </div>
+  );
 };
 
 export default Register;
