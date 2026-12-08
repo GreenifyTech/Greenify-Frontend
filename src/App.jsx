@@ -49,6 +49,29 @@ const AdminActivity = lazy(() => import('./pages/admin/AdminActivity'));
 const AdminKnowledge = lazy(() => import('./pages/admin/AdminKnowledge'));
 const AdminSellers = lazy(() => import('./pages/admin/AdminSellers'));
 
+
+/**
+ * The first paint while a route chunk loads. Same palette, same grid as the shop,
+ * no words: a visitor should see the page arriving, not another application.
+ */
+const PageSkeleton = () => (
+  <div aria-busy="true" aria-live="polite" className="mx-auto max-w-[1200px] px-5 py-12 sm:px-6 lg:px-8">
+    <span className="sr-only">Loading</span>
+    <div className="h-3 w-24 rounded-[2px] bg-surface-2" />
+    <div className="mt-5 h-9 w-2/3 max-w-sm rounded-[2px] bg-surface-2" />
+    <div className="mt-3 h-4 w-1/2 max-w-xs rounded-[2px] bg-surface-2" />
+    <div className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+        <div key={i} className="rounded-[3px] border border-line bg-surface p-3">
+          <div className="aspect-[4/3] w-full rounded-[2px] bg-surface-2" />
+          <div className="mt-3 h-3 w-3/4 rounded-[2px] bg-surface-2" />
+          <div className="mt-2 h-3 w-1/3 rounded-[2px] bg-surface-2" />
+        </div>
+      ))}
+    </div>
+  </div>
+);
+
 function App() {
  return (
  <LangProvider>
@@ -71,7 +94,7 @@ function App() {
             error: { iconTheme: { primary: 'var(--danger)', secondary: 'var(--surface)' } },
           }}
         />
- <Suspense fallback={<div className="p-10 text-center text-slate-500">Loading…</div>}>
+ <Suspense fallback={<PageSkeleton />}>
  <Routes>
  {/* PUBLIC STORE ROUTES */}
  <Route path="/" element={<MainLayout />}>

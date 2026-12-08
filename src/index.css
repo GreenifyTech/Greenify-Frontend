@@ -177,6 +177,10 @@
     line-height: 1.7;
   }
 
+  /* The header is sticky, so an anchor jump must leave room for it. */
+  html { scroll-padding-top: 5.5rem; }
+  :is(h1,h2,h3,h4,h5,h6,section,article,[id]) { scroll-margin-top: 5.5rem; }
+
   :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
   ::selection { background: var(--brand); color: var(--on-brand); }
 
@@ -410,4 +414,25 @@
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.001ms !important; animation: none !important; }
+}
+
+/* Arabic type rules. Deliberately unlayered: Tailwind's tracking-* and uppercase
+   utilities live in a layer, and unlayered rules outrank every layer, so one rule
+   here holds for every screen and every component instead of one fix per screen. */
+html[lang="ar"] :is(h1,h2,h3,h4,h5,h6,p,li,a,button,label,span,dt,dd,th,td,
+  small,strong,figcaption,legend,summary,div,option,input,textarea) {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* 11px is under what Arabic needs to stay legible, so micro labels get a floor.
+   Latin keeps its own sizes. */
+html[lang="ar"] label,
+html[lang="ar"] .lab,
+html[lang="ar"] p[class*="text-[11px]"],
+html[lang="ar"] span[class*="text-[11px]"],
+html[lang="ar"] dt[class*="text-[11px]"],
+html[lang="ar"] p[class*="text-[10px]"],
+html[lang="ar"] span[class*="text-[10px]"] {
+  font-size: 13px;
 }
