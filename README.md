@@ -48,7 +48,7 @@ A comprehensive command center for store owners:
 
 ## 🛠️ Tech Stack
 
-- **Frontend**: React 18 (Vite)
+- **Frontend**: React 19 (Vite)
 - **Styling**: Tailwind CSS v4 (Alpha/Experimental features)
 - **State Management**: React Context API
 - **Icons**: Lucide React
@@ -76,10 +76,11 @@ npm install
 ```
 
 ### 3. Environment Setup
-Create a `.env` file in the root directory:
-```env
-VITE_API_BASE_URL=http://localhost:8000/api
+```bash
+cp .env.example .env
 ```
+
+The app defaults to `http://localhost:8000/api` when no `.env` is present. To point it at another backend, set `VITE_API_URL` in `.env`. Image uploads also need `VITE_CLOUDINARY_CLOUD_NAME` and `VITE_CLOUDINARY_UPLOAD_PRESET`.
 
 ### 4. Run Locally
 ```bash
