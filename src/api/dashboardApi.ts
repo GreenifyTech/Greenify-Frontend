@@ -21,7 +21,24 @@ export interface DashboardData {
   sample: { included: boolean; rows_in_window: number; rows_available: number };
 }
 
+export interface ReportBlock<T> {
+  rows: T[];
+  total?: number;
+  reason: string | null;
+}
+
+export interface DashboardReports {
+  window: string;
+  searches: ReportBlock<{ query: string; count: number }>;
+  products: ReportBlock<{ name: string; name_ar: string | null; units: number }>;
+  diagnoses: ReportBlock<{ asked: string; answer: string; at: string | null }> & { total: number };
+}
+
 export const dashboardApi = {
+  reports: async (window: string): Promise<DashboardReports> => {
+    const response = await api.get<DashboardReports>('/admin/dashboard/reports', { params: { window } });
+    return response.data;
+  },
   get: async (window: string, includeSample = false): Promise<DashboardData> => {
     const response = await api.get<DashboardData>('/admin/dashboard', {
       params: { window, include_sample: includeSample },

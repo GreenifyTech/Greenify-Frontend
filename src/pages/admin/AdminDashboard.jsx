@@ -30,6 +30,7 @@ const AdminDashboard = () => {
   // Off unless it is asked for: the figures are the shop's real trade by default.
   const includeSample = params.get('sample') === '1';
   const [data, setData] = useState(null);
+  const [reports, setReports] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -40,6 +41,10 @@ const AdminDashboard = () => {
       .then((payload) => alive && setData(payload))
       .catch(() => toast.error(t('dash_load_failed')))
       .finally(() => alive && setLoading(false));
+    dashboardApi
+      .reports(windowKey)
+      .then((payload) => alive && setReports(payload))
+      .catch(() => alive && setReports(null));
     return () => {
       alive = false;
     };
@@ -206,6 +211,72 @@ const AdminDashboard = () => {
             );
           })}
         </dl>
+      </section>
+
+      {/* Three reports, each from rows that exist. An empty one says why. */}
+      <section className="grid gap-4 lg:grid-cols-3">
+        {[
+          {
+            key: 'searches',
+            title: 'dash_rep_searches',
+            empty: 'dash_rep_searches_none',
+            block: reports?.searches,
+            render: (row) => (
+              <>
+                <span className="min-w-0 flex-1 truncate text-ink" dir="auto">{row.query}</span>
+                <bdi className="shrink-0 font-semibold text-ink-soft">{count(row.count)}</bdi>
+              </>
+            ),
+          },
+          {
+            key: 'products',
+            title: 'dash_rep_products',
+            empty: 'dash_rep_products_none',
+            block: reports?.products,
+            render: (row) => (
+              <>
+                <span className="min-w-0 flex-1 truncate text-ink" dir="auto">
+                  {lang === 'ar' ? row.name_ar || row.name : row.name}
+                </span>
+                <bdi className="shrink-0 font-semibold text-ink-soft">{count(row.units)}</bdi>
+              </>
+            ),
+          },
+          {
+            key: 'diagnoses',
+            title: 'dash_rep_diagnoses',
+            empty: 'dash_rep_diagnoses_none',
+            block: reports?.diagnoses,
+            render: (row) => (
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-ink" dir="auto">{row.asked}</span>
+                {row.answer && (
+                  <span className="block truncate text-[12px] text-muted" dir="auto">{row.answer}</span>
+                )}
+              </span>
+            ),
+          },
+        ].map((card) => (
+          <div key={card.key} className="rounded-[6px] border border-line bg-surface p-4">
+            <div className="flex items-baseline justify-between gap-2">
+              <h2 className="text-[14px] font-semibold text-ink">{t(card.title)}</h2>
+              {card.key === 'diagnoses' && card.block?.total ? (
+                <bdi className="text-[12px] text-muted">{count(card.block.total)}</bdi>
+              ) : null}
+            </div>
+            {!card.block || card.block.rows.length === 0 ? (
+              <p className="mt-3 text-[13px] leading-relaxed text-muted">{t(card.empty)}</p>
+            ) : (
+              <ul className="mt-3 divide-y divide-line">
+                {card.block.rows.map((row, index) => (
+                  <li key={index} className="flex items-center gap-2 py-1.5 text-[13px]">
+                    {card.render(row)}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ))}
       </section>
 
       {/* Trend: a ladder. The block is the same height in every state. */}
