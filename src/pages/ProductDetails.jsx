@@ -10,6 +10,7 @@ import { useLang } from '../context/LangContext';
 import { formatPrice } from '../utils/formatCurrency';
 import ProductIllustration from '../components/products/ProductIllustration';
 import ReviewsSection from '../components/products/ReviewsSection';
+import { photoCredit } from '../content/photo-credits';
 
 const Stars = ({ value }) => (
   <span className="flex items-center gap-0.5" aria-hidden="true">
@@ -127,6 +128,7 @@ const ProductDetails = () => {
   const off = hasDiscount ? Math.round(((price - effective) / price) * 100) : 0;
   const rating = Number(product.rating_avg) || 0;
   const ratingCount = Number(product.rating_count) || 0;
+  const credit = photoCredit(product.slug);
   const soldOut = product.stock === 0;
   const maxQuantity = Math.max(1, Math.min(product.stock || 1, 10));
 
@@ -146,6 +148,29 @@ const ProductDetails = () => {
                 <ProductIllustration slug={product.slug} className="h-full w-full text-ink/80" />
               </div>
             )}
+            {product.image_url && credit ? (
+              <p className="border-t border-line px-4 py-3 text-[12px] leading-[1.5] text-muted">
+                {t('photo_illustrative')}{' '}
+                <a
+                  href={credit.source}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="underline decoration-line underline-offset-2 hover:text-ink"
+                >
+                  <bdi>{credit.artist}</bdi>
+                </a>
+                {', '}
+                <a
+                  href={credit.licenceUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="underline decoration-line underline-offset-2 hover:text-ink"
+                >
+                  {credit.licence}
+                </a>
+                {', Wikimedia Commons'}
+              </p>
+            ) : null}
           </div>
 
           <ReviewsSection

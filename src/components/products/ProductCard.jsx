@@ -39,7 +39,12 @@ const ProductCard = ({ product, onAddToCart }) => {
       <Link to={`/products/${product.id}`} className="relative block">
         <div className="aspect-[4/3] overflow-hidden border-b border-line bg-surface-2">
           {product.image_url ? (
-            <img src={product.image_url} alt={title} loading="lazy" className="h-full w-full object-cover" />
+            <>
+              <img src={product.image_url} alt={title} loading="lazy" className="h-full w-full object-cover" />
+              <span className="absolute bottom-2 start-2 rounded-[2px] bg-page/90 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.06em] text-muted">
+                {t('photo_species_tag')}
+              </span>
+            </>
           ) : (
             <div className="flex h-full w-full items-center justify-center px-6 py-5">
               <ProductIllustration slug={product.slug} className="h-full w-full text-ink/70" />
