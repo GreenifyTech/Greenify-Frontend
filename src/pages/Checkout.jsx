@@ -313,13 +313,13 @@ const Checkout = () => {
 
           <label className="block text-sm">
             <span className="mb-1 block font-medium text-ink">{t('area')}</span>
-            <input value={form.area} onChange={update('area')} autoComplete="street-address" className={`${fieldClass} ${fieldErrors.area ? 'border-danger' : ''}`} />
+            <input value={form.area} onChange={update('area')} autoComplete="street-address" dir="auto" className={`${fieldClass} ${fieldErrors.area ? 'border-danger' : ''}`} />
             {fieldErrors.area && <span className="mt-1 block text-xs text-danger">{fieldErrors.area}</span>}
           </label>
 
           <label className="block text-sm">
             <span className="mb-1 block font-medium text-ink">{t('notes')}</span>
-            <textarea value={form.notes} onChange={update('notes')} rows={3} className={fieldClass} />
+            <textarea value={form.notes} onChange={update('notes')} rows={3} dir="auto" className={fieldClass} />
           </label>
 
 
