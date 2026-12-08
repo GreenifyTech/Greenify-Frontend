@@ -46,18 +46,22 @@ const AdminDashboard = () => {
   const name = (row) => (lang === 'ar' ? row.name_ar || row.name : row.name);
   const count = (value) => Number(value || 0).toLocaleString('en-US');
 
+  // Time runs left to right in both languages: the axis under the plot is a
+  // flex row, so in Arabic it reverses, and the points have to reverse with it
+  // or the date under the peak belongs to another day.
   const trendPoints = useMemo(() => {
     if (!data) return '';
     const values = data.trend.map((row) => row.revenue);
     const peak = Math.max(...values, 1);
     return data.trend
       .map((row, index) => {
-        const x = (index / Math.max(data.trend.length - 1, 1)) * 100;
+        const f = index / Math.max(data.trend.length - 1, 1);
+        const x = (lang === 'ar' ? 1 - f : f) * 100;
         const y = 100 - (row.revenue / peak) * 92;
         return `${x.toFixed(2)},${y.toFixed(2)}`;
       })
       .join(' ');
-  }, [data]);
+  }, [data, lang]);
 
   const exportCsv = () => {
     if (!data) return;
@@ -199,7 +203,10 @@ const AdminDashboard = () => {
         if (state === 'bars') sub = t('dash_trend_bars', { days: view.active_days });
         if (state === 'line') sub = t('dash_trend_line', { days: view.active_days, total: view.window_days });
         const span = state === 'bars' ? data.trend.slice(Math.max(data.trend.findIndex((r) => r.date === view.first_active), 0)) : [];
+        const barsWithValue = span.filter((r) => r.revenue > 0).length;
         const peakIndex = data.trend.findIndex((r) => r.revenue === peakValue);
+        const peakFrac = peakIndex / Math.max(data.trend.length - 1, 1);
+        const peakLeft = Math.min(Math.max((lang === 'ar' ? 1 - peakFrac : peakFrac) * 100, 2), 98);
         const lineAxis = [0, 0.25, 0.5, 0.75, 1].map((f) => data.trend[Math.round(f * (data.trend.length - 1))]);
         return (
           <section className="rounded-[6px] border border-line bg-surface p-5">
@@ -207,7 +214,9 @@ const AdminDashboard = () => {
               <h2 className="text-[15px] font-semibold text-ink">{t('dash_trend')}</h2>
               <span className="text-[12px] text-muted">{t(`dash_rule_${state}`)}</span>
             </div>
-            {sub && <p className="mt-1 text-[12px] text-ink-soft">{sub}</p>}
+            {/* The line is reserved even when it is empty: the block keeps one
+                height in all four states, so the page never jumps. */}
+            <p className="mt-1 h-[18px] text-[12px] leading-[18px] text-ink-soft">{sub}</p>
             <p className="mt-1 text-[12px] font-semibold text-accent">{t('dash_state')}: {t(`dash_state_${state}`)}</p>
             <div className="mt-3 flex h-44 flex-col">
               {state === 'empty' && <p className="m-auto text-[13px] text-muted">{t('dash_trend_none')}</p>}
@@ -234,7 +243,7 @@ const AdminDashboard = () => {
                   <div className="flex min-h-0 flex-1 items-end gap-[3px] border-b border-line" role="img" aria-label={t('dash_trend')}>
                     {span.map((row) => (
                       <div key={row.date} className="flex h-full flex-1 flex-col justify-end" title={`${row.date} · ${formatPrice(row.revenue, lang)} · ${t('dash_orders')} ${row.orders}`}>
-                        {row.revenue > 0 && span.length <= 12 && (
+                        {row.revenue > 0 && barsWithValue <= 12 && (
                           <bdi className="text-center text-[11px] text-ink-soft">{Math.round(row.revenue).toLocaleString('en-US')}</bdi>
                         )}
                         <div className="w-full rounded-t-[2px] bg-brand" style={{ height: `${row.revenue > 0 ? Math.max((row.revenue / peakValue) * 80, 3) : 0}%` }} />
@@ -259,11 +268,11 @@ const AdminDashboard = () => {
                     </svg>
                     <span
                       className="absolute h-[7px] w-[7px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand"
-                      style={{ left: `${(peakIndex / Math.max(data.trend.length - 1, 1)) * 100}%`, top: '8%' }}
+                      style={{ left: `${peakLeft}%`, top: '8%' }}
                     />
                     <bdi
                       className="absolute -translate-x-1/2 text-[11px] font-semibold text-ink"
-                      style={{ left: `${Math.min(Math.max((peakIndex / Math.max(data.trend.length - 1, 1)) * 100, 4), 96)}%`, top: '-6%' }}
+                      style={{ left: `${peakLeft}%`, top: '-6%' }}
                     >
                       {Math.round(peakValue).toLocaleString('en-US')}
                     </bdi>
