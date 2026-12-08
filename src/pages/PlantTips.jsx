@@ -1,57 +1,126 @@
-import { Sprout, Sun, Droplets, Wind, Thermometer, ShieldAlert, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-
-import Button from '../components/ui/Button';
 import { useLang } from '../context/LangContext';
 
+const TICKS = Array.from({ length: 11 }, (_, index) => index * 20);
+
+const ScaleStrip = ({ zone, ends, best }) => (
+  <div className="sc">
+    <svg viewBox="0 0 200 16" aria-hidden="true">
+      <use href="#tk" />
+      <rect className="z" x={zone[0]} y="5" width={zone[1]} height="6" />
+    </svg>
+    <div className="ends">
+      <span>{ends[0]}</span>
+      <span dir="ltr">{ends[1]}</span>
+    </div>
+    <p className="best">{best}</p>
+  </div>
+);
+
+const COPY = {
+  en: {
+    kicker: 'Notes from the nursery',
+    strips: [
+      { zone: [55, 60], ends: ['Shade', 'Full sun'], best: 'Best: bright, indirect light' },
+      { zone: [15, 20], ends: ['Dry', 'Soaked'], best: 'Best: top 2-3 cm of soil dry' },
+      { zone: [80, 40], ends: ['0 %', '100 %'], best: 'Best: 40-60 % humidity' },
+      { zone: [60, 34], ends: ['10 °', '35 °'], best: 'Best: 18-27 °C' },
+    ],
+  },
+  ar: {
+    kicker: 'ملاحظات من المشتل',
+    strips: [
+      { zone: [55, 60], ends: ['ظل', 'شمس كاملة'], best: 'الأفضل: ضوء ساطع غير مباشر' },
+      { zone: [15, 20], ends: ['جاف', 'مشبع'], best: 'الأفضل: أول 2-3 سم من التربة جافة' },
+      { zone: [80, 40], ends: ['0 %', '100 %'], best: 'الأفضل: رطوبة 40-60 %' },
+      { zone: [60, 34], ends: ['10 °', '35 °'], best: 'الأفضل: 18-27 °م' },
+    ],
+  },
+};
+
 const PlantTips = () => {
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const copy = COPY[lang] || COPY.en;
 
   const tips = [
-    { title: t('light_requirements'), desc: t('light_desc'), Icon: Sun },
-    { title: t('watering_wisdom'), desc: t('watering_desc'), Icon: Droplets },
-    { title: t('air_humidity'), desc: t('air_humidity_desc'), Icon: Wind },
-    { title: t('temp_control'), desc: t('temp_control_desc'), Icon: Thermometer },
+    { title: t('light_requirements'), desc: t('light_desc') },
+    { title: t('watering_wisdom'), desc: t('watering_desc') },
+    { title: t('air_humidity'), desc: t('air_humidity_desc') },
+    { title: t('temp_control'), desc: t('temp_control_desc') },
   ];
 
   return (
-    <div className="mx-auto w-full max-w-7xl flex-grow px-4 py-12 sm:px-6 lg:px-8">
-      <header className="max-w-2xl">
-        <h1 className="font-display text-headline font-bold text-ink sm:text-display">
-          {t('plant_care_secrets')}
-        </h1>
-        <p className="mt-3 text-lead text-ink-soft">{t('expert_advice')}</p>
-      </header>
+    <div className="w-full">
+      {/* One shared tick scale, defined once for the page. */}
+      <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: 'absolute' }}>
+        <defs>
+          <symbol id="tk" viewBox="0 0 200 16">
+            <line x1="0" y1="8" x2="200" y2="8" stroke="currentColor" strokeWidth="1" />
+            {TICKS.map((x) => (
+              <line key={x} x1={x} y1="3" x2={x} y2="13" stroke="currentColor" strokeWidth="1" />
+            ))}
+          </symbol>
+        </defs>
+      </svg>
 
-      <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {tips.map(({ title, desc, Icon }) => (
-          <article key={title} className="rounded-medium border border-line bg-surface p-card">
-            <h2 className="flex items-center gap-2 text-title font-semibold text-ink">
-              <Icon size={20} className="shrink-0 text-clay" aria-hidden="true" />
-              {title}
-            </h2>
-            <p className="mt-2 text-body text-ink-soft">{desc}</p>
-          </article>
-        ))}
+      <div className="mx-auto w-full max-w-[1200px] px-4 pt-12 sm:px-6">
+        <header className="max-w-[56ch]">
+          <p className="lab">{copy.kicker}</p>
+          <h1 className="mt-3">{t('plant_care_secrets')}</h1>
+          <p className="mt-4 max-w-[56ch] text-[20px] leading-[1.5] text-muted">{t('expert_advice')}</p>
+        </header>
+        <hr className="rule-double mt-8" />
+
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {tips.map((tip, index) => {
+            const strip = copy.strips[index];
+            return (
+              <article key={tip.title} className="tagcard">
+                <p className="num">{String(index + 1).padStart(2, '0')}</p>
+                <h2>{tip.title}</h2>
+                <p className="flex-1 text-[17px] leading-[1.6] text-muted">{tip.desc}</p>
+                <ScaleStrip zone={strip.zone} ends={strip.ends} best={strip.best} />
+              </article>
+            );
+          })}
+        </div>
       </div>
 
-      <section className="mt-10 rounded-medium border border-line bg-surface p-card sm:p-section">
-        <p className="inline-flex items-center gap-2 rounded-small bg-clay-soft px-2 py-1 text-caption font-semibold text-ink">
-          <ShieldAlert size={14} className="text-clay" aria-hidden="true" />
-          {t('critical_warning')}
-        </p>
-        <h2 className="mt-4 font-display text-title font-bold text-ink sm:text-headline">
-          {t('yellow_leaf_mystery')}
-        </h2>
-        <p className="mt-3 max-w-2xl text-body text-ink-soft">{t('yellow_leaf_desc')}</p>
-        <div className="mt-6">
-          <Button as={Link} to="/products" variant="primary" size="md">
-            <Sprout size={18} aria-hidden="true" />
-            {t('explore_collection')}
-            <ArrowRight size={18} className="rtl:rotate-180" aria-hidden="true" />
-          </Button>
+      <section className="band mt-12">
+        <div className="mx-auto grid w-full max-w-[1200px] items-center gap-8 px-4 py-16 sm:px-6 md:grid-cols-[3fr_2fr]">
+          <div>
+            <p
+              className="lab inline-block"
+              style={{ background: 'var(--warn)', color: 'var(--on-warn)', borderRadius: 'var(--r1)', padding: '4px 12px' }}
+            >
+              {t('critical_warning')}
+            </p>
+            <h2 className="mt-4" style={{ fontSize: 'clamp(32px, 4.4vw, 44px)', lineHeight: 1.1 }}>
+              {t('yellow_leaf_mystery')}
+            </h2>
+            <p className="mt-4 max-w-[52ch] text-[17px] leading-[1.6]" style={{ color: 'var(--on-band)' }}>
+              {t('yellow_leaf_desc')}
+            </p>
+            <div className="mt-6">
+              <Link to="/products" className="btn">{t('explore_collection')}</Link>
+            </div>
+          </div>
+
+          <svg viewBox="0 0 240 160" aria-hidden="true" className="hidden w-full md:block" style={{ maxHeight: 200 }}>
+            <path
+              d="M28 140C28 140 40 60 120 24c30-14 76-6 92 4-6 44-30 96-88 108-38 8-72 4-96 4z"
+              fill="var(--warn)"
+              stroke="var(--on-band)"
+              strokeWidth="2"
+              strokeLinejoin="round"
+            />
+            <path d="M28 140 128 60" stroke="var(--band)" strokeWidth="2" />
+            <path d="M74 96 96 112M96 74 116 92M120 52 138 68M148 40 164 56" stroke="var(--band)" strokeWidth="2" />
+          </svg>
         </div>
       </section>
+
+      <div className="mx-auto w-full max-w-[1200px] px-4 py-12 sm:px-6" />
     </div>
   );
 };

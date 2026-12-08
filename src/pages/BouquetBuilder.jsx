@@ -341,7 +341,7 @@ const BouquetBuilder = () => {
                   return (
                     <span key={id} className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-600">
                       <span className="h-3 w-3 rounded-full border border-slate-300" style={{ backgroundColor: colour.hex }} />
-                      <span dir="ltr">{colour.hex}</span>
+                      {colour.name}
                     </span>
                   );
                 })}
