@@ -13,6 +13,43 @@ import { EGYPT_GOVERNORATES, governorateLabel } from '../constants/egypt';
 import { useLang } from '../context/LangContext';
 import { formatPrice } from '../utils/formatCurrency';
 
+
+/* Payment. Cash on delivery is the only method that moves money. The card and
+   InstaPay screens are demonstrations: they collect nothing and charge
+   nothing, and they say so on the screen itself. */
+const PAY = {
+  en: {
+    title: 'Payment',
+    badge: 'Demo',
+    cod: 'Cash on delivery',
+    codNote: 'Pay the courier when the order arrives. This is the only method that takes money.',
+    card: 'Card',
+    cardNote: 'Demonstration screen. No card details are taken and nothing is charged.',
+    instapay: 'InstaPay',
+    instapayNote: 'Demonstration screen. No transfer is made and nothing is charged.',
+    demoTitle: 'This is a demonstration, not a payment',
+    demoLine: 'Nothing is charged and no payment details are collected here. Your order is placed as cash on delivery.',
+    cardFields: 'Card number, expiry and CVC are not collected on this screen.',
+    instapayHandle: 'No InstaPay account is connected to this demonstration.',
+    chosen: (method) => `You looked at the ${method} demonstration. Nothing was charged and no payment details were taken. The order is cash on delivery.`,
+  },
+  ar: {
+    title: 'الدفع',
+    badge: 'عرض',
+    cod: 'الدفع عند الاستلام',
+    codNote: 'ادفع للمندوب عند وصول الطلب. هذه الطريقة الوحيدة التي تحرّك مالاً.',
+    card: 'بطاقة',
+    cardNote: 'شاشة عرض. لا تُؤخذ بيانات أي بطاقة ولا يُحصَّل أي مبلغ.',
+    instapay: 'إنستاباي',
+    instapayNote: 'شاشة عرض. لا يتم أي تحويل ولا يُحصَّل أي مبلغ.',
+    demoTitle: 'هذه شاشة عرض وليست عملية دفع',
+    demoLine: 'لا يُحصَّل أي مبلغ ولا تُجمع أي بيانات دفع هنا. يُسجَّل طلبك بالدفع عند الاستلام.',
+    cardFields: 'رقم البطاقة وتاريخ الانتهاء ورمز التحقق لا تُجمع في هذه الشاشة.',
+    instapayHandle: 'لا يوجد حساب إنستاباي مرتبط بهذا العرض.',
+    chosen: (method) => `اطّلعت على عرض ${method}. لم يُحصَّل أي مبلغ ولم تُؤخذ أي بيانات دفع. الطلب بالدفع عند الاستلام.`,
+  },
+};
+
 const newCheckoutKey = () => (
   typeof crypto !== 'undefined' && crypto.randomUUID
     ? crypto.randomUUID()
@@ -23,6 +60,7 @@ const Checkout = () => {
   const { cartItems, cart, clearCart } = useContext(CartContext);
   const { user } = useContext(AuthContext);
   const { t, lang } = useLang();
+  const pay = PAY[lang === 'ar' ? 'ar' : 'en'];
   const navigate = useNavigate();
 
   // One key per checkout attempt: a double-tap or a retried request returns the
@@ -33,6 +71,7 @@ const Checkout = () => {
   const inFlight = useRef(false);
 
   const [placed, setPlaced] = useState(null);
+  const [payMethod, setPayMethod] = useState('cash_on_delivery');
   const [terms, setTerms] = useState(null);
   useEffect(() => { shippingApi.get().then(setTerms).catch(() => setTerms(null)); }, []);
   const [submitting, setSubmitting] = useState(false);
@@ -106,6 +145,11 @@ const Checkout = () => {
         </span>
         <h1 className="mt-4 text-2xl font-extrabold">{t('order_placed')}</h1>
         <p className="mt-1 text-sm text-ink-soft">{t('order_number', { id: placed.order_id })}</p>
+        {payMethod !== 'cash_on_delivery' && (
+          <p className="mt-4 rounded-2xl border border-dashed border-clay/60 bg-clay/5 p-4 text-sm text-ink">
+            {pay.chosen(payMethod === 'card_demo' ? pay.card : pay.instapay)}
+          </p>
+        )}
         <p className="mt-4 rounded-2xl border border-line bg-surface p-4 text-sm text-ink">
           {placed.shipping_status === 'quoted' ? t('pay_cash', { total: formatPrice(placed.total, lang) }) : (lang === 'ar' ? `ادفع ${formatPrice(placed.total, lang)} ثمن الأصناف نقدًا عند الوصول. الشحن ما زال يُحدَّد لاحقاً.` : `Pay ${formatPrice(placed.total, lang)} for the items in cash when it arrives. Shipping is still to be confirmed.`)}
         </p>
@@ -174,6 +218,72 @@ const Checkout = () => {
             <span className="mb-1 block font-medium text-ink">{t('notes')}</span>
             <textarea value={form.notes} onChange={update('notes')} rows={3} className={fieldClass} />
           </label>
+
+
+          <div className="rounded-2xl border border-line p-4">
+            <h2 className="text-base font-bold">{pay.title}</h2>
+            <div className="mt-3 space-y-2">
+              {[
+                { id: 'cash_on_delivery', label: pay.cod, note: pay.codNote, demo: false },
+                { id: 'card_demo', label: pay.card, note: pay.cardNote, demo: true },
+                { id: 'instapay_demo', label: pay.instapay, note: pay.instapayNote, demo: true },
+              ].map((option) => (
+                <label
+                  key={option.id}
+                  className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 text-sm ${
+                    payMethod === option.id ? 'border-primary bg-primary-soft/40' : 'border-line'
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="payment_method"
+                    className="mt-1"
+                    checked={payMethod === option.id}
+                    onChange={() => setPayMethod(option.id)}
+                  />
+                  <span>
+                    <span className="font-semibold text-ink">{option.label}</span>
+                    {option.demo && (
+                      <span className="ms-2 rounded-full bg-clay/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-clay">
+                        {pay.badge}
+                      </span>
+                    )}
+                    <span className="mt-0.5 block text-xs text-ink-soft">{option.note}</span>
+                  </span>
+                </label>
+              ))}
+            </div>
+
+            {payMethod !== 'cash_on_delivery' && (
+              <div className="mt-3 rounded-xl border border-dashed border-clay/60 bg-clay/5 p-4">
+                <p className="text-sm font-semibold text-ink">{pay.demoTitle}</p>
+                <p className="mt-1 text-xs text-ink-soft">{pay.demoLine}</p>
+                {payMethod === 'card_demo' ? (
+                  <div className="mt-3" aria-hidden="true">
+                    <div className="flex flex-wrap gap-2">
+                      {[0, 1, 2, 3].map((slot) => (
+                        <span key={slot} className="flex h-9 w-16 items-center justify-center rounded-lg border border-line bg-surface text-ink-soft">
+                          ••••
+                        </span>
+                      ))}
+                      <span className="flex h-9 w-16 items-center justify-center rounded-lg border border-line bg-surface text-xs text-ink-soft">MM/YY</span>
+                      <span className="flex h-9 w-14 items-center justify-center rounded-lg border border-line bg-surface text-xs text-ink-soft">CVC</span>
+                    </div>
+                    <p className="mt-2 text-xs text-ink-soft">{pay.cardFields}</p>
+                  </div>
+                ) : (
+                  <div className="mt-3 flex items-center gap-3" aria-hidden="true">
+                    <span className="grid h-16 w-16 grid-cols-5 gap-0.5 rounded-lg border border-line bg-surface p-1.5">
+                      {Array.from({ length: 25 }).map((_, index) => (
+                        <span key={index} className={`rounded-[1px] ${index % 3 === 0 ? 'bg-ink' : 'bg-transparent'}`} />
+                      ))}
+                    </span>
+                    <span className="text-xs text-ink-soft">{pay.instapayHandle}</span>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
 
           <button type="submit" disabled={submitting} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90 disabled:opacity-50">
             {submitting && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
