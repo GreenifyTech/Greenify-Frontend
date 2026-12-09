@@ -22,7 +22,7 @@ export const bouquetApi = {
     return data;
   },
   createBouquet: async (data: BouquetPayload): Promise<Bouquet> => {
-    const response = await api.post<Bouquet>('/bouquets', data);
+    const response = await api.post<Bouquet>('/bouquets/', data);
     return response.data;
   },
   uploadReference: async (file: File): Promise<ReferenceUpload> => {
