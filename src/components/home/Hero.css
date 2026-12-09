@@ -144,6 +144,30 @@
   }
 }
 
+/* On a phone the hero gives the next section room: the frame comes down and the
+   sign comes down with it (see the fit in Hero.jsx), so the type never overflows
+   a shorter picture. */
+@media (max-width: 767px) {
+  .hero {
+    height: clamp(400px, 56vh, 470px);
+  }
+
+  .hero__text {
+    padding: 0 16px 20px;
+  }
+
+  .hero__sub {
+    margin-top: 12px;
+    font-size: 18px;
+    line-height: 30px;
+  }
+
+  .hero__btn {
+    height: 48px;
+    margin-top: 14px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero__panel {
     transition: none;

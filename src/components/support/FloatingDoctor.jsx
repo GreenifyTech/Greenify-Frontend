@@ -92,10 +92,14 @@ const FloatingDoctor = () => {
     return () => window.clearTimeout(timer);
   }, []);
 
-  // Neither floating piece may sit on a control. Every check compares each one's
-  // box against every link, button and field on the screen, with a margin, and
-  // hides the piece when the boxes meet. The greeting also steps away while the
-  // page is scrolled, so it cannot cover the numbers someone is reading.
+  // Neither floating piece may settle on anything that carries meaning: not a
+  // link, button or field, and not a badge, chip or label either. Each check
+  // compares a piece's box, with a margin, against every control and every small
+  // drawn box that holds a piece of text, and hides the piece when the boxes
+  // meet. It runs again on scroll, on resize, and whenever the page's content
+  // changes, so a piece can never be left sitting on something new. The greeting
+  // also steps away while the page is scrolled, so it cannot cover what someone
+  // is reading.
   useEffect(() => {
     if (open) return undefined;
     const MARGIN = 8;
@@ -106,19 +110,73 @@ const FloatingDoctor = () => {
         a.bottom + MARGIN <= b.top ||
         a.top - MARGIN >= b.bottom
       );
+    const boxOf = (node) => {
+      const rect = node.getBoundingClientRect();
+      return rect.width > 0 && rect.height > 0 ? rect : null;
+    };
+    // A drawn box that is small enough to be a label rather than a container.
+    const isTag = (node, rect) => {
+      if (rect.width > 320 || rect.height > 120) return false;
+      const style = window.getComputedStyle(node);
+      const bg = style.backgroundColor;
+      const painted = Boolean(bg) && bg !== 'transparent' && bg !== 'rgba(0, 0, 0, 0)';
+      return (
+        painted ||
+        parseFloat(style.borderTopWidth) > 0 ||
+        parseFloat(style.borderBottomWidth) > 0
+      );
+    };
+    const obstacles = (pieces) => {
+      const rects = [];
+      document
+        .querySelectorAll(
+          'a[href], button, input, select, textarea, [role="button"], [role="link"], label, summary',
+        )
+        .forEach((node) => {
+          if (node.closest('[data-doctor-ui]')) return;
+          const rect = boxOf(node);
+          if (rect) rects.push(rect);
+        });
+      // Badges, chips and labels are found through their text: follow each run of
+      // text up to three boxes and take the first one that is drawn, which is the
+      // pill itself rather than the card it sits in.
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          return node.nodeValue && node.nodeValue.trim()
+            ? NodeFilter.FILTER_ACCEPT
+            : NodeFilter.FILTER_REJECT;
+        },
+      });
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        let el = node.parentElement;
+        for (let hop = 0; el && el !== document.body && hop < 3; hop += 1) {
+          const rect = boxOf(el);
+          if (rect && pieces.some((piece) => meets(piece, rect))) {
+            const tag = isTag(el, rect);
+            if (tag) rects.push(rect);
+            if (tag || rect.width > 320 || rect.height > 120) break;
+          }
+          el = el.parentElement;
+        }
+      }
+      return rects;
+    };
     let frame = 0;
     const check = () => {
       frame = 0;
-      const rects = Array.from(
-        document.querySelectorAll('a[href], button, input, select, textarea, [role="button"]'),
-      )
-        .filter((node) => !node.closest('[data-doctor-ui]'))
-        .map((node) => node.getBoundingClientRect())
-        .filter((rect) => rect.width > 0 && rect.height > 0);
-      const blocked = (el) => {
-        if (!el) return false;
-        const rect = el.getBoundingClientRect();
-        if (!rect.width || !rect.height) return false;
+      const pieces = [buttonRef.current, greetingRef.current]
+        .filter(Boolean)
+        .map((node) => boxOf(node))
+        .filter(Boolean);
+      if (!pieces.length) {
+        setButtonClear(true);
+        setGreetingClear(true);
+        return;
+      }
+      const rects = obstacles(pieces);
+      const blocked = (node) => {
+        const rect = boxOf(node);
+        if (!rect) return false;
         return rects.some((other) => meets(rect, other));
       };
       setButtonClear(!blocked(buttonRef.current));
@@ -130,11 +188,14 @@ const FloatingDoctor = () => {
     check();
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
+    const observer = new MutationObserver(schedule);
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
     const timer = window.setInterval(check, 700);
     return () => {
       if (frame) cancelAnimationFrame(frame);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
+      observer.disconnect();
       window.clearInterval(timer);
     };
   }, [open, greeting]);

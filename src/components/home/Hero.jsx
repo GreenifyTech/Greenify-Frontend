@@ -32,8 +32,14 @@ const Hero = () => {
         }
       }
       if (cancelled) return;
-      const width = hero.getBoundingClientRect().width;
-      const columnWidth = Math.min(480, width) - 32;
+      const frame = hero.getBoundingClientRect();
+      const columnWidth = Math.min(480, frame.width) - 32;
+      // On a phone the hero is shorter, so the sign gives up part of its width
+      // fill: frame and type come down together instead of a tall sign in a short
+      // picture.
+      const heightCap = window.matchMedia('(max-width: 767px)').matches
+        ? Math.max(72, frame.height * 0.3)
+        : 340;
       const set = (size) => {
         sign.style.fontSize = `${size}px`;
         sign.style.lineHeight = `${size * 1.1}px`;
@@ -51,6 +57,7 @@ const Hero = () => {
           hi = mid;
         }
       }
+      best = Math.min(best, heightCap);
       set(best);
       // Aref Ruqaa's tails drop below a 1.1em box; this keeps the subline off them.
       if (sign.parentNode) sign.parentNode.style.paddingBottom = `${best * 0.17}px`;
