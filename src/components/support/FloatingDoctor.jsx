@@ -111,6 +111,7 @@ const FloatingDoctor = () => {
         a.top - MARGIN >= b.bottom
       );
     const boxOf = (node) => {
+      if (!node) return null;
       const rect = node.getBoundingClientRect();
       return rect.width > 0 && rect.height > 0 ? rect : null;
     };
