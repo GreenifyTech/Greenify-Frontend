@@ -2,7 +2,7 @@ import Logo from './Logo';
 import { useContext, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
-  Flower2, Globe, House, LayoutDashboard, LogIn, LogOut, Menu, Moon, Phone,
+  Flower2, Globe, House, Info, LayoutDashboard, LogIn, LogOut, Menu, Moon, Phone,
   Search, ShoppingBag, Sprout, Stethoscope, Store, Sun, User, X,
 } from 'lucide-react';
 import { AuthContext } from '../../context/AuthContext';
@@ -28,6 +28,7 @@ const NAV_ICONS = {
   '/bouquets': Flower2,
   '/ai-doctor': Stethoscope,
   '/plant-tips': Sprout,
+  '/about': Info,
 };
 
 /* One row shape for the drawer: icon, label, and the current page marked. */
@@ -86,6 +87,7 @@ const Navbar = () => {
     { name: t('bouquets'), path: '/bouquets' },
     { name: t('ai_doctor'), path: '/ai-doctor' },
     { name: t('care_tips'), path: '/plant-tips' },
+    { name: lang === 'ar' ? 'عن المشروع' : 'About', path: '/about' },
   ];
 
   const themeLabel = lang === 'ar'

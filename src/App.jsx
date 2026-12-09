@@ -19,6 +19,7 @@ import SellerOrders from './pages/seller/SellerOrders';
 // Public/Customer Pages
 const Home = lazy(() => import('./pages/Home'));
 const Products = lazy(() => import('./pages/Products'));
+const About = lazy(() => import('./pages/About'));
 const Login = lazy(() => import('./pages/Login'));
 const Register = lazy(() => import('./pages/Register'));
 const Cart = lazy(() => import('./pages/Cart'));
@@ -113,6 +114,7 @@ function App() {
  <Route index element={<Home />} />
  <Route path="products" element={<Products />} />
         <Route path="sell" element={<Sell />} />
+ <Route path="about" element={<About />} />
  <Route path="products/:id" element={<ProductDetails />} />
  <Route path="login" element={<Login />} />
  <Route path="register" element={<Register />} />

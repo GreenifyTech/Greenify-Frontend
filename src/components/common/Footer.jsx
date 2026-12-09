@@ -34,6 +34,9 @@ const Footer = () => {
               <Logo size={15} />
             </Link>
             <p className="mt-2 max-w-[34ch] text-[14px] leading-[1.5] text-muted">{TAGLINE[lang] || TAGLINE.en}</p>
+            <Link to="/about" className="mt-2 inline-flex text-[14px] font-semibold text-ink underline decoration-line underline-offset-4 transition-colors hover:text-accent">
+              {lang === 'ar' ? 'عن المشروع' : 'About the project'}
+            </Link>
           </div>
 
           {column(t('shop'), [
