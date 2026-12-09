@@ -1,10 +1,11 @@
 import { useContext, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Loader2, Send, X } from 'lucide-react';
+import { Loader2, Send, ShoppingBag, X } from 'lucide-react';
 
 import { aiApi } from '../../api/aiApi';
 import { AuthContext } from '../../context/AuthContext';
 import { useLang } from '../../context/LangContext';
+import { formatPrice } from '../../utils/formatCurrency';
 
 const COPY = {
   en: {
@@ -399,6 +400,20 @@ const FloatingDoctor = () => {
               ))}
             </div>
           )}
+          {message.answer && message.answer.product ? (
+            <Link
+              to={`/products/${message.answer.product.id}`}
+              className="mt-2 flex items-center gap-2 rounded-lg border border-line px-2 py-1.5 text-[11px] font-semibold text-primary hover:border-primary"
+            >
+              <ShoppingBag size={12} aria-hidden="true" />
+              <span className="min-w-0 flex-1 truncate" dir="auto">
+                {lang === 'ar' && message.answer.product.name_ar
+                  ? message.answer.product.name_ar
+                  : message.answer.product.name}
+              </span>
+              <span className="shrink-0 text-ink-soft">{formatPrice(message.answer.product.price, lang)}</span>
+            </Link>
+          ) : null}
         </div>
       </div>
     );

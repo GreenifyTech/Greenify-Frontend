@@ -21,6 +21,11 @@ const ProductCard = ({ product, onAddToCart }) => {
   const rating = Number(product.rating_avg) || 0;
   const ratingCount = Number(product.rating_count) || 0;
   const soldOut = product.stock === 0;
+  // The tag under the picture is a claim: this is the species, not the exact
+  // plant that ships. Only a living plant can carry that claim, so it rides on
+  // the Plants category and never on a pot, a tool or a bag of soil, where the
+  // picture is the item itself and the tag would read as nonsense.
+  const isPlant = product.category?.name === 'Plants' || product.category?.name_ar === 'نباتات';
 
   const handleAdd = async (event) => {
     event.preventDefault();
@@ -41,9 +46,11 @@ const ProductCard = ({ product, onAddToCart }) => {
           {product.image_url ? (
             <>
               <img src={product.image_url} alt={title} loading="lazy" className="h-full w-full object-cover" />
-              <span className="absolute bottom-2 start-2 rounded-[2px] bg-page/90 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.06em] text-muted">
-                {t('photo_species_tag')}
-              </span>
+              {isPlant && (
+                <span className="absolute bottom-2 start-2 rounded-[2px] bg-page/90 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.06em] text-muted">
+                  {t('photo_species_tag')}
+                </span>
+              )}
             </>
           ) : (
             <div className="flex h-full w-full items-center justify-center px-6 py-5">

@@ -296,8 +296,8 @@ export interface DiagnosisAnswer {
   confidence: string;
   disclaimer: string;
   disclaimer_ar: string;
-  source: 'model' | 'rules';
-  reason: 'no_key' | 'daily_cap' | 'timeout' | 'model_error' | null;
+  source: 'model' | 'rules' | 'vision';
+  reason: 'no_key' | 'daily_cap' | 'timeout' | 'model_error' | 'photo_unread' | null;
   model: string | null;
   answer: string | null;
   follow_up: string[];
@@ -305,6 +305,18 @@ export interface DiagnosisAnswer {
   plant: string | null;
   cached: boolean;
   elapsed_ms: number | null;
+  photo_read?: boolean;
+  product?: DiagnosisProduct | null;
+}
+
+export interface DiagnosisProduct {
+  id: number;
+  name: string;
+  name_ar: string | null;
+  price: number;
+  stock: number;
+  image_url: string | null;
+  usage: string | null;
 }
 
 export interface LowStockProduct {
