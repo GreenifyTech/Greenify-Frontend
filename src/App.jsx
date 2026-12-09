@@ -119,6 +119,7 @@ function App() {
  <Route path="plant-medicines" element={<PlantMedicines />} />
           {/* The name this page had in an older link. */}
           <Route path="medicine-cabinet" element={<Navigate to="/plant-medicines" replace />} />
+          <Route path="*" element={<NotFound />} />
  <Route path="support" element={<Support />} />
  <Route path="faq" element={<Faq />} />
  <Route path="shipping" element={<Shipping />} />
