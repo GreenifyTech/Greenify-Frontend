@@ -395,7 +395,7 @@ const FloatingDoctor = () => {
   // The site's own header sits above the page at a high layer, so the panel goes
   // higher still: a panel with its title cut off by the header is a broken panel.
   const sheet = phone
-    ? 'fixed inset-x-0 bottom-0 z-[110] flex max-h-[85vh] flex-col overflow-hidden border-t-2 border-ink bg-surface text-ink shadow-2xl'
+    ? 'fixed inset-x-0 bottom-0 z-[110] flex h-[72vh] flex-col overflow-hidden border-t-2 border-ink bg-surface text-ink shadow-2xl'
     : 'fixed bottom-24 end-4 z-[110] flex max-h-[70vh] w-[min(22rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border-2 border-ink bg-surface text-ink shadow-2xl';
   // Only when the keyboard has actually taken part of the screen does the panel
   // leave its corner and cover the visible area exactly.
