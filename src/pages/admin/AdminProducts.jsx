@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Eye, EyeOff, ImagePlus, Loader2, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 
@@ -37,13 +37,39 @@ const AdminProducts = () => {
   const [busyId, setBusyId] = useState(null);
   const fileRef = useRef(null);
 
+  // The catalogue is longer than one page, so the table asks for a page at a
+  // time and the search runs on the server: every product stays reachable.
+  const [page, setPage] = useState(1);
+  const [meta, setMeta] = useState({ total: 0, pages: 1 });
+  const [debounced, setDebounced] = useState('');
+  const PAGE_SIZE = 20;
+
+  useEffect(() => {
+    const id = window.setTimeout(() => setDebounced(query.trim()), 300);
+    return () => window.clearTimeout(id);
+  }, [query]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [debounced]);
+
+  const load = useCallback(async () => {
+    const data = await productApi.getAllProducts({
+      page,
+      page_size: PAGE_SIZE,
+      q: debounced || undefined,
+    });
+    const items = data?.items || [];
+    setProducts(items);
+    setMeta({ total: data?.total ?? items.length, pages: Math.max(1, data?.pages ?? 1) });
+  }, [page, debounced]);
+
   useEffect(() => {
     let alive = true;
-    Promise.all([productApi.getAllProducts(), productApi.getCategories()])
-      .then(([productData, categoryData]) => {
-        if (!alive) return;
-        setProducts(productData?.items || productData || []);
-        setCategories(categoryData || []);
+    setLoading(true);
+    Promise.all([load(), productApi.getCategories()])
+      .then(([, categoryData]) => {
+        if (alive) setCategories(categoryData || []);
       })
       .catch(() => toast.error(t('adm_load_failed')))
       .finally(() => {
@@ -52,11 +78,10 @@ const AdminProducts = () => {
     return () => {
       alive = false;
     };
-  }, [t]);
+  }, [load, t]);
 
   const reload = async () => {
-    const data = await productApi.getAllProducts();
-    setProducts(data?.items || data || []);
+    await load();
   };
 
   const categoryName = (id) => {
@@ -65,11 +90,8 @@ const AdminProducts = () => {
     return lang === 'ar' ? found.name_ar || found.name : found.name;
   };
 
-  const shown = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-    if (!needle) return products;
-    return products.filter((product) => `${product.name} ${product.name_ar || ''}`.toLowerCase().includes(needle));
-  }, [products, query]);
+  // The server already applied the search, so what came back is what to show.
+  const shown = useMemo(() => products, [products]);
 
   const openCreate = () => {
     setEditing(null);
@@ -210,7 +232,7 @@ const AdminProducts = () => {
             className={`${field} ps-9`}
           />
         </div>
-        <span className="text-xs font-semibold text-ink-soft">{tCount('adm_products_count', shown.length)}</span>
+        <span className="text-xs font-semibold text-ink-soft">{tCount('adm_products_count', meta.total)}</span>
       </div>
 
       <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-surface">
@@ -300,6 +322,29 @@ const AdminProducts = () => {
                 ))}
               </tbody>
             </table>
+            <div className="flex items-center justify-between gap-3 border-t border-line px-4 py-3">
+              <span className="text-xs font-semibold text-ink-soft">
+                {lang === 'ar' ? `صفحة ${page} من ${meta.pages}` : `Page ${page} of ${meta.pages}`}
+              </span>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  disabled={page <= 1}
+                  onClick={() => setPage((current) => Math.max(1, current - 1))}
+                  className="rounded-lg border border-line px-3 py-1.5 text-sm font-semibold text-ink transition-colors hover:border-primary hover:text-primary disabled:opacity-40"
+                >
+                  {lang === 'ar' ? 'السابق' : 'Previous'}
+                </button>
+                <button
+                  type="button"
+                  disabled={page >= meta.pages}
+                  onClick={() => setPage((current) => current + 1)}
+                  className="rounded-lg border border-line px-3 py-1.5 text-sm font-semibold text-ink transition-colors hover:border-primary hover:text-primary disabled:opacity-40"
+                >
+                  {lang === 'ar' ? 'التالي' : 'Next'}
+                </button>
+              </div>
+            </div>
           </div>
         )}
       </div>
