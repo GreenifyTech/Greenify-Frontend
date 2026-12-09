@@ -19,8 +19,8 @@ const Home = () => {
   const { addItem } = useContext(CartContext);
 
   const [picks, setPicks] = useState([]);
-  const [totalProducts, setTotalProducts] = useState(0);
-  const [sellerCount, setSellerCount] = useState(0);
+  const [totalProducts, setTotalProducts] = useState(null);
+  const [sellerCount, setSellerCount] = useState(null);
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState('');
@@ -39,7 +39,8 @@ const Home = () => {
         setPicks(products.items || []);
         setTotalProducts(stats?.products ?? products.total ?? 0);
         setSellerCount(stats?.sellers ?? 0);
-        setCategories((cats || []).filter((cat) => !cat.parent_id).slice(0, 4));
+        // Six fits the grid and keeps the marketplace wider than plants alone.
+        setCategories((cats || []).filter((cat) => !cat.parent_id).slice(0, 6));
       } catch (error) {
         console.error('Home data failed', error);
       } finally {
@@ -142,13 +143,13 @@ const Home = () => {
               <div className="grid grid-cols-2 gap-4">
                 <div className="col-span-2 flex items-center justify-between rounded-2xl bg-surface p-4">
                   <div>
-                    <p className="font-display text-2xl font-extrabold text-ink">{loading ? '\u2014' : totalProducts}</p>
+                    <p className="font-display text-2xl font-extrabold text-ink">{totalProducts === null ? '\u2014' : totalProducts}</p>
                     <p className="text-xs text-ink-soft">{t('stat_plants')}</p>
                   </div>
                   <Sprout size={36} className="text-sprout" aria-hidden="true" />
                 </div>
                 <div className="rounded-2xl bg-surface p-4">
-                  <p className="font-display text-2xl font-extrabold text-ink">{loading ? '\u2014' : sellerCount}</p>
+                  <p className="font-display text-2xl font-extrabold text-ink">{sellerCount === null ? '\u2014' : sellerCount}</p>
                   <p className="text-xs text-ink-soft">{t('stat_sellers')}</p>
                 </div>
                 <div className="rounded-2xl bg-surface p-4">
