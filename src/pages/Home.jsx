@@ -1,7 +1,7 @@
 import { useContext, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
-  ArrowRight, BadgeCheck, Banknote, HeartHandshake, Search, Sprout, Store,
+  ArrowRight, BadgeCheck, Banknote, HeartHandshake, Search, Sprout, Stethoscope, Store,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 
@@ -108,13 +108,32 @@ const Home = () => {
               </button>
             </form>
 
-            <div className="mt-4 flex flex-wrap gap-3">
-              <Link
-                to="/ai-doctor"
-                className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-primary hover:text-primary"
-              >
-                {t('meet_doctor')}
-              </Link>
+            <div className="mt-5 rounded-2xl border border-line bg-surface p-4 sm:p-5">
+              <div className="flex items-start gap-3">
+                <span className="mt-0.5 flex h-10 w-10 flex-none items-center justify-center rounded-full bg-primary-soft text-primary">
+                  <Stethoscope size={20} aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <p className="font-display text-base font-extrabold text-ink">{t('doctor_card_title')}</p>
+                  <p className="mt-1 text-sm text-ink-soft">{t('doctor_card_body')}</p>
+                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                    <button
+                      type="button"
+                      onClick={() => window.dispatchEvent(new CustomEvent('greenify:open-doctor'))}
+                      className="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90"
+                    >
+                      {t('doctor_card_cta')}
+                    </button>
+                    <Link
+                      to="/ai-doctor"
+                      className="text-sm font-semibold text-ink-soft underline-offset-4 hover:text-primary hover:underline"
+                    >
+                      {t('doctor_card_more')}
+                    </Link>
+                  </div>
+                  <p className="mt-2 text-xs text-ink-soft/80">{t('doctor_free_note')}</p>
+                </div>
+              </div>
             </div>
           </div>
 

@@ -72,6 +72,14 @@ const FloatingDoctor = () => {
     || path.startsWith('/seller/products/') || path.startsWith('/admin');
 
   const [open, setOpen] = useState(false);
+
+  // Any page can put the doctor in its own layout instead of leaving it to the
+  // corner button: that button is only the way in from anywhere.
+  useEffect(() => {
+    const openIt = () => setOpen(true);
+    window.addEventListener('greenify:open-doctor', openIt);
+    return () => window.removeEventListener('greenify:open-doctor', openIt);
+  }, []);
   const [greeting, setGreeting] = useState(false);
   const [question, setQuestion] = useState('');
   const [busy, setBusy] = useState(false);
