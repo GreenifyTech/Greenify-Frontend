@@ -10,6 +10,7 @@ import { CartContext } from '../context/CartContext';
 import { AuthContext } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
 import ProductCard from '../components/products/ProductCard';
+import Hero from '../components/home/Hero';
 
 const Home = () => {
   const { t, lang } = useLang();
@@ -78,21 +79,15 @@ const Home = () => {
 
   return (
     <div className="bg-page">
-      <section className="mx-auto max-w-7xl px-4 pb-12 pt-10 sm:px-6 sm:pt-16 lg:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-wheat/25 px-3 py-1 text-xs font-semibold text-clay">
-              <Sprout size={14} aria-hidden="true" />
-              {t('home_eyebrow')}
-            </span>
-            <h1 className="mt-5 text-3xl font-extrabold leading-[1.15] sm:text-5xl">
-              {t('home_hero_title')}
-            </h1>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">
-              {t('home_hero_sub')}
-            </p>
+      <Hero />
 
-            <form onSubmit={handleSearch} role="search" className="mt-7 flex max-w-lg gap-2">
+      {/* The search and the shop numbers used to sit beside the hero copy. The
+          approved hero is the photograph alone, so they move to the first strip
+          under it rather than disappearing. */}
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+          <div>
+            <form onSubmit={handleSearch} role="search" className="flex max-w-lg gap-2">
               <label htmlFor="hero-search" className="sr-only">{t('search_label')}</label>
               <div className="relative flex-grow">
                 <Search size={18} aria-hidden="true" className="pointer-events-none absolute inset-y-0 start-3 my-auto text-ink-soft" />
@@ -113,13 +108,7 @@ const Home = () => {
               </button>
             </form>
 
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Link
-                to="/products"
-                className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90"
-              >
-                {t('browse_all')} <ArrowRight size={16} className="rtl:rotate-180" aria-hidden="true" />
-              </Link>
+            <div className="mt-4 flex flex-wrap gap-3">
               <Link
                 to="/ai-doctor"
                 className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-primary hover:text-primary"

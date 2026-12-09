@@ -1,0 +1,189 @@
+/* The shift hero: one photograph at a time behind fixed type.
+   Geometry, timings and colours come from the approved render. */
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  overflow: hidden;
+  background: #0e6b47; /* the ground that shows if a photograph fails */
+}
+
+.hero__strip {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  height: 100%;
+  background: #0e6b47;
+  will-change: transform;
+  animation: heroShift 2600ms infinite;
+}
+
+.hero__panel {
+  flex: 0 0 375px;
+  width: 375px;
+  height: 100%;
+}
+
+.hero__panel img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(12, 21, 17, 0.97) 0%,
+    rgba(12, 21, 17, 0.93) 40%,
+    rgba(12, 21, 17, 0.55) 60%,
+    rgba(12, 21, 17, 0) 80%
+  );
+}
+
+.hero__text {
+  position: absolute;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  max-width: 480px;
+  padding: 0 16px 24px;
+  color: #f4f5ef;
+}
+
+.hero__signwrap {
+  margin: 0;
+  padding: 0;
+  font-weight: 700;
+}
+
+.hero__sign {
+  display: inline-block;
+  font-family: 'Aref Ruqaa', 'Noto Naskh Arabic', serif;
+  font-weight: 700;
+  /* Correct for the approved word before the measurement runs; the
+     measurement then fits it to the column, so another word still fills. */
+  font-size: 186px;
+  line-height: 1.1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: #f4f5ef;
+  animation: heroSignIn 320ms cubic-bezier(0.2, 0.7, 0.2, 1) 120ms both;
+}
+
+.hero__sub {
+  margin: 16px 0 0;
+  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  font-size: 20px;
+  line-height: 34px;
+  font-weight: 400;
+  color: #f4f5ef;
+  animation: heroFade 320ms ease 200ms both;
+}
+
+.hero__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 52px;
+  margin-top: 16px;
+  border-radius: 0;
+  background: #f4f5ef;
+  color: #0f1f17;
+  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  text-decoration: none;
+  animation: heroFade 320ms ease 260ms both;
+}
+
+.hero__btn:hover {
+  background: #ffffff;
+}
+
+.hero__btn:focus-visible {
+  outline: 2px solid #f4f5ef;
+  outline-offset: 2px;
+}
+
+@keyframes heroShift {
+  0%,
+  25% {
+    transform: translate3d(0, 0, 0);
+    animation-timing-function: cubic-bezier(0.72, 0, 0.28, 1);
+  }
+  40.4% {
+    transform: translate3d(var(--hero-panel, 375px), 0, 0);
+    animation-timing-function: linear;
+  }
+  65.4% {
+    transform: translate3d(var(--hero-panel, 375px), 0, 0);
+    animation-timing-function: cubic-bezier(0.72, 0, 0.28, 1);
+  }
+  78.9% {
+    transform: translate3d(0, 0, 0);
+    animation-timing-function: linear;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* The wipe starts at the sign's start edge, which is the right in Arabic. */
+@keyframes heroSignIn {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes heroFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+[dir='ltr'] .hero__sign {
+  animation-name: heroSignInLtr;
+}
+
+@keyframes heroSignInLtr {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__strip {
+    animation: none;
+    transform: none;
+  }
+
+  .hero__sign {
+    animation: none;
+    clip-path: none;
+  }
+
+  .hero__sub,
+  .hero__btn {
+    animation: none;
+    opacity: 1;
+  }
+}
