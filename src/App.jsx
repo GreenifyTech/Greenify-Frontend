@@ -27,6 +27,7 @@ const OrderHistory = lazy(() => import('./pages/OrderHistory'));
 const OrderDetail = lazy(() => import('./pages/OrderDetail'));
 const BouquetBuilder = lazy(() => import('./pages/BouquetBuilder'));
 const AiDoctor = lazy(() => import('./pages/AiDoctor'));
+const Sell = lazy(() => import('./pages/Sell'));
 const Profile = lazy(() => import('./pages/Profile'));
 const PlantTips = lazy(() => import('./pages/PlantTips'));
 const PlantMedicines = lazy(() => import('./pages/PlantMedicines'));
@@ -111,6 +112,7 @@ function App() {
  <Route path="/" element={<MainLayout />}>
  <Route index element={<Home />} />
  <Route path="products" element={<Products />} />
+        <Route path="sell" element={<Sell />} />
  <Route path="products/:id" element={<ProductDetails />} />
  <Route path="login" element={<Login />} />
  <Route path="register" element={<Register />} />

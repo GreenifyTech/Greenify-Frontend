@@ -27,18 +27,21 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
           const cached: User | null = savedUser ? (JSON.parse(savedUser) as User) : null;
 
           try {
+            // The account row carries the role, and an admin can change it
+            // while the session is alive.
+            const account = await authApi.me().catch(() => null);
             const profile = await authApi.getProfile();
             // The profile endpoint returns the profile row; the session needs the
             // account row. Build it explicitly instead of spreading two shapes.
             const merged: User = {
               id: cached?.id ?? profile.user_id,
-              full_name: profile.full_name || cached?.full_name || '',
+              full_name: profile.full_name || account?.full_name || cached?.full_name || '',
               email: cached?.email ?? '',
               phone: profile.phone || cached?.phone || null,
               address: profile.address || cached?.address || null,
-              role: (cached?.role ?? 'customer') as Role,
-              is_admin: cached?.is_admin ?? false,
-              is_active: cached?.is_active ?? true,
+              role: (account?.role ?? cached?.role ?? 'customer') as Role,
+              is_admin: account?.is_admin ?? cached?.is_admin ?? false,
+              is_active: account?.is_active ?? cached?.is_active ?? true,
               created_at: profile.created_at ?? cached?.created_at ?? '',
               profile_image: profile.profile_image ?? cached?.profile_image ?? null,
             };

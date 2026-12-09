@@ -12,7 +12,7 @@ import { orderApi } from '../api/orderApi';
 import { bouquetApi } from '../api/bouquetApi';
 import { AuthContext } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
-import { uploadImageToCloudinary } from '../utils/cloudinary';
+import { uploadImage } from '../utils/uploadImage';
 import { formatPrice } from '../utils/formatCurrency';
 import { EGYPT_GOVERNORATES, governorateLabel } from '../constants/egypt';
 import { listText } from '../utils/bouquetText';
@@ -113,7 +113,7 @@ const Profile = () => {
 
     const toastId = toast.loading(t('prf_uploading'));
     try {
-      const secureUrl = await uploadImageToCloudinary(file);
+      const secureUrl = await uploadImage(file);
       setProfile({ ...profile, profile_image: secureUrl });
       // Update immediately if possible or wait for save
       toast.success(t('prf_uploaded'), { id: toastId });

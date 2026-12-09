@@ -412,3 +412,21 @@ export interface AdminSellerRow {
   is_active: boolean;
   product_count: number;
 }
+
+export interface SellerApplication {
+  id: number;
+  status: 'pending' | 'approved' | 'rejected';
+  shop_name: string;
+  governorate: string;
+  phone: string;
+  sells: string;
+  reason: string | null;
+  created_at: string;
+  decided_at: string | null;
+}
+
+export interface SellerApplicationAdmin extends SellerApplication {
+  user_id: number;
+  user_name: string;
+  user_email: string;
+}

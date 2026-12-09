@@ -1,7 +1,20 @@
 import api from './axios';
-import type { Product, ProductList, ProductQuery, SellerOrderLine, SellerOverview } from '../types/api';
+import type { Product, ProductList, ProductQuery, SellerApplication, SellerOrderLine, SellerOverview } from '../types/api';
 
 export const sellerApi = {
+  getApplication: async (): Promise<SellerApplication | null> => {
+    const response = await api.get<SellerApplication | null>('/seller/application');
+    return response.data;
+  },
+  applyToSell: async (payload: {
+    shop_name: string;
+    governorate: string;
+    phone: string;
+    sells: string;
+  }): Promise<SellerApplication> => {
+    const response = await api.post<SellerApplication>('/seller/application', payload);
+    return response.data;
+  },
   getOverview: async (): Promise<SellerOverview> => {
     const response = await api.get<SellerOverview>('/seller/overview');
     return response.data;

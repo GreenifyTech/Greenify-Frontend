@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Loader2, Search, Store, UserCheck, UserX } from 'lucide-react';
+import { Check, Loader2, Search, Store, UserCheck, UserX, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 import { adminApi } from '../../api/adminApi';
@@ -11,6 +11,50 @@ const AdminSellers = () => {
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState('');
   const [busyId, setBusyId] = useState(null);
+  const [applications, setApplications] = useState([]);
+  const [rejecting, setRejecting] = useState(null);
+  const [reasons, setReasons] = useState({});
+  const [appBusyId, setAppBusyId] = useState(null);
+
+  const loadApplications = async () => {
+    try {
+      const rows = await adminApi.getSellerApplications({ status: 'pending' });
+      setApplications(Array.isArray(rows) ? rows : []);
+    } catch {
+      toast.error(t('adm_load_failed'));
+    }
+  };
+
+  useEffect(() => {
+    loadApplications();
+  }, []);
+
+  const approve = async (application) => {
+    setAppBusyId(application.id);
+    try {
+      await adminApi.approveSellerApplication(application.id);
+      setApplications((current) => current.filter((row) => row.id !== application.id));
+      toast.success(t('adm_approved_ok'));
+    } catch (error) {
+      toast.error(error?.response?.data?.detail || t('adm_decision_failed'));
+    } finally {
+      setAppBusyId(null);
+    }
+  };
+
+  const reject = async (application) => {
+    setAppBusyId(application.id);
+    try {
+      await adminApi.rejectSellerApplication(application.id, (reasons[application.id] || '').trim());
+      setApplications((current) => current.filter((row) => row.id !== application.id));
+      setRejecting(null);
+      toast.success(t('adm_rejected_ok'));
+    } catch (error) {
+      toast.error(error?.response?.data?.detail || t('adm_decision_failed'));
+    } finally {
+      setAppBusyId(null);
+    }
+  };
 
   useEffect(() => {
     let alive = true;
@@ -75,6 +119,90 @@ const AdminSellers = () => {
           className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink outline-none ps-9 focus:border-primary"
         />
       </div>
+
+      {applications.length > 0 ? (
+        <section className="mt-6">
+          <h2 className="text-lg font-bold">{t('adm_applications_title')}</h2>
+          <p className="mt-1 text-sm text-ink-soft">{t('adm_applications_sub')}</p>
+          <ul className="mt-3 space-y-3">
+            {applications.map((application) => (
+              <li key={application.id} className="rounded-2xl border border-line bg-surface p-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <p className="font-semibold" dir="auto">
+                      <bdi>{application.shop_name}</bdi>
+                    </p>
+                    <p className="text-xs text-ink-soft" dir="auto">
+                      <bdi>{application.user_name}</bdi> · <bdi>{application.user_email}</bdi>
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => approve(application)}
+                      disabled={appBusyId === application.id}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-on-primary disabled:opacity-60"
+                    >
+                      <Check size={13} aria-hidden="true" />
+                      {t('adm_approve')}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setRejecting(rejecting === application.id ? null : application.id)}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-ink-soft transition-colors hover:border-clay hover:text-clay"
+                    >
+                      <X size={13} aria-hidden="true" />
+                      {t('adm_reject')}
+                    </button>
+                  </div>
+                </div>
+                <dl className="mt-3 grid gap-2 text-xs sm:grid-cols-3">
+                  <div>
+                    <dt className="font-semibold text-ink-soft">{t('adm_governorate')}</dt>
+                    <dd className="text-ink" dir="auto">
+                      <bdi>{application.governorate}</bdi>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-semibold text-ink-soft">{t('adm_phone')}</dt>
+                    <dd className="text-ink" dir="ltr">
+                      {application.phone}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-semibold text-ink-soft">{t('adm_sells')}</dt>
+                    <dd className="text-ink" dir="auto">
+                      <bdi>{application.sells}</bdi>
+                    </dd>
+                  </div>
+                </dl>
+                {rejecting === application.id ? (
+                  <div className="mt-3">
+                    <label className="mb-1 block text-xs font-semibold text-ink-soft" htmlFor={`reason-${application.id}`}>
+                      {t('adm_reject_reason')}
+                    </label>
+                    <textarea
+                      id={`reason-${application.id}`}
+                      value={reasons[application.id] || ''}
+                      onChange={(event) => setReasons({ ...reasons, [application.id]: event.target.value })}
+                      rows={2}
+                      className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink outline-none focus:border-primary"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => reject(application)}
+                      disabled={appBusyId === application.id || (reasons[application.id] || '').trim().length < 3}
+                      className="mt-2 inline-flex rounded-lg border border-clay px-3 py-1.5 text-xs font-semibold text-clay disabled:opacity-50"
+                    >
+                      {t('adm_reject_send')}
+                    </button>
+                  </div>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-surface">
         {shown.length === 0 ? (

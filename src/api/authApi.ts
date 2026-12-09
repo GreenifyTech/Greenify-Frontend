@@ -6,6 +6,10 @@ export const authApi = {
     const response = await api.post<LoginResponse>('/auth/login', credentials);
     return response.data;
   },
+  me: async (): Promise<User> => {
+    const response = await api.get<User>('/auth/me');
+    return response.data;
+  },
   register: async (userData: RegisterPayload): Promise<User> => {
     const response = await api.post<User>('/auth/register', userData);
     return response.data;

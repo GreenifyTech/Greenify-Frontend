@@ -247,7 +247,7 @@ const Home = () => {
             </div>
           </div>
           <Link
-            to="/register"
+            to="/sell"
             className="shrink-0 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90"
           >
             {t('seller_band_cta')}

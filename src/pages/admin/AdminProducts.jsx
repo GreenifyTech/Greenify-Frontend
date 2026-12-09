@@ -6,7 +6,7 @@ import { adminApi } from '../../api/adminApi';
 import { productApi } from '../../api/productApi';
 import { useLang } from '../../context/LangContext';
 import { formatPrice } from '../../utils/formatCurrency';
-import { uploadImageToCloudinary } from '../../utils/cloudinary';
+import { uploadImage } from '../../utils/uploadImage';
 
 const emptyForm = {
   name: '',
@@ -123,7 +123,7 @@ const AdminProducts = () => {
       let imageUrl = form.image_url;
       if (imageFile) {
         toast.loading(t('adm_uploading'), { id: 'upload' });
-        imageUrl = await uploadImageToCloudinary(imageFile);
+        imageUrl = await uploadImage(imageFile);
         toast.dismiss('upload');
       }
 
@@ -500,6 +500,13 @@ const AdminProducts = () => {
                     onChange={(event) => setImageFile(event.target.files?.[0] || null)}
                   />
                 </div>
+                <input
+                  value={form.image_url}
+                  onChange={(event) => setForm({ ...form, image_url: event.target.value })}
+                  placeholder={t('adm_image_link_ph')}
+                  dir="ltr"
+                  className={`${field} mt-2`}
+                />
               </div>
 
               <label className="flex items-center gap-2 text-sm text-ink">

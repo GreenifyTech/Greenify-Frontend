@@ -1,6 +1,6 @@
 import api from './axios';
 import type {
-  ActivityRow, AdminOrderLine, AdminStats, KnowledgeEntry, KnowledgeOverview, AnalyticsSummary, AdminSellerRow, Category, Order, Product, User,
+  ActivityRow, AdminOrderLine, AdminStats, KnowledgeEntry, KnowledgeOverview, AnalyticsSummary, AdminSellerRow, Category, Order, Product, SellerApplicationAdmin, User,
 } from '../types/api';
 
 export const adminApi = {
@@ -69,6 +69,18 @@ export const adminApi = {
     return response.data;
   },
 
+  getSellerApplications: async (params: { status?: string } = {}): Promise<SellerApplicationAdmin[]> => {
+    const response = await api.get<SellerApplicationAdmin[]>('/admin/seller-applications', { params });
+    return response.data;
+  },
+  approveSellerApplication: async (id: number): Promise<SellerApplicationAdmin> => {
+    const response = await api.post<SellerApplicationAdmin>(`/admin/seller-applications/${id}/approve`);
+    return response.data;
+  },
+  rejectSellerApplication: async (id: number, reason: string): Promise<SellerApplicationAdmin> => {
+    const response = await api.post<SellerApplicationAdmin>(`/admin/seller-applications/${id}/reject`, { reason });
+    return response.data;
+  },
   getUsers: async (): Promise<User[]> => {
     const response = await api.get<User[]>('/admin/users');
     return response.data;
