@@ -183,15 +183,6 @@ const ProductDetails = () => {
             ) : null}
           </div>
 
-          <ReviewsSection
-            productId={product.id}
-            onReviewed={() =>
-              productApi
-                .getProductById(id)
-                .then(setProduct)
-                .catch(() => {})
-            }
-          />
         </div>
 
         <div>
@@ -318,6 +309,19 @@ const ProductDetails = () => {
             </p>
           </div>
         </div>
+      </div>
+
+      {/* Reviews come after the product, never in front of its name and price. */}
+      <div className="mt-12 border-t border-line pt-8">
+        <ReviewsSection
+          productId={product.id}
+          onReviewed={() =>
+            productApi
+              .getProductById(id)
+              .then(setProduct)
+              .catch(() => {})
+          }
+        />
       </div>
     </div>
   );
