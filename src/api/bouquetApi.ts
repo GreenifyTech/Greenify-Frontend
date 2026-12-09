@@ -1,7 +1,19 @@
 import api from './axios';
-import type { Bouquet, BouquetAdmin, BouquetPayload, BouquetQuote, ReferenceUpload } from '../types/api';
+import type {
+  Bouquet,
+  BouquetAdmin,
+  BouquetFlower,
+  BouquetPayload,
+  BouquetQuote,
+  ReferenceUpload,
+} from '../types/api';
 
 export const bouquetApi = {
+  // The species and the price of one stem, as the shop charges them.
+  flowers: async (): Promise<BouquetFlower[]> => {
+    const { data } = await api.get<BouquetFlower[]>('/bouquets/flowers');
+    return data;
+  },
   quote: async (flowerTypes: string[], totalQuantity: number): Promise<BouquetQuote> => {
     const { data } = await api.post<BouquetQuote>('/bouquets/quote', {
       flower_types: flowerTypes,

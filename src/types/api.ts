@@ -250,9 +250,24 @@ export interface ReviewList {
   average: number;
 }
 
+export interface BouquetQuoteLine {
+  flower_type: string;
+  quantity: number;
+  unit_price: number;
+  line_total: number;
+}
+
 export interface BouquetQuote {
   total: number;
   per_stem: number;
+  lines: BouquetQuoteLine[];
+}
+
+export interface BouquetFlower {
+  id: string;
+  name_en: string;
+  name_ar: string;
+  price: number;
 }
 
 export interface BouquetPayload {

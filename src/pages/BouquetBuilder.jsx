@@ -132,6 +132,10 @@ const BouquetBuilder = () => {
   const [selectedFlowers, setSelectedFlowers] = useState([]);
   const [selectedColors, setSelectedColors] = useState([]);
   const [quantity, setQuantity] = useState(1);
+  // The species and the price of one stem come from the shop, so the number on
+  // this screen is the number the quote and the order use.
+  const [catalogue, setCatalogue] = useState([]);
+  const [quoteLines, setQuoteLines] = useState([]);
   const [notes, setNotes] = useState('');
   const [referenceUrl, setReferenceUrl] = useState('');
   const [referencePreview, setReferencePreview] = useState('');
@@ -142,6 +146,10 @@ const BouquetBuilder = () => {
   const [isLoadingBouquets, setIsLoadingBouquets] = useState(true);
 
   useEffect(() => {
+    bouquetApi
+      .flowers()
+      .then((rows) => setCatalogue(rows))
+      .catch(() => setCatalogue([]));
     fetchSavedBouquets();
   }, []);
 
@@ -217,7 +225,7 @@ const BouquetBuilder = () => {
     try {
       const payload = {
         name: `${c.bouquetName} (${selectedFlowers.map(f => f.label[lang]).join(lang === 'ar' ? '، ' : ', ')})`,
-        flower_types: selectedFlowers.map(f => f.name),
+        flower_types: selectedFlowers.map(f => f.id),
         colors: selectedColors,
         total_quantity: quantity,
         notes: notes,
@@ -252,6 +260,15 @@ const BouquetBuilder = () => {
     }
   };
 
+  const ICONS = { rose: '🌹', lily: '🌺', tulip: '🌷', sunflower: '🌻', orchid: '🌸', daisy: '🌼' };
+  const flowers = (catalogue.length ? catalogue : FLOWER_TYPES).map((row) => ({
+    id: row.id,
+    name: row.name_en || row.name,
+    label: row.name_en ? { en: row.name_en, ar: row.name_ar } : row.label,
+    price: row.price,
+    icon: ICONS[row.id] || row.icon || '🌸',
+  }));
+
   const [estimate, setEstimate] = useState(0);
   useEffect(() => {
     let alive = true;
@@ -262,7 +279,11 @@ const BouquetBuilder = () => {
     }
     bouquetApi
       .quote(types, quantity)
-      .then((r) => alive && setEstimate(Number(r.total)))
+      .then((r) => {
+        if (!alive) return;
+        setEstimate(Number(r.total));
+        setQuoteLines(r.lines || []);
+      })
       .catch(() => {});
     return () => {
       alive = false;
@@ -292,7 +313,7 @@ const BouquetBuilder = () => {
             </div>
             
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 md:gap-6">
-              {FLOWER_TYPES.map((flower) => {
+              {flowers.map((flower) => {
                 const isSelected = selectedFlowers.find(f => f.id === flower.id);
                 return (
                   <button
@@ -455,6 +476,23 @@ const BouquetBuilder = () => {
             
             <h2 className="text-3xl font-display font-bold text-ink mb-6">{c.creation}</h2>
             
+            {quoteLines.length > 0 && (
+              <ul className="mb-6 space-y-1 border-t border-line pt-4 text-xs text-muted">
+                {quoteLines.map((line) => {
+                  const species = flowers.find((f) => f.id === line.flower_type);
+                  return (
+                    <li key={line.flower_type} className="flex items-center justify-between gap-3">
+                      <span>
+                        {line.quantity} × {species ? species.label[lang] : line.flower_type}
+                        <span className="text-[10px]"> ({formatPrice(line.unit_price)} {c.perStem})</span>
+                      </span>
+                      <span className="font-semibold text-ink">{formatPrice(line.line_total)}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+
             <div className="mb-10">
               <div className="pt-8 border-t border-line flex justify-between items-end">
                 <div>
