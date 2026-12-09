@@ -4,6 +4,7 @@ import { Plus, Star } from 'lucide-react';
 import { useLang } from '../../context/LangContext';
 import { formatPrice } from '../../utils/formatCurrency';
 import ProductIllustration from './ProductIllustration';
+import SafeImage, { staticProductUrl } from '../common/SafeImage';
 
 const ProductCard = ({ product, onAddToCart }) => {
   const { t, tCount, lang } = useLang();
@@ -45,7 +46,13 @@ const ProductCard = ({ product, onAddToCart }) => {
         <div className="aspect-[4/3] overflow-hidden border-b border-line bg-surface-2">
           {product.image_url ? (
             <>
-              <img src={product.image_url} alt={title} loading="lazy" className="h-full w-full object-cover" />
+              <SafeImage
+                src={product.image_url}
+                fallbackSrc={staticProductUrl(product.id)}
+                alt={title}
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
               {isPlant && (
                 <span className="absolute bottom-2 start-2 rounded-[2px] bg-page/90 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.06em] text-muted">
                   {t('photo_species_tag')}

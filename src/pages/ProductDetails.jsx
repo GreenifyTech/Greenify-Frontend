@@ -152,7 +152,7 @@ const ProductDetails = () => {
         <div>
           <div className="overflow-hidden rounded-[6px] border border-line bg-surface-2">
             {product.image_url ? (
-              <img src={product.image_url} alt={title} className="aspect-[4/3] w-full object-cover" />
+              <SafeImage src={product.image_url} fallbackSrc={staticProductUrl(product.id)} alt={title} className="aspect-[4/3] w-full object-cover" />
             ) : (
               <div className="flex aspect-[4/3] w-full items-center justify-center p-6">
                 <ProductIllustration slug={product.slug} className="h-full w-full text-ink/80" />

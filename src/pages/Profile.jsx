@@ -181,7 +181,7 @@ const Profile = () => {
           <div className="relative">
             <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden bg-surface-2 flex items-center justify-center text-primary text-3xl md:text-4xl font-bold border-4 border-white shadow-xl">
               {profile.profile_image ? (
-                <img src={profile.profile_image} alt={profile.full_name} className="w-full h-full object-cover" />
+                <SafeImage src={profile.profile_image} alt={profile.full_name} className="w-full h-full object-cover" />
               ) : (
                 initials
               )}
