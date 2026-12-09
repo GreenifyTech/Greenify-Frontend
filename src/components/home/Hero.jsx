@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { useLang } from '../../context/LangContext';
@@ -6,49 +6,39 @@ import './Hero.css';
 
 // Two photographs already in the repo, used as they are.
 const PHOTOS = ['/images/products/monstera.webp', '/images/products/areca-palm.webp'];
+const HOLD_MS = 4500;
 
 const Hero = () => {
   const { t, lang } = useLang();
   const heroRef = useRef(null);
-  const stripRef = useRef(null);
   const signRef = useRef(null);
+  const [active, setActive] = useState(0);
+  const [rotating, setRotating] = useState(false);
 
-  // One measurement pass: each panel takes the hero's real width, and the sign
-  // is sized so its ink fills the text column. Both run again on resize, so a
-  // wider hero moves the strip exactly one panel.
+  // The sign is sized so its ink fills the text column, whatever the word is.
   useEffect(() => {
     const hero = heroRef.current;
-    const strip = stripRef.current;
     const sign = signRef.current;
-    if (!hero || !strip || !sign) return undefined;
+    if (!hero || !sign) return undefined;
 
     let cancelled = false;
 
     const fit = async () => {
-      // Measuring before the faces load uses the fallback metrics and overshoots.
       if (document.fonts && document.fonts.ready) {
         try {
           await document.fonts.ready;
         } catch {
-          // A browser without the Font Loading API just measures what it has.
+          // No Font Loading API: measure what the browser has.
         }
       }
       if (cancelled) return;
-
       const width = hero.getBoundingClientRect().width;
-      Array.from(strip.children).forEach((panel) => {
-        panel.style.width = `${width}px`;
-        panel.style.flex = `0 0 ${width}px`;
-      });
-      strip.style.setProperty('--hero-panel', `${width}px`);
-
       const columnWidth = Math.min(480, width) - 32;
       const set = (size) => {
         sign.style.fontSize = `${size}px`;
         sign.style.lineHeight = `${size * 1.1}px`;
         return sign.getBoundingClientRect().width;
       };
-
       let lo = 20;
       let hi = 340;
       let best = 104;
@@ -62,8 +52,7 @@ const Hero = () => {
         }
       }
       set(best);
-      // Aref Ruqaa's tails drop below a 1.1em box, so the gap under the sign is
-      // measured from ink: this padding keeps the subline off the ج tail.
+      // Aref Ruqaa's tails drop below a 1.1em box; this keeps the subline off them.
       if (sign.parentNode) sign.parentNode.style.paddingBottom = `${best * 0.17}px`;
     };
 
@@ -76,7 +65,7 @@ const Hero = () => {
     };
   }, []);
 
-  // The second photograph is preloaded so the first shift never lands on a blank panel.
+  // The second photograph is preloaded so the first swap is not a blank frame.
   useEffect(() => {
     const link = document.createElement('link');
     link.rel = 'preload';
@@ -88,17 +77,62 @@ const Hero = () => {
     };
   }, []);
 
+  // Rotation runs only while the hero is on screen and the tab is visible, and
+  // it does not run at all when the visitor asked for reduced motion.
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero) return undefined;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let onScreen = true;
+    let timer = 0;
+
+    const stop = () => {
+      if (timer) window.clearInterval(timer);
+      timer = 0;
+      setRotating(false);
+    };
+    const start = () => {
+      if (timer || reduced.matches || document.hidden || !onScreen) return;
+      timer = window.setInterval(() => {
+        setActive((current) => (current + 1) % PHOTOS.length);
+      }, HOLD_MS);
+      setRotating(true);
+    };
+    const sync = () => {
+      if (reduced.matches || document.hidden || !onScreen) stop();
+      else start();
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        onScreen = entries.some((entry) => entry.isIntersecting);
+        sync();
+      },
+      { threshold: 0.15 },
+    );
+    observer.observe(hero);
+    document.addEventListener('visibilitychange', sync);
+    if (reduced.addEventListener) reduced.addEventListener('change', sync);
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+      if (reduced.removeEventListener) reduced.removeEventListener('change', sync);
+      stop();
+    };
+  }, []);
+
   const arrow = lang === 'ar' ? '\u2190' : '\u2192';
 
   return (
-    <section className="hero" ref={heroRef} aria-label={t('hero_sign')}>
-      <div className="hero__strip" ref={stripRef}>
+    <section className="hero" ref={heroRef} aria-label={t('hero_sign')} data-rotating={rotating}>
+      <div className="hero__frame">
         {PHOTOS.map((src, index) => (
-          <div className="hero__panel" key={src}>
+          <div className="hero__panel" key={src} data-active={index === active} aria-hidden={index !== active}>
             <img
               src={src}
               alt=""
-              aria-hidden="true"
               loading={index === 0 ? 'eager' : 'lazy'}
               decoding="async"
               fetchPriority={index === 0 ? 'high' : 'auto'}

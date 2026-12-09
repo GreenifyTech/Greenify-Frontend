@@ -1,29 +1,29 @@
-/* The shift hero: one photograph at a time behind fixed type.
-   Geometry, timings and colours come from the approved render. */
+/* The hero: one photograph at a time behind fixed type, swapped by a plain
+   cross-fade. The composition, the type and the button are the approved ones;
+   only the transition between photographs changed. */
 
 .hero {
   position: relative;
   width: 100%;
   height: 600px;
   overflow: hidden;
-  background: #0e6b47; /* the ground that shows if a photograph fails */
+  background: #0e6b47;
 }
 
-.hero__strip {
+.hero__frame {
   position: absolute;
-  top: 0;
-  right: 0;
-  display: flex;
-  height: 100%;
-  background: #0e6b47;
-  will-change: transform;
-  animation: heroShift 2600ms infinite;
+  inset: 0;
 }
 
 .hero__panel {
-  flex: 0 0 375px;
-  width: 375px;
-  height: 100%;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.hero__panel[data-active='true'] {
+  opacity: 1;
 }
 
 .hero__panel img {
@@ -67,8 +67,6 @@
   display: inline-block;
   font-family: 'Aref Ruqaa', 'Noto Naskh Arabic', serif;
   font-weight: 700;
-  /* Correct for the approved word before the measurement runs; the
-     measurement then fits it to the column, so another word still fills. */
   font-size: 186px;
   line-height: 1.1;
   letter-spacing: 0;
@@ -115,30 +113,6 @@
   outline-offset: 2px;
 }
 
-@keyframes heroShift {
-  0%,
-  25% {
-    transform: translate3d(0, 0, 0);
-    animation-timing-function: cubic-bezier(0.72, 0, 0.28, 1);
-  }
-  40.4% {
-    transform: translate3d(var(--hero-panel, 375px), 0, 0);
-    animation-timing-function: linear;
-  }
-  65.4% {
-    transform: translate3d(var(--hero-panel, 375px), 0, 0);
-    animation-timing-function: cubic-bezier(0.72, 0, 0.28, 1);
-  }
-  78.9% {
-    transform: translate3d(0, 0, 0);
-    animation-timing-function: linear;
-  }
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-/* The wipe starts at the sign's start edge, which is the right in Arabic. */
 @keyframes heroSignIn {
   from {
     clip-path: inset(0 100% 0 0);
@@ -171,9 +145,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__strip {
-    animation: none;
-    transform: none;
+  .hero__panel {
+    transition: none;
   }
 
   .hero__sign {
