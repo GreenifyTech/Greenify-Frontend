@@ -166,9 +166,13 @@ const FloatingDoctor = () => {
       // pill itself rather than the card it sits in.
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
         acceptNode(node) {
-          return node.nodeValue && node.nodeValue.trim()
-            ? NodeFilter.FILTER_ACCEPT
-            : NodeFilter.FILTER_REJECT;
+          // The pieces are not obstacles to themselves: the greeting's own line
+          // is a painted box, and counting it hid the bubble every time.
+          if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          if (node.parentElement && node.parentElement.closest('[data-doctor-ui]')) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          return NodeFilter.FILTER_ACCEPT;
         },
       });
       for (let node = walker.nextNode(); node; node = walker.nextNode()) {
