@@ -106,26 +106,18 @@ const FloatingDoctor = () => {
         return;
       }
       const rect = el.getBoundingClientRect();
-      const points = [
-        [rect.left + rect.width / 2, rect.top + rect.height / 2],
-        [rect.left + 12, rect.top + 12],
-        [rect.right - 12, rect.top + 12],
-        [rect.left + 12, rect.bottom - 12],
-        [rect.right - 12, rect.bottom - 12],
-      ];
-      const covered = points.some(([x, y]) =>
-        document.elementsFromPoint(x, y).some((node) => {
-          if (el.contains(node)) return false;
-          const tag = node.tagName;
-          return (
-            tag === 'BUTTON' ||
-            tag === 'A' ||
-            tag === 'INPUT' ||
-            tag === 'SELECT' ||
-            tag === 'TEXTAREA' ||
-            node.getAttribute?.('role') === 'button'
-          );
-        }),
+      // Anything the bubble would sit on top of that a customer can press, or
+      // that holds a control they are reaching for, sends it away.
+      const controls = document.querySelectorAll(
+        'a[href], button, input, select, textarea, [role="button"]',
+      );
+      const overlaps = (other) => {
+        const o = other.getBoundingClientRect();
+        if (o.width === 0 || o.height === 0) return false;
+        return !(o.right <= rect.left || o.left >= rect.right || o.bottom <= rect.top || o.top >= rect.bottom);
+      };
+      const covered = Array.from(controls).some(
+        (node) => !el.contains(node) && !node.contains(el) && overlaps(node),
       );
       setGreetingClear(!covered);
     };
