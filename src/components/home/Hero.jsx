@@ -23,6 +23,10 @@ const Hero = () => {
   const [active, setActive] = useState(0);
   const [rotating, setRotating] = useState(false);
   const [tick, setTick] = useState(0);
+  // The carousel holds still while someone is reading it: a pointer resting on
+  // it, or the keyboard inside it. It picks up again when they leave.
+  const [hovered, setHovered] = useState(false);
+  const [focusInside, setFocusInside] = useState(false);
   const touchX = useRef(null);
 
   // The sign is sized so its ink fills the text column, whatever the word is.
@@ -117,6 +121,7 @@ const Hero = () => {
 
   // Rotation runs only while the hero is on screen and the tab is visible, and
   // it does not run at all when the visitor asked for reduced motion.
+  const holding = hovered || focusInside;
   useEffect(() => {
     const hero = heroRef.current;
     if (!hero) return undefined;
@@ -131,14 +136,14 @@ const Hero = () => {
       setRotating(false);
     };
     const start = () => {
-      if (timer || reduced.matches || document.hidden || !onScreen) return;
+      if (timer || reduced.matches || document.hidden || !onScreen || holding) return;
       timer = window.setInterval(() => {
         setActive((current) => (current + 1) % SLIDES.length);
       }, HOLD_MS);
       setRotating(true);
     };
     const sync = () => {
-      if (reduced.matches || document.hidden || !onScreen) stop();
+      if (reduced.matches || document.hidden || !onScreen || holding) stop();
       else start();
     };
 
@@ -159,7 +164,7 @@ const Hero = () => {
       if (reduced.removeEventListener) reduced.removeEventListener('change', sync);
       stop();
     };
-  }, [tick]);
+  }, [tick, holding]);
 
   const go = (index) => {
     setActive((index + SLIDES.length) % SLIDES.length);
@@ -189,6 +194,16 @@ const Hero = () => {
       data-rotating={rotating}
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
+      onPointerEnter={(event) => {
+        if (event.pointerType === 'mouse' || event.pointerType === 'pen') setHovered(true);
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType === 'mouse' || event.pointerType === 'pen') setHovered(false);
+      }}
+      onFocus={() => setFocusInside(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocusInside(false);
+      }}
     >
       <div className="hero__frame">
         {SLIDES.map(({ src }, index) => (
