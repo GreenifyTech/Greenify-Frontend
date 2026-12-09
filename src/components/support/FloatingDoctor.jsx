@@ -376,9 +376,12 @@ const FloatingDoctor = () => {
           className="max-w-[85%] rounded-2xl rounded-bl-md border border-line bg-page px-3 py-2 text-[13px] leading-[1.5] [unicode-bidi:plaintext]"
         >
           {parts.plant && <p className="font-bold">{parts.plant}</p>}
+          {!parts.plant && !parts.cause && !parts.treatment && message.answer && message.answer.answer && (
+            <p className="[unicode-bidi:plaintext]">{message.answer.answer}</p>
+          )}
           {parts.cause && <p className="mt-1 text-ink-soft">{parts.cause}</p>}
           {parts.treatment && <p className="mt-1">{parts.treatment}</p>}
-          {message.answer && message.answer.confidence && (
+          {message.answer && message.answer.confidence && message.answer.source !== 'greeting' && (
             <p className="mt-1 text-[11px] uppercase tracking-wide text-ink-soft">
               {copy.confidence[message.answer.confidence] || copy.confidence.low}
             </p>

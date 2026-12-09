@@ -259,7 +259,16 @@ const AiDoctor = () => {
         </section>
       )}
 
-      {result ? (
+      {result && result.source === 'greeting' ? (
+        <section className="mt-6 flex justify-start">
+          <p
+            dir="auto"
+            className="max-w-[85%] rounded-2xl rounded-bl-md border border-line bg-surface px-4 py-3 text-sm leading-relaxed text-ink [unicode-bidi:plaintext]"
+          >
+            {result.answer}
+          </p>
+        </section>
+      ) : result ? (
         <section className="mt-6 rounded-2xl border border-line bg-surface p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-base font-bold">{t('diagnostic_report')}</h2>
