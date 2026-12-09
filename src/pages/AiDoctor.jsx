@@ -1,9 +1,10 @@
-import { useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useContext, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Loader2, Sparkles, Stethoscope } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 import { aiApi } from '../api/aiApi';
+import { AuthContext } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
 
 const confidenceTone = {
@@ -14,6 +15,8 @@ const confidenceTone = {
 
 const AiDoctor = () => {
   const { t, lang } = useLang();
+  const { user } = useContext(AuthContext);
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [symptoms, setSymptoms] = useState(() => searchParams.get('symptoms') || '');
   const [busy, setBusy] = useState(false);
@@ -32,8 +35,12 @@ const AiDoctor = () => {
     try {
       const data = await aiApi.diagnose(symptoms.trim());
       setResult(data);
-    } catch {
-      toast.error(t('doctor_busy'));
+    } catch (error) {
+      if (error && error.code === 'auth') {
+        navigate('/login?reason=doctor');
+      } else {
+        toast.error(t('doctor_busy'));
+      }
     } finally {
       setBusy(false);
     }
@@ -52,6 +59,7 @@ const AiDoctor = () => {
         <p className="mt-1 text-xs text-ink-soft">{t('doctor_free_note')}</p>
       </header>
 
+      {user ? (
       <form onSubmit={diagnose} className="mt-8 rounded-2xl border border-line bg-surface p-5">
         <label className="block">
           <span className="text-xs font-semibold text-ink-soft">{t('describe_symptoms')}</span>
@@ -91,6 +99,19 @@ const AiDoctor = () => {
           {busy ? t('doctor_thinking') : t('get_diagnosis')}
         </button>
       </form>
+      ) : (
+        <section className="mt-8 rounded-2xl border border-line bg-surface p-6 text-center">
+          <h2 className="text-base font-bold">{t('doctor_signin_title')}</h2>
+          <p className="mx-auto mt-2 max-w-md text-sm text-ink-soft">{t('doctor_signin_body')}</p>
+          <Link
+            to="/login?reason=doctor"
+            state={{ from: { pathname: '/ai-doctor' } }}
+            className="mt-4 inline-flex items-center justify-center rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-on-primary hover:opacity-90"
+          >
+            {t('doctor_signin_cta')}
+          </Link>
+        </section>
+      )}
 
       {result ? (
         <section className="mt-6 rounded-2xl border border-line bg-surface p-5">

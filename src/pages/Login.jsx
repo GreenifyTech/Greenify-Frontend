@@ -19,6 +19,7 @@ const Login = () => {
   const [shown, setShown] = useState(false);
 
   const from = location.state?.from?.pathname || '/products';
+  const reason = new URLSearchParams(location.search).get('reason');
   const update = (field) => (event) => setForm((prev) => ({ ...prev, [field]: event.target.value }));
 
   const submit = async (event) => {
@@ -53,6 +54,11 @@ const Login = () => {
         </span>
         <h1 className="mt-4 font-display text-2xl font-extrabold text-ink md:text-3xl">{t('login_title')}</h1>
         <p className="mt-1 text-sm text-ink-soft">{t('login_sub')}</p>
+        {reason === 'doctor' && (
+          <p className="mt-3 rounded-xl border border-line bg-page px-3 py-2 text-sm text-ink">
+            {t('login_doctor_reason')}
+          </p>
+        )}
 
         <form onSubmit={submit} className="mt-6 space-y-4">
           <label className="block text-sm">

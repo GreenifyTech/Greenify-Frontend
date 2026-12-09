@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useContext, useEffect, useRef, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Loader2, Send, X } from 'lucide-react';
 
 import { aiApi } from '../../api/aiApi';
+import { AuthContext } from '../../context/AuthContext';
 import { useLang } from '../../context/LangContext';
 
 const COPY = {
@@ -18,6 +19,9 @@ const COPY = {
     thinking: 'Looking at it...',
     error: 'The doctor could not answer just now. Try again in a moment.',
     again: 'Ask something else',
+    signin: 'Sign in to ask',
+    signinNote: 'The doctor answers signed-in customers, so the free questions go to real customers.',
+    ended: 'Your session ended. Sign in again to keep asking.',
     confidence: { high: 'Confident', medium: 'Fairly sure', low: 'Not sure yet' },
   },
   ar: {
@@ -32,6 +36,9 @@ const COPY = {
     thinking: 'بص على الحالة...',
     error: 'الطبيب مش قادر يجاوب دلوقتي. جرّب تاني بعد لحظة.',
     again: 'اسأل عن حاجة تانية',
+    signin: 'سجّل الدخول عشان تسأل',
+    signinNote: 'الطبيب بيجاوب العملاء المسجلين، عشان الأسئلة المجانية تفضل للعملاء الحقيقيين.',
+    ended: 'انتهت جلستك. سجّل الدخول تاني عشان تكمل.',
     confidence: { high: 'واثق', medium: 'شبه متأكد', low: 'لسه مش متأكد' },
   },
 };
@@ -55,6 +62,8 @@ const FloatingDoctor = () => {
   const { lang } = useLang();
   const copy = COPY[lang] || COPY.en;
   const location = useLocation();
+  const navigate = useNavigate();
+  const { user } = useContext(AuthContext);
   // On a phone the round button sits over the last fields of a form and eats
   // the tap. Pages that are forms do not show it below the sm breakpoint; the
   // doctor stays one tap away in the menu.
@@ -66,13 +75,19 @@ const FloatingDoctor = () => {
   const [greeting, setGreeting] = useState(false);
   const [question, setQuestion] = useState('');
   const [busy, setBusy] = useState(false);
-  const [answer, setAnswer] = useState(null);
-  const [failed, setFailed] = useState(false);
+  // The conversation, one entry per message, so each side keeps its own bubble.
+  const [messages, setMessages] = useState([]);
+  // The phone keyboard shrinks the visible page; the panel follows that height so
+  // the input row stays on screen instead of falling behind the keyboard.
+  const [viewport, setViewport] = useState(null);
+  const [phone, setPhone] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches,
+  );
   const hideOnPhone = formPage && !open ? 'max-sm:hidden ' : '';
 
   const inputRef = useRef(null);
   const buttonRef = useRef(null);
-  const panelRef = useRef(null);
+  const listRef = useRef(null);
   const greetingRef = useRef(null);
   // Whether each floating piece is clear to show: see the effect below.
   const [greetingClear, setGreetingClear] = useState(true);
@@ -201,6 +216,40 @@ const FloatingDoctor = () => {
     };
   }, [open, greeting]);
 
+  // Follow the visible viewport while the panel is open: on a phone that is the
+  // area left above the keyboard.
+  useEffect(() => {
+    if (!open) return undefined;
+    const mq = window.matchMedia('(max-width: 639px)');
+    const onPhone = () => setPhone(mq.matches);
+    if (mq.addEventListener) mq.addEventListener('change', onPhone);
+    else mq.addListener(onPhone);
+    onPhone();
+    const vp = window.visualViewport;
+    const sync = () => {
+      if (vp) setViewport({ height: vp.height, top: vp.offsetTop });
+    };
+    sync();
+    if (vp) {
+      vp.addEventListener('resize', sync);
+      vp.addEventListener('scroll', sync);
+    }
+    return () => {
+      if (mq.removeEventListener) mq.removeEventListener('change', onPhone);
+      else mq.removeListener(onPhone);
+      if (vp) {
+        vp.removeEventListener('resize', sync);
+        vp.removeEventListener('scroll', sync);
+      }
+    };
+  }, [open]);
+
+  // The newest message stays in view, including the one being written.
+  useEffect(() => {
+    const list = listRef.current;
+    if (list) list.scrollTop = list.scrollHeight;
+  }, [messages, busy, open]);
+
   const rememberGreeting = () => {
     setGreeting(false);
     try {
@@ -232,8 +281,14 @@ const FloatingDoctor = () => {
     };
   }, [open]);
 
+  // The doctor answers signed-in customers only, so a tap from a visitor goes to
+  // the sign-in screen with the reason attached.
   const openPanel = () => {
     rememberGreeting();
+    if (!user) {
+      navigate('/login?reason=doctor');
+      return;
+    }
     setOpen(true);
   };
 
@@ -241,29 +296,108 @@ const FloatingDoctor = () => {
     event.preventDefault();
     const text = question.trim();
     if (text.length < 3 || busy) return;
+    setMessages((prev) => [...prev, { id: `u-${Date.now()}`, role: 'user', text }]);
+    setQuestion('');
     setBusy(true);
-    setFailed(false);
-    setAnswer(null);
     try {
       const data = await aiApi.diagnose(text, { lang });
-      setAnswer(data);
-    } catch {
-      setFailed(true);
+      setMessages((prev) => [...prev, { id: `d-${Date.now()}`, role: 'doctor', answer: data }]);
+    } catch (error) {
+      const auth = error && error.code === 'auth';
+      setMessages((prev) => [
+        ...prev,
+        { id: `d-${Date.now()}`, role: 'doctor', failed: !auth, auth },
+      ]);
     } finally {
       setBusy(false);
     }
   };
 
-  const reset = () => {
-    setAnswer(null);
-    setFailed(false);
-    setQuestion('');
-    inputRef.current?.focus();
+  const answerOf = (answer) => ({
+    plant: lang === 'ar'
+      ? answer.possible_disease_ar || answer.possible_disease
+      : answer.possible_disease,
+    cause: lang === 'ar' ? answer.cause_ar || answer.cause : answer.cause,
+    treatment: lang === 'ar' ? answer.treatment_ar || answer.treatment : answer.treatment,
+  });
+
+  const bubble = (message) => {
+    if (message.role === 'user') {
+      return (
+        <div key={message.id} className="flex justify-end">
+          <p
+            dir="auto"
+            className="max-w-[85%] rounded-2xl rounded-br-md bg-primary px-3 py-2 text-[13px] leading-[1.5] text-on-primary [unicode-bidi:plaintext]"
+          >
+            {message.text}
+          </p>
+        </div>
+      );
+    }
+    if (message.auth) {
+      return (
+        <div key={message.id} className="flex justify-start">
+          <div className="max-w-[85%] rounded-2xl rounded-bl-md border border-line bg-page px-3 py-2 text-[13px] leading-[1.5]">
+            <p>{copy.ended}</p>
+            <Link to="/login?reason=doctor" className="mt-1 inline-block font-bold text-primary underline">
+              {copy.signin}
+            </Link>
+          </div>
+        </div>
+      );
+    }
+    if (message.failed) {
+      return (
+        <div key={message.id} className="flex justify-start">
+          <p className="max-w-[85%] rounded-2xl rounded-bl-md border border-line bg-page px-3 py-2 text-[13px] leading-[1.5] text-clay">
+            {copy.error}
+          </p>
+        </div>
+      );
+    }
+    const parts = answerOf(message.answer);
+    return (
+      <div key={message.id} className="flex justify-start">
+        <div
+          dir="auto"
+          className="max-w-[85%] rounded-2xl rounded-bl-md border border-line bg-page px-3 py-2 text-[13px] leading-[1.5] [unicode-bidi:plaintext]"
+        >
+          {parts.plant && <p className="font-bold">{parts.plant}</p>}
+          {parts.cause && <p className="mt-1 text-ink-soft">{parts.cause}</p>}
+          {parts.treatment && <p className="mt-1">{parts.treatment}</p>}
+          {message.answer && message.answer.confidence && (
+            <p className="mt-1 text-[11px] uppercase tracking-wide text-ink-soft">
+              {copy.confidence[message.answer.confidence] || copy.confidence.low}
+            </p>
+          )}
+          {message.answer && message.answer.follow_up && message.answer.follow_up.length > 0 && (
+            <div className="mt-2 flex flex-wrap gap-1">
+              {message.answer.follow_up.slice(0, 3).map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() => {
+                    setQuestion(item);
+                    inputRef.current?.focus();
+                  }}
+                  className="rounded-full border border-line px-2 py-0.5 text-[11px] text-ink-soft hover:border-primary hover:text-primary"
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    );
   };
 
-  const plant = answer ? (lang === 'ar' ? answer.possible_disease_ar || answer.possible_disease : answer.possible_disease) : '';
-  const cause = answer ? (lang === 'ar' ? answer.cause_ar || answer.cause : answer.cause) : '';
-  const treatment = answer ? (lang === 'ar' ? answer.treatment_ar || answer.treatment : answer.treatment) : '';
+  const sheet = phone
+    ? 'fixed inset-x-0 bottom-0 z-50 flex max-h-[85vh] flex-col overflow-hidden border-t-2 border-ink bg-surface text-ink shadow-2xl'
+    : 'fixed bottom-24 end-4 z-40 flex max-h-[70vh] w-[min(22rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border-2 border-ink bg-surface text-ink shadow-2xl';
+  const sheetStyle = phone && viewport
+    ? { top: viewport.top, bottom: 'auto', height: viewport.height, left: 0, right: 0 }
+    : undefined;
 
   return (
     <>
@@ -292,7 +426,7 @@ const FloatingDoctor = () => {
           ref={buttonRef}
           type="button"
           data-doctor-ui="true"
-          onClick={() => (open ? setOpen(false) : openPanel())}
+          onClick={openPanel}
           aria-label={copy.open}
           aria-expanded={open}
           aria-controls="floating-doctor-panel"
@@ -306,12 +440,13 @@ const FloatingDoctor = () => {
       {open && (
         <section
           id="floating-doctor-panel"
-          ref={panelRef}
           role="dialog"
           aria-label={copy.title}
-          className="fixed bottom-24 end-4 z-40 flex max-h-[70vh] w-[min(22rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border-2 border-ink bg-surface text-ink shadow-2xl"
+          data-doctor-ui="true"
+          style={sheetStyle}
+          className={sheet}
         >
-          <header className="flex items-center justify-between gap-3 border-b-2 border-ink bg-page px-4 py-3">
+          <header className="flex shrink-0 items-center justify-between gap-3 border-b-2 border-ink bg-page px-4 py-3">
             <span className="flex items-center gap-2">
               <Robot className="h-6 w-6 text-primary" />
               <span className="text-[15px] font-bold">{copy.title}</span>
@@ -329,34 +464,22 @@ const FloatingDoctor = () => {
             </button>
           </header>
 
-          <div className="flex-1 overflow-y-auto px-4 py-3 text-start">
-            {!answer && !busy && !failed && <p className="text-[13px] leading-[1.5] text-ink-soft">{copy.hint}</p>}
-
-            {busy && (
-              <p className="flex items-center gap-2 text-[13px] text-ink-soft">
-                <Loader2 size={14} className="animate-spin" aria-hidden="true" />
-                {copy.thinking}
-              </p>
+          <div ref={listRef} className="min-h-0 flex-1 space-y-2 overflow-y-auto overscroll-contain px-3 py-3">
+            {messages.length === 0 && !busy && (
+              <p className="text-[13px] leading-[1.5] text-ink-soft">{copy.hint}</p>
             )}
-
-            {failed && <p className="text-[13px] leading-[1.5] text-clay">{copy.error}</p>}
-
-            {answer && (
-              <div className="space-y-2">
-                <p className="text-[15px] font-bold">{plant}</p>
-                {cause && <p className="text-[13px] leading-[1.5] text-ink-soft">{cause}</p>}
-                {treatment && <p className="text-[13px] leading-[1.5]">{treatment}</p>}
-                <p className="text-[11px] uppercase tracking-wide text-ink-soft">
-                  {copy.confidence[answer.confidence] || copy.confidence.low}
+            {messages.map(bubble)}
+            {busy && (
+              <div className="flex justify-start">
+                <p className="flex max-w-[85%] items-center gap-2 rounded-2xl rounded-bl-md border border-line bg-page px-3 py-2 text-[13px] text-ink-soft">
+                  <Loader2 size={14} className="animate-spin" aria-hidden="true" />
+                  {copy.thinking}
                 </p>
-                <button type="button" onClick={reset} className="text-[13px] font-bold text-primary underline">
-                  {copy.again}
-                </button>
               </div>
             )}
           </div>
 
-          <form onSubmit={ask} className="border-t-2 border-ink bg-page px-3 py-2">
+          <form onSubmit={ask} className="shrink-0 border-t-2 border-ink bg-page px-3 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
             <div className="flex items-center gap-2">
               <input
                 ref={inputRef}
@@ -365,13 +488,14 @@ const FloatingDoctor = () => {
                 placeholder={copy.placeholder}
                 aria-label={copy.placeholder}
                 maxLength={500}
-                className="min-w-0 flex-1 rounded-xl border border-field-line bg-surface px-3 py-2 text-[13px] text-ink"
+                dir="auto"
+                className="min-w-0 flex-1 rounded-xl border border-field-line bg-surface px-3 py-2 text-[13px] text-ink [unicode-bidi:plaintext]"
               />
               <button
                 type="submit"
                 disabled={busy || question.trim().length < 3}
                 aria-label={copy.send}
-                className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-on-primary disabled:opacity-40"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-on-primary disabled:opacity-40"
               >
                 <Send size={16} aria-hidden="true" />
               </button>
