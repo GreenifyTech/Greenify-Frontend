@@ -4,6 +4,7 @@ export interface ShippingTerms {
   configured: boolean;
   fee: number | null;
   free_over: number | null;
+  rates?: { fee: number; governorates: string[] }[];
   no_free_shipping: boolean;
   days_min: number | null;
   days_max: number | null;

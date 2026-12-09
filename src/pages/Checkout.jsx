@@ -349,7 +349,6 @@ const Checkout = () => {
               {[
                 { id: 'cash_on_delivery', label: pay.cod, note: pay.codNote },
                 { id: 'card_demo', label: pay.card, note: '' },
-                { id: 'instapay_demo', label: pay.instapay, note: '' },
               ].map((option) => (
                 <label
                   key={option.id}

@@ -16,9 +16,11 @@ const COPY = {
     title: 'How delivery works',
     intro: 'What the shop charges for delivery, how long it takes and where it delivers.',
     payTitle: 'Payment',
-    pay: 'Payment is cash on delivery. The site does not take card payments.',
+    pay: 'Payment is cash on delivery. The card form on the checkout is a demonstration: nothing is charged, and no card details leave the page.',
     feeTitle: 'Delivery fee',
-    fee: (n) => `${money(n)} EGP per order, in Cairo and Giza.`,
+    feeIntro: 'Delivery is charged by governorate:',
+    feeRow: (where, n) => `${where}: ${money(n)} EGP per order.`,
+    fee: (n) => `${money(n)} EGP per order.`,
     free: (n) => `Delivery is free on orders of ${money(n)} EGP or more.`,
     noFree: 'There is no free-delivery threshold.',
     timeTitle: 'Delivery time',
@@ -38,9 +40,11 @@ const COPY = {
     title: 'كيف يعمل التوصيل',
     intro: 'ما يحسبه المتجر مقابل التوصيل، وكم يستغرق، وإلى أين يصل.',
     payTitle: 'الدفع',
-    pay: 'الدفع عند الاستلام. الموقع لا يقبل الدفع بالبطاقة.',
+    pay: 'الدفع عند الاستلام. فورم البطاقة في صفحة الطلب للعرض فقط: ما فيش أي مبلغ بيتخصم، وبيانات البطاقة ما بتخرجش من الصفحة.',
     feeTitle: 'رسوم التوصيل',
-    fee: (n) => `${money(n)} جنيهًا للطلب الواحد، في القاهرة والجيزة.`,
+    feeIntro: 'التوصيل بيتحسب حسب المحافظة:',
+    feeRow: (where, n) => `${where}: ${money(n)} جنيهًا للطلب الواحد.`,
+    fee: (n) => `${money(n)} جنيهًا للطلب الواحد.`,
     free: (n) => `التوصيل مجاني للطلبات التي تبلغ ${money(n)} جنيهًا أو أكثر.`,
     noFree: 'لا يوجد حدّ للتوصيل المجاني.',
     timeTitle: 'مدة التوصيل',
@@ -70,6 +74,8 @@ const Shipping = () => {
   }, []);
 
   const configured = terms && terms.configured;
+  // The per-governorate tiers the checkout actually charges, not one flat number.
+  const rates = (terms && terms.rates) || [];
 
   return (
     <article className="mx-auto max-w-[1200px] px-5 py-12 sm:px-6 lg:px-8">
@@ -86,7 +92,23 @@ const Shipping = () => {
           <>
             <section>
               <h2>{c.feeTitle}</h2>
-              <p>{c.fee(terms.fee)}</p>
+              {rates.length > 0 ? (
+                <>
+                  <p>{c.feeIntro}</p>
+                  <ul>
+                    {rates.map((rate) => (
+                      <li key={rate.fee}>
+                        {c.feeRow(
+                          rate.governorates.map((g) => governorateLabel(g, lang)).join(lang === 'ar' ? '، ' : ', '),
+                          rate.fee,
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : terms.fee != null ? (
+                <p>{c.fee(terms.fee)}</p>
+              ) : null}
               <p>{terms.free_over != null ? c.free(terms.free_over) : c.noFree}</p>
             </section>
             <section>
