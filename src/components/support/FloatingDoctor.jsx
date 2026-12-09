@@ -73,6 +73,9 @@ const FloatingDoctor = () => {
   const inputRef = useRef(null);
   const buttonRef = useRef(null);
   const panelRef = useRef(null);
+  const greetingRef = useRef(null);
+  // Whether the greeting bubble is currently clear to show: see the effect below.
+  const [greetingClear, setGreetingClear] = useState(true);
 
   // The robot waits, then says one line. Once dismissed it stays quiet for the
   // rest of the session.
@@ -87,6 +90,59 @@ const FloatingDoctor = () => {
     const timer = window.setTimeout(() => setGreeting(true), 3500);
     return () => window.clearTimeout(timer);
   }, []);
+
+  // The greeting is a bubble over the page, so it steps out of the way rather
+  // than covering anything: it hides while the page is scrolled (someone reading
+  // numbers is scrolling) and whenever a control sits underneath it.
+  useEffect(() => {
+    if (!greeting || open) return undefined;
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const el = greetingRef.current;
+      if (!el) return;
+      if (window.scrollY > 60) {
+        setGreetingClear(false);
+        return;
+      }
+      const rect = el.getBoundingClientRect();
+      const points = [
+        [rect.left + rect.width / 2, rect.top + rect.height / 2],
+        [rect.left + 12, rect.top + 12],
+        [rect.right - 12, rect.top + 12],
+        [rect.left + 12, rect.bottom - 12],
+        [rect.right - 12, rect.bottom - 12],
+      ];
+      const covered = points.some(([x, y]) =>
+        document.elementsFromPoint(x, y).some((node) => {
+          if (el.contains(node)) return false;
+          const tag = node.tagName;
+          return (
+            tag === 'BUTTON' ||
+            tag === 'A' ||
+            tag === 'INPUT' ||
+            tag === 'SELECT' ||
+            tag === 'TEXTAREA' ||
+            node.getAttribute?.('role') === 'button'
+          );
+        }),
+      );
+      setGreetingClear(!covered);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    check();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    const timer = window.setInterval(check, 800);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      window.clearInterval(timer);
+    };
+  }, [greeting, open]);
 
   const rememberGreeting = () => {
     setGreeting(false);
@@ -156,7 +212,11 @@ const FloatingDoctor = () => {
     <>
       {/* A greeting bubble, above the robot, that never traps a click. */}
       {greeting && !open && (
-        <div className={`${hideOnPhone}pointer-events-auto fixed bottom-24 end-4 z-40 max-w-[15rem] rounded-2xl border-2 border-ink bg-surface p-3 text-start shadow-lg sm:bottom-28`}>
+        <div
+          ref={greetingRef}
+          aria-hidden={!greetingClear}
+          className={`${hideOnPhone}fixed bottom-24 end-4 z-40 max-w-[15rem] rounded-2xl border-2 border-ink bg-surface p-3 text-start shadow-lg transition-opacity duration-200 sm:bottom-28 ${greetingClear ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'}`}
+        >
           <p className="text-[14px] leading-[1.4] text-ink">{copy.greeting}</p>
           <button
             type="button"
