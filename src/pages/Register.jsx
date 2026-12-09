@@ -59,6 +59,10 @@ const Register = () => {
         password: form.password,
         phone: form.phone.trim() || undefined,
         address,
+        // The governorate is asked for here, so it is sent here: the profile and
+        // the checkout both read it, and an address string cannot be parsed back
+        // into one reliably.
+        governorate: form.governorate || undefined,
       });
       toast.success(t('register_created'));
       await login({ email: form.email.trim(), password: form.password });

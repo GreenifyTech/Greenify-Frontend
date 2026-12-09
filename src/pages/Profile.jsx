@@ -127,9 +127,11 @@ const Profile = () => {
     setIsSaving(true);
     try {
       const payload = {
-        full_name: profile.full_name?.trim() || null,
-        phone: profile.phone?.trim() || null,
-        address: profile.address?.trim() || null,
+        // These three are NOT NULL in the database. Sending null for an empty
+        // phone field made the whole save fail with a server error.
+        full_name: profile.full_name?.trim() || '',
+        phone: profile.phone?.trim() || '',
+        address: profile.address?.trim() || '',
         city: profile.city?.trim() || null,
         governorate: profile.governorate || null,
         postal_code: profile.postal_code?.trim() || null,
