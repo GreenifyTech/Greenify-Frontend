@@ -4,9 +4,17 @@ import { Link } from 'react-router-dom';
 import { useLang } from '../../context/LangContext';
 import './Hero.css';
 
-// Two photographs already in the repo, used as they are.
-const PHOTOS = ['/images/products/monstera.webp', '/images/products/areca-palm.webp'];
+// One slide per thing the market offers: its picture, its line, where it goes.
+const SLIDES = [
+  { key: 'identity', src: '/images/hero/identity.webp', to: '/products' },
+  { key: 'doctor', src: '/images/hero/doctor.webp', to: '/ai-doctor' },
+  { key: 'plants', src: '/images/hero/plants.webp', to: '/products?category=1' },
+  { key: 'seeds', src: '/images/hero/seeds.webp', to: '/products?category=2' },
+  { key: 'tools', src: '/images/hero/tools.webp', to: '/products?category=4' },
+];
+const PHOTOS = SLIDES.map((slide) => slide.src);
 const HOLD_MS = 4500;
+const SWIPE_PX = 40;
 
 const Hero = () => {
   const { t, lang } = useLang();
@@ -14,6 +22,8 @@ const Hero = () => {
   const signRef = useRef(null);
   const [active, setActive] = useState(0);
   const [rotating, setRotating] = useState(false);
+  const [tick, setTick] = useState(0);
+  const touchX = useRef(null);
 
   // The sign is sized so its ink fills the text column, whatever the word is.
   useEffect(() => {
@@ -96,6 +106,10 @@ const Hero = () => {
     link.as = 'image';
     link.href = PHOTOS[1];
     document.head.appendChild(link);
+    PHOTOS.slice(2).forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
     return () => {
       if (link.parentNode) link.parentNode.removeChild(link);
     };
@@ -119,7 +133,7 @@ const Hero = () => {
     const start = () => {
       if (timer || reduced.matches || document.hidden || !onScreen) return;
       timer = window.setInterval(() => {
-        setActive((current) => (current + 1) % PHOTOS.length);
+        setActive((current) => (current + 1) % SLIDES.length);
       }, HOLD_MS);
       setRotating(true);
     };
@@ -145,19 +159,44 @@ const Hero = () => {
       if (reduced.removeEventListener) reduced.removeEventListener('change', sync);
       stop();
     };
-  }, []);
+  }, [tick]);
+
+  const go = (index) => {
+    setActive((index + SLIDES.length) % SLIDES.length);
+    setTick((n) => n + 1); // a manual move restarts the hold
+  };
+  const onTouchStart = (event) => {
+    touchX.current = event.touches[0].clientX;
+  };
+  const onTouchEnd = (event) => {
+    if (touchX.current === null) return;
+    const dx = event.changedTouches[0].clientX - touchX.current;
+    touchX.current = null;
+    if (Math.abs(dx) < SWIPE_PX) return;
+    // Swiping towards the reading direction's end moves forward.
+    const forward = lang === 'ar' ? dx > 0 : dx < 0;
+    go(active + (forward ? 1 : -1));
+  };
 
   const arrow = lang === 'ar' ? '\u2190' : '\u2192';
 
   return (
-    <section className="hero" ref={heroRef} aria-label={t('hero_sign')} data-rotating={rotating}>
+    <section
+      className="hero"
+      ref={heroRef}
+      aria-label={t('hero_sign')}
+      aria-roledescription="carousel"
+      data-rotating={rotating}
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
+    >
       <div className="hero__frame">
-        {PHOTOS.map((src, index) => (
+        {SLIDES.map(({ src }, index) => (
           <div className="hero__panel" key={src} data-active={index === active} aria-hidden={index !== active}>
             <img
               src={src}
               alt=""
-              loading={index === 0 ? 'eager' : 'lazy'}
+              loading="eager"
               decoding="async"
               fetchPriority={index === 0 ? 'high' : 'auto'}
             />
@@ -169,15 +208,30 @@ const Hero = () => {
         <h1 className="hero__signwrap">
           <span className="hero__sign" ref={signRef}>{t('hero_sign')}</span>
         </h1>
-        <p className="hero__sub">
-          {t('hero_line_1')}
-          <br />
-          {t('hero_line_2')}
-        </p>
-        <Link to="/products" className="hero__btn">
-          <span>{t('hero_cta')}</span>
+        <p className="hero__sub" aria-live="off">{t(`hero_slide_${SLIDES[active].key}`)}</p>
+        <Link to={SLIDES[active].to} className="hero__btn">
+          <span>{t(`hero_cta_${SLIDES[active].key}`)}</span>
           <span aria-hidden="true">{arrow}</span>
         </Link>
+      </div>
+      <button type="button" className="hero__nav hero__nav--prev" aria-label={t('hero_prev')} onClick={() => go(active - 1)}>
+        <span aria-hidden="true">{lang === 'ar' ? '\u203A' : '\u2039'}</span>
+      </button>
+      <button type="button" className="hero__nav hero__nav--next" aria-label={t('hero_next')} onClick={() => go(active + 1)}>
+        <span aria-hidden="true">{lang === 'ar' ? '\u2039' : '\u203A'}</span>
+      </button>
+      <div className="hero__dots" role="group" aria-label={t('hero_slides')}>
+        {SLIDES.map((slide, index) => (
+          <button
+            key={slide.key}
+            type="button"
+            className="hero__dot"
+            data-active={index === active}
+            aria-label={t(`hero_cta_${slide.key}`)}
+            aria-current={index === active}
+            onClick={() => go(index)}
+          />
+        ))}
       </div>
     </section>
   );

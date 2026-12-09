@@ -53,7 +53,7 @@
   left: 0;
   bottom: 0;
   max-width: 480px;
-  padding: 0 16px 24px;
+  padding: 0 16px 60px;
   color: #f4f5ef;
 }
 
@@ -156,13 +156,14 @@
   }
 
   .hero__text {
-    padding: 0 16px 20px;
+    padding: 0 16px 56px;
   }
 
   .hero__sub {
     margin-top: 12px;
     font-size: 18px;
     line-height: 30px;
+    min-height: 90px; /* three lines, so the word does not jump between slides */
   }
 
   .hero__btn {
@@ -186,4 +187,56 @@
     animation: none;
     opacity: 1;
   }
+}
+
+.hero__dots {
+  position: absolute;
+  bottom: 14px;
+  inset-inline: 0;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  z-index: 3;
+}
+.hero__dot {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  position: relative;
+  cursor: pointer;
+}
+.hero__dot::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  transition: background 200ms, inset 200ms;
+}
+.hero__dot[data-active='true']::after {
+  background: #fff;
+  inset: 7px;
+}
+.hero__nav {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(0, 0, 0, 0.3);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  display: none;
+}
+.hero__nav--prev { inset-inline-start: 16px; }
+.hero__nav--next { inset-inline-end: 16px; }
+@media (hover: hover) and (min-width: 768px) {
+  .hero__nav { display: block; }
 }
