@@ -74,8 +74,9 @@ const FloatingDoctor = () => {
   const buttonRef = useRef(null);
   const panelRef = useRef(null);
   const greetingRef = useRef(null);
-  // Whether the greeting bubble is currently clear to show: see the effect below.
+  // Whether each floating piece is clear to show: see the effect below.
   const [greetingClear, setGreetingClear] = useState(true);
+  const [buttonClear, setButtonClear] = useState(true);
 
   // The robot waits, then says one line. Once dismissed it stays quiet for the
   // rest of the session.
@@ -91,35 +92,37 @@ const FloatingDoctor = () => {
     return () => window.clearTimeout(timer);
   }, []);
 
-  // The greeting is a bubble over the page, so it steps out of the way rather
-  // than covering anything: it hides while the page is scrolled (someone reading
-  // numbers is scrolling) and whenever a control sits underneath it.
+  // Neither floating piece may sit on a control. Every check compares each one's
+  // box against every link, button and field on the screen, with a margin, and
+  // hides the piece when the boxes meet. The greeting also steps away while the
+  // page is scrolled, so it cannot cover the numbers someone is reading.
   useEffect(() => {
-    if (!greeting || open) return undefined;
+    if (open) return undefined;
+    const MARGIN = 8;
+    const meets = (a, b) =>
+      !(
+        a.right + MARGIN <= b.left ||
+        a.left - MARGIN >= b.right ||
+        a.bottom + MARGIN <= b.top ||
+        a.top - MARGIN >= b.bottom
+      );
     let frame = 0;
     const check = () => {
       frame = 0;
-      const el = greetingRef.current;
-      if (!el) return;
-      if (window.scrollY > 60) {
-        setGreetingClear(false);
-        return;
-      }
-      const rect = el.getBoundingClientRect();
-      // Anything the bubble would sit on top of that a customer can press, or
-      // that holds a control they are reaching for, sends it away.
-      const controls = document.querySelectorAll(
-        'a[href], button, input, select, textarea, [role="button"]',
-      );
-      const overlaps = (other) => {
-        const o = other.getBoundingClientRect();
-        if (o.width === 0 || o.height === 0) return false;
-        return !(o.right <= rect.left || o.left >= rect.right || o.bottom <= rect.top || o.top >= rect.bottom);
+      const rects = Array.from(
+        document.querySelectorAll('a[href], button, input, select, textarea, [role="button"]'),
+      )
+        .filter((node) => !node.closest('[data-doctor-ui]'))
+        .map((node) => node.getBoundingClientRect())
+        .filter((rect) => rect.width > 0 && rect.height > 0);
+      const blocked = (el) => {
+        if (!el) return false;
+        const rect = el.getBoundingClientRect();
+        if (!rect.width || !rect.height) return false;
+        return rects.some((other) => meets(rect, other));
       };
-      const covered = Array.from(controls).some(
-        (node) => !el.contains(node) && !node.contains(el) && overlaps(node),
-      );
-      setGreetingClear(!covered);
+      setButtonClear(!blocked(buttonRef.current));
+      setGreetingClear(window.scrollY <= 60 && !blocked(greetingRef.current));
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(check);
@@ -127,14 +130,14 @@ const FloatingDoctor = () => {
     check();
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
-    const timer = window.setInterval(check, 800);
+    const timer = window.setInterval(check, 700);
     return () => {
       if (frame) cancelAnimationFrame(frame);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
       window.clearInterval(timer);
     };
-  }, [greeting, open]);
+  }, [open, greeting]);
 
   const rememberGreeting = () => {
     setGreeting(false);
@@ -206,6 +209,7 @@ const FloatingDoctor = () => {
       {greeting && !open && (
         <div
           ref={greetingRef}
+          data-doctor-ui="true"
           aria-hidden={!greetingClear}
           className={`${hideOnPhone}fixed bottom-24 end-4 z-40 max-w-[15rem] rounded-2xl border-2 border-ink bg-surface p-3 text-start shadow-lg transition-opacity duration-200 sm:bottom-28 ${greetingClear ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'}`}
         >
@@ -221,17 +225,21 @@ const FloatingDoctor = () => {
         </div>
       )}
 
-      <button
-        ref={buttonRef}
-        type="button"
-        onClick={() => (open ? setOpen(false) : openPanel())}
-        aria-label={copy.open}
-        aria-expanded={open}
-        aria-controls="floating-doctor-panel"
-        className={`${hideOnPhone}fixed bottom-4 end-4 z-40 flex h-14 w-14 items-center justify-center rounded-full border-2 border-ink bg-primary text-on-primary shadow-lg transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink`}
-      >
-        <Robot className="h-8 w-8" />
-      </button>
+      {!open && (
+        <button
+          ref={buttonRef}
+          type="button"
+          data-doctor-ui="true"
+          onClick={() => (open ? setOpen(false) : openPanel())}
+          aria-label={copy.open}
+          aria-expanded={open}
+          aria-controls="floating-doctor-panel"
+          aria-hidden={!buttonClear}
+          className={`${hideOnPhone}fixed bottom-4 end-4 z-40 flex h-14 w-14 items-center justify-center rounded-full border-2 border-ink bg-primary text-on-primary shadow-lg transition-opacity duration-200 hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${buttonClear ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+        >
+          <Robot className="h-8 w-8" />
+        </button>
+      )}
 
       {open && (
         <section
