@@ -142,13 +142,13 @@ const Home = () => {
               <div className="grid grid-cols-2 gap-4">
                 <div className="col-span-2 flex items-center justify-between rounded-2xl bg-surface p-4">
                   <div>
-                    <p className="font-display text-2xl font-extrabold text-ink">{totalProducts}</p>
+                    <p className="font-display text-2xl font-extrabold text-ink">{loading ? '\u2014' : totalProducts}</p>
                     <p className="text-xs text-ink-soft">{t('stat_plants')}</p>
                   </div>
                   <Sprout size={36} className="text-sprout" aria-hidden="true" />
                 </div>
                 <div className="rounded-2xl bg-surface p-4">
-                  <p className="font-display text-2xl font-extrabold text-ink">{sellerCount}</p>
+                  <p className="font-display text-2xl font-extrabold text-ink">{loading ? '\u2014' : sellerCount}</p>
                   <p className="text-xs text-ink-soft">{t('stat_sellers')}</p>
                 </div>
                 <div className="rounded-2xl bg-surface p-4">
