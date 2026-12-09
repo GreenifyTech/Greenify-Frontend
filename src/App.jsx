@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react';
 import ErrorBoundary from './components/common/ErrorBoundary';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 
 import { AuthProvider } from './context/AuthContext';
@@ -38,6 +38,7 @@ const Privacy = lazy(() => import('./pages/Privacy'));
 const Support = lazy(() => import('./pages/Support'));
 const Faq = lazy(() => import('./pages/Faq'));
 const Shipping = lazy(() => import('./pages/Shipping'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 const SupportTicket = lazy(() => import('./pages/SupportTicket'));
 
 // Admin Pages
@@ -116,6 +117,8 @@ function App() {
  <Route path="forgot-password" element={<ForgotPassword />} />
  <Route path="plant-tips" element={<PlantTips />} />
  <Route path="plant-medicines" element={<PlantMedicines />} />
+          {/* The name this page had in an older link. */}
+          <Route path="medicine-cabinet" element={<Navigate to="/plant-medicines" replace />} />
  <Route path="support" element={<Support />} />
  <Route path="faq" element={<Faq />} />
  <Route path="shipping" element={<Shipping />} />

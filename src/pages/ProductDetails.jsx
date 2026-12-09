@@ -47,7 +47,7 @@ const ProductDetails = () => {
       } catch (err) {
         if (!active) return;
         console.error('Failed to fetch product', err);
-        setError(true);
+        setError(err?.response?.status || 0);
       } finally {
         if (active) setLoading(false);
       }
@@ -115,8 +115,12 @@ const ProductDetails = () => {
         <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-clay-soft text-clay">
           <Sprout size={26} aria-hidden="true" />
         </span>
-        <h1 className="mt-4 text-2xl font-extrabold">{t('oops')}</h1>
-        <p className="mt-2 text-sm text-ink-soft">{t('no_results_body')}</p>
+        <h1 className="mt-4 text-2xl font-extrabold">
+          {error === 404 ? t('product_missing_title') : t('product_load_error_title')}
+        </h1>
+        <p className="mt-2 text-sm text-ink-soft">
+          {error === 404 ? t('product_missing_body') : t('product_load_error_body')}
+        </p>
         <Link to="/products" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-on-primary">
           <ArrowLeft size={16} className="rtl:rotate-180" aria-hidden="true" /> {t('back_to_catalog')}
         </Link>
