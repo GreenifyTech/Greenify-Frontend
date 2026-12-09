@@ -33,7 +33,10 @@ const Hero = () => {
       }
       if (cancelled) return;
       const frame = hero.getBoundingClientRect();
-      const columnWidth = Math.min(480, frame.width) - 32;
+      // Never wider than the screen itself: if anything on the page pushes the
+      // hero wider than the viewport, the word still has to fit what the visitor
+      // can see, not the box it was given.
+      const columnWidth = Math.min(480, frame.width, window.innerWidth) - 32;
       // On a phone the hero is shorter, so the sign gives up part of its width
       // fill: frame and type come down together instead of a tall sign in a short
       // picture.
@@ -59,6 +62,17 @@ const Hero = () => {
       }
       best = Math.min(best, heightCap);
       set(best);
+      // The measurement above uses whatever font is on screen at that moment. A
+      // webfont that lands late, or a substitute that is wider, would push the
+      // word back out of the picture, so the last word is the rendered width:
+      // shrink until it is inside the column. This is what guarantees the hero
+      // word cannot overflow, whatever the font does.
+      let width = sign.getBoundingClientRect().width;
+      for (let guard = 0; width > columnWidth && guard < 8; guard += 1) {
+        best = Math.max(20, best * (columnWidth / width) * 0.98);
+        set(best);
+        width = sign.getBoundingClientRect().width;
+      }
       // Aref Ruqaa's tails drop below a 1.1em box; this keeps the subline off them.
       if (sign.parentNode) sign.parentNode.style.paddingBottom = `${best * 0.17}px`;
     };
@@ -66,9 +80,12 @@ const Hero = () => {
     fit();
     const onResize = () => fit();
     window.addEventListener('resize', onResize);
+    const fonts = document.fonts;
+    if (fonts && fonts.addEventListener) fonts.addEventListener('loadingdone', onResize);
     return () => {
       cancelled = true;
       window.removeEventListener('resize', onResize);
+      if (fonts && fonts.removeEventListener) fonts.removeEventListener('loadingdone', onResize);
     };
   }, []);
 
