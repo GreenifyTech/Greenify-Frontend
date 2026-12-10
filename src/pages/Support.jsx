@@ -153,13 +153,13 @@ export default function Support() {
         </div>
 
         {/* CONTACT SECTION */}
-        <div className="bg-surface rounded-2xl p-8 md:p-10 border border-line shadow-sm">
+        <div className="bg-surface rounded-2xl p-5 sm:p-8 md:p-10 border border-line shadow-sm">
           <h4 className="text-xl font-bold text-ink mb-2 flex items-center gap-3">
             <Mail className="text-primary" size={24} />{t('pg_need_help')}</h4>
           <p className="text-ink-soft font-medium mb-6">{t('pg_need_help_sub')}</p>
-          <ul className="grid gap-3 md:grid-cols-2">
-            <li>
-              <a href="mailto:greenify.eg@gmail.com" className="flex items-center gap-4 rounded-2xl border border-line p-4 text-start transition-colors hover:border-primary">
+          <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <li className="min-w-0">
+              <a href="mailto:greenify.eg@gmail.com" className="flex min-w-0 items-center gap-3 rounded-2xl border border-line p-3 text-start sm:gap-4 sm:p-4 transition-colors hover:border-primary">
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-primary text-white"><Mail size={20} aria-hidden="true" /></span>
                 <span className="min-w-0">
                   <span className="block text-sm text-ink-soft">{lang === 'ar' ? 'البريد الإلكتروني' : 'Email'}</span>
@@ -167,8 +167,8 @@ export default function Support() {
                 </span>
               </a>
             </li>
-            <li>
-              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-2xl border border-line p-4 text-start transition-colors hover:border-primary">
+            <li className="min-w-0">
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="flex min-w-0 items-center gap-3 rounded-2xl border border-line p-3 text-start sm:gap-4 sm:p-4 transition-colors hover:border-primary">
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-primary text-white"><InstagramMark size={20} /></span>
                 <span className="min-w-0">
                   <span className="block text-sm text-ink-soft">{lang === 'ar' ? 'إنستجرام' : 'Instagram'}</span>
