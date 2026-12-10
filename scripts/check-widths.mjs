@@ -33,12 +33,10 @@ const ROUTES = [
   ['/', 'home'],
   ['/products', 'shop'],
   ['/products/1', 'product'],
-  ['/cart', 'cart'],
-  ['/checkout', 'checkout'],
+
   ['/ai-doctor', 'doctor'],
   ['/plant-tips', 'care tips'],
   ['/plant-medicines', 'medicine cabinet'],
-  ['/bouquets', 'bouquets'],
   ['/support', 'support'],
   ['/login', 'sign in'],
   ['/register', 'register'],
@@ -50,6 +48,9 @@ const ROUTES = [
 // Screens behind a sign-in. Each carries the role whose session it needs; a run
 // without that session skips them and says so rather than pretending they fit.
 const STAFF_ROUTES = [
+  ['/cart', 'cart', 'buyer'],
+  ['/checkout', 'checkout', 'buyer'],
+  ['/bouquets', 'bouquets', 'buyer'],
   ['/profile', 'profile', 'buyer'],
   ['/orders', 'my orders', 'buyer'],
   ['/bouquets', 'bouquets', 'buyer'],
@@ -84,6 +85,9 @@ const ROUTE_TARGET = {
   '/about': 'main h1',
   '/shipping': 'main h1',
   '/faq': 'main h1',
+  '/cart': 'main h1',
+  '/checkout': 'main h1',
+  '/bouquets': 'h1',
   '/profile': 'h1',
   '/orders': 'h1',
   '/bouquets': 'h1',
