@@ -120,7 +120,7 @@ const newCheckoutKey = () => (
 );
 
 const Checkout = () => {
-  const { cartItems, cart, clearCart } = useContext(CartContext);
+  const { cartItems, cart, clearCart, settled } = useContext(CartContext);
   const { user } = useContext(AuthContext);
   const { t, lang } = useLang();
   const pay = PAY[lang === 'ar' ? 'ar' : 'en'];
@@ -177,9 +177,13 @@ const Checkout = () => {
     notes: '',
   });
 
+  // Only a cart that has answered and come back empty sends the shopper away.
+  // On a direct load the first render has no items yet, and the answer arrives
+  // a moment later; bouncing on that first render is what used to empty the
+  // checkout page back to the cart every time.
   useEffect(() => {
-    if (!placed && cartItems.length === 0) navigate('/cart');
-  }, [cartItems, placed, navigate]);
+    if (!placed && settled && cartItems.length === 0) navigate('/cart', { replace: true });
+  }, [cartItems, placed, settled, navigate]);
 
   // Reaching checkout with something in the cart is the step before the order.
   useEffect(() => {
@@ -262,6 +266,16 @@ const Checkout = () => {
             {t('continue_shopping')}
           </Link>
         </div>
+      </div>
+    );
+  }
+
+  // The cart has not answered yet: this page cannot yet know whether there is
+  // anything to pay for, so it waits rather than showing an empty order.
+  if (!settled) {
+    return (
+      <div className="flex min-h-[60vh] items-center justify-center">
+        <Loader2 size={32} className="animate-spin text-primary" />
       </div>
     );
   }

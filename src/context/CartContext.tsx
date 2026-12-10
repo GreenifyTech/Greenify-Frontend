@@ -9,6 +9,10 @@ interface CartContextValue {
   cartItems: Cart['items'];
   cart: Cart;
   loading: boolean;
+  // True once the cart query has answered for the current account. A page that
+  // needs to know whether the cart is empty waits for this instead of reading
+  // the first render, which is empty for a moment even when items are coming.
+  settled: boolean;
   addItem: (productId: number, quantity?: number) => Promise<void>;
   updateQuantity: (itemId: number, quantity: number) => Promise<void>;
   removeItem: (itemId: number) => Promise<void>;
@@ -26,10 +30,12 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   const user = auth?.user ?? null;
   const [cart, setCart] = useState<Cart>(EMPTY_CART);
   const [loading, setLoading] = useState(false);
+  const [settled, setSettled] = useState(false);
 
   const fetchCart = async () => {
     if (!user) {
       setCart(EMPTY_CART);
+      setSettled(true);
       return;
     }
     try {
@@ -45,10 +51,12 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
       setCart(EMPTY_CART);
     } finally {
       setLoading(false);
+      setSettled(true);
     }
   };
 
   useEffect(() => {
+    setSettled(false);
     fetchCart();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
@@ -110,6 +118,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
       cartItems: cart.items,
       cart,
       loading,
+      settled,
       addItem,
       updateQuantity,
       removeItem,
