@@ -25,3 +25,5 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+# local build/preview helpers, not part of the app
+tools/

@@ -1,0 +1,39 @@
+name: Width check
+
+# Runs before anything is considered shippable: every public screen is rendered
+# at 1280, 1024, 768, 440, 390, 360 and 320 and the job fails if a screen
+# overflows sideways or a header, hero, sort band or product card is clipped.
+#
+# It is also the fastest way to see what a change did to a layout without
+# opening a browser.
+
+on:
+  push:
+    branches: [greenify-v5]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  widths:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          VITE_API_URL: /api
+
+      - name: Every screen at every width
+        run: node scripts/check-widths.mjs
+        env:
+          CHROME_BIN: google-chrome
+          WIDTH_CHECK_CONCURRENCY: '6'
