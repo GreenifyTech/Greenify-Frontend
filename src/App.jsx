@@ -34,6 +34,7 @@ const PlantTips = lazy(() => import('./pages/PlantTips'));
 const PlantMedicines = lazy(() => import('./pages/PlantMedicines'));
 const ProductDetails = lazy(() => import('./pages/ProductDetails'));
 const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
+const ResetPassword = lazy(() => import('./pages/ResetPassword'));
 const Security = lazy(() => import('./pages/Security'));
 const Terms = lazy(() => import('./pages/Terms'));
 const Privacy = lazy(() => import('./pages/Privacy'));
@@ -120,6 +121,8 @@ function App() {
  <Route path="login" element={<Login />} />
  <Route path="register" element={<Register />} />
  <Route path="forgot-password" element={<ForgotPassword />} />
+            {/* The link a reset email points at: the address and the code ride in the query string, so the customer only chooses a password. */}
+            <Route path="reset-password" element={<ResetPassword />} />
  <Route path="plant-tips" element={<PlantTips />} />
  <Route path="plant-medicines" element={<PlantMedicines />} />
           {/* The name this page had in an older link. */}
