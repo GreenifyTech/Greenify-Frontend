@@ -1,8 +1,8 @@
 import { useLang } from '../context/LangContext';
 import { GraduationCap, Users, Mail } from 'lucide-react';
 
+import { INSTAGRAM_URL, InstagramMark } from '../components/common/InstagramLink';
 import TicketPanel from '../components/support/TicketPanel';
-import InstagramLink from '../components/common/InstagramLink';
 
 const team = [
   { 
@@ -153,18 +153,30 @@ export default function Support() {
         </div>
 
         {/* CONTACT SECTION */}
-        <div className="bg-surface rounded-2xl p-10 border border-line shadow-sm flex flex-col md:flex-row items-center justify-between gap-8">
-          <div>
-            <h4 className="text-xl font-bold text-ink mb-2 flex items-center gap-3">
-              <Mail className="text-primary" size={24} />{t('pg_need_help')}</h4>
-            <p className="text-ink-soft font-medium">{t('pg_need_help_sub')}</p>
-          </div>
-          <div className="flex flex-col items-center gap-3 sm:flex-row">
-            <a href="mailto:greenify.eg@gmail.com" className="bg-primary text-white px-8 py-4 rounded-2xl font-bold shadow-lg shadow-emerald-200 hover:bg-primary transition-all active:scale-95 cursor-pointer">
-              greenify.eg@gmail.com
-            </a>
-            <InstagramLink lang={lang} />
-          </div>
+        <div className="bg-surface rounded-2xl p-8 md:p-10 border border-line shadow-sm">
+          <h4 className="text-xl font-bold text-ink mb-2 flex items-center gap-3">
+            <Mail className="text-primary" size={24} />{t('pg_need_help')}</h4>
+          <p className="text-ink-soft font-medium mb-6">{t('pg_need_help_sub')}</p>
+          <ul className="grid gap-3 md:grid-cols-2">
+            <li>
+              <a href="mailto:greenify.eg@gmail.com" className="flex items-center gap-4 rounded-2xl border border-line p-4 text-start transition-colors hover:border-primary">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-primary text-white"><Mail size={20} aria-hidden="true" /></span>
+                <span className="min-w-0">
+                  <span className="block text-sm text-ink-soft">{lang === 'ar' ? 'البريد الإلكتروني' : 'Email'}</span>
+                  <span className="block truncate font-bold text-ink" dir="ltr">greenify.eg@gmail.com</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-2xl border border-line p-4 text-start transition-colors hover:border-primary">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-primary text-white"><InstagramMark size={20} /></span>
+                <span className="min-w-0">
+                  <span className="block text-sm text-ink-soft">{lang === 'ar' ? 'إنستجرام' : 'Instagram'}</span>
+                  <span className="block truncate font-bold text-ink" dir="ltr">@greenify.eg</span>
+                </span>
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
     </div>
