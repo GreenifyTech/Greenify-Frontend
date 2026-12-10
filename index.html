@@ -32,6 +32,16 @@
           var lang = localStorage.getItem('lang') || 'en';
           document.documentElement.lang = lang;
           document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+          // The hero wordmark is measured against its face, so the face for this
+          // language is fetched before the hero mounts. Without this the word
+          // would have to wait for a font it needed from the first frame.
+          var signFace = document.createElement('link');
+          signFace.rel = 'preload';
+          signFace.as = 'font';
+          signFace.type = 'font/woff2';
+          signFace.crossOrigin = 'anonymous';
+          signFace.href = lang === 'ar' ? '/fonts/f1.woff2' : '/fonts/f3.woff2';
+          document.head.appendChild(signFace);
         } catch (e) {}
       })();
     </script>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { useLang } from '../../context/LangContext';
@@ -29,23 +29,22 @@ const Hero = () => {
   const [focusInside, setFocusInside] = useState(false);
   const touchX = useRef(null);
 
-  // The sign is sized so its ink fills the text column, whatever the word is.
-  useEffect(() => {
+  // The sign is sized so its ink fills the text column, whatever the word is,
+  // and it is sized before it is ever painted. The word starts hidden, the fit
+  // writes the final size, and only then is the word shown: the first frame that
+  // carries the word carries it at the size it keeps, so there is nothing to see
+  // grow and nothing to shift. A later fit (a resize, or a face that lands after
+  // the page) hides and shows inside one task, which the browser paints once, at
+  // the new size.
+  useLayoutEffect(() => {
     const hero = heroRef.current;
     const sign = signRef.current;
     if (!hero || !sign) return undefined;
 
     let cancelled = false;
+    const word = t('hero_sign');
 
-    const fit = async () => {
-      if (document.fonts && document.fonts.ready) {
-        try {
-          await document.fonts.ready;
-        } catch {
-          // No Font Loading API: measure what the browser has.
-        }
-      }
-      if (cancelled) return;
+    const measure = () => {
       const frame = hero.getBoundingClientRect();
       // Never wider than the screen itself: if anything on the page pushes the
       // hero wider than the viewport, the word still has to fit what the visitor
@@ -95,17 +94,39 @@ const Hero = () => {
       if (sign.parentNode) sign.parentNode.style.paddingBottom = `${best * 0.17}px`;
     };
 
-    fit();
+    const fit = () => {
+      if (cancelled || !sign.isConnected) return;
+      sign.dataset.fitted = 'false';
+      measure();
+      sign.dataset.fitted = 'true';
+    };
+
+    const fontSpec = '700 100px "Aref Ruqaa"';
+    const fonts = document.fonts;
+    const haveSign = () => !fonts || !fonts.check || fonts.check(fontSpec, word);
+
+    if (haveSign()) {
+      // The face is already there, so the first painted frame is the final one.
+      fit();
+    } else if (fonts && fonts.load) {
+      // Otherwise the word stays hidden and appears the moment the face lands.
+      fonts.load(fontSpec, word).then(fit).catch(fit);
+    }
+    // A face that never arrives must not leave the hero without its word.
+    const safety = setTimeout(() => {
+      if (sign.dataset.fitted !== 'true') fit();
+    }, 3000);
+
     const onResize = () => fit();
     window.addEventListener('resize', onResize);
-    const fonts = document.fonts;
     if (fonts && fonts.addEventListener) fonts.addEventListener('loadingdone', onResize);
     return () => {
       cancelled = true;
+      clearTimeout(safety);
       window.removeEventListener('resize', onResize);
       if (fonts && fonts.removeEventListener) fonts.removeEventListener('loadingdone', onResize);
     };
-  }, []);
+  }, [t, lang]);
 
   // The second photograph is preloaded so the first swap is not a blank frame.
   useEffect(() => {
@@ -225,7 +246,7 @@ const Hero = () => {
       <div className="hero__scrim" aria-hidden="true" />
       <div className="hero__text" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
         <h1 className="hero__signwrap">
-          <span className="hero__sign" ref={signRef}>{t('hero_sign')}</span>
+          <span className="hero__sign" ref={signRef} data-fitted="false">{t('hero_sign')}</span>
         </h1>
         <p className="hero__sub" aria-live="off">{t(`hero_slide_${SLIDES[active].key}`)}</p>
         <Link to={SLIDES[active].to} className="hero__btn">
