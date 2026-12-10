@@ -47,7 +47,7 @@ const COPY = {
     choose: 'Choose a photo',
     ordering: 'What you are ordering',
     nothing: 'Nothing selected yet',
-    summaryNote: 'This is exactly what the florist receives. An illustration of the arrangement is coming.',
+    summaryNote: 'This is exactly what the florist receives.',
     creation: 'Your Creation',
     total: 'Total',
     order: 'Order Masterpiece',
@@ -63,6 +63,8 @@ const COPY = {
     maxColors: 'Limit: 3 colors per palette.',
     pickFlower: 'Please select at least one flower type',
     pickColor: 'Please select at least one color',
+    needContact: 'Add a delivery address and a phone number before ordering, so the florist knows where to send it.',
+    addAddress: 'Add your address',
     savedOk: 'Bouquet saved successfully!',
     savedFail: 'Failed to save bouquet. Please try again.',
     deleted: 'Bouquet removed',
@@ -105,6 +107,8 @@ const COPY = {
     maxColors: 'الحد: 3 ألوان للوحة.',
     pickFlower: 'اختر نوع زهرة واحداً على الأقل',
     pickColor: 'اختر لوناً واحداً على الأقل',
+    needContact: 'أضف عنوان التوصيل ورقم هاتف قبل الطلب، عشان المنسّق يعرف يوصّل فين.',
+    addAddress: 'أضف عنوانك',
     savedOk: 'تم حفظ الباقة!',
     savedFail: 'تعذّر حفظ الباقة. حاول مرة أخرى.',
     deleted: 'تم حذف الباقة',
@@ -141,6 +145,7 @@ const BouquetBuilder = () => {
   const [referencePreview, setReferencePreview] = useState('');
   const [isUploadingReference, setIsUploadingReference] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [missingContact, setMissingContact] = useState(false);
   
   const [savedBouquets, setSavedBouquets] = useState([]);
   const [isLoadingBouquets, setIsLoadingBouquets] = useState(true);
@@ -221,6 +226,15 @@ const BouquetBuilder = () => {
       return;
     }
 
+    // A bouquet with a made-up address cannot be delivered, and the florist
+    // would find out after the customer thought they had ordered. The order
+    // stops here and the customer is sent to add a real one.
+    if (!user?.address || !user?.phone) {
+      setMissingContact(true);
+      toast.error(c.needContact);
+      return;
+    }
+
     setIsSubmitting(true);
     try {
       const payload = {
@@ -230,8 +244,8 @@ const BouquetBuilder = () => {
         total_quantity: quantity,
         notes: notes,
         reference_image_url: referenceUrl || undefined,
-        shipping_address: user?.address || 'Default Address',
-        phone: user?.phone || '0000000000',
+        shipping_address: user.address,
+        phone: user.phone,
         payment_method: 'cash_on_delivery'
       };
       
@@ -505,6 +519,15 @@ const BouquetBuilder = () => {
               </div>
             </div>
            
+            {(missingContact || !user?.address || !user?.phone) && (
+              <p className="mb-3 rounded-xl border border-line bg-surface-2 p-3 text-[14px] leading-[1.5] text-ink">
+                {c.needContact}{' '}
+                <Link to="/profile" className="font-semibold text-primary underline underline-offset-4">
+                  {c.addAddress}
+                </Link>
+              </p>
+            )}
+
             <button
               onClick={handleSubmit}
               disabled={isSubmitting || selectedFlowers.length === 0}
