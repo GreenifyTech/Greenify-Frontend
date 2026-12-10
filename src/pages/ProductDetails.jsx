@@ -10,6 +10,7 @@ import { AuthContext } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
 import { formatPrice } from '../utils/formatCurrency';
 import ProductIllustration from '../components/products/ProductIllustration';
+import SafeImage, { staticProductUrl } from '../components/common/SafeImage';
 import ReviewsSection from '../components/products/ReviewsSection';
 import { photoCredit } from '../content/photo-credits';
 

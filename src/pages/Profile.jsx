@@ -16,6 +16,7 @@ import { uploadImage } from '../utils/uploadImage';
 import { formatPrice } from '../utils/formatCurrency';
 import { EGYPT_GOVERNORATES, governorateLabel } from '../constants/egypt';
 import { listText } from '../utils/bouquetText';
+import SafeImage from '../components/common/SafeImage';
 
 const Profile = () => {
   const { user, setUser, logout } = useContext(AuthContext);
