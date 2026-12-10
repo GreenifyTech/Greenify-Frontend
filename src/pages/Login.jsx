@@ -9,7 +9,7 @@ import { useLang } from '../context/LangContext';
 const fieldClass = 'w-full rounded-xl border border-field-line bg-page px-3 py-2.5 text-sm text-ink focus:border-primary';
 
 const Login = () => {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const { login } = useContext(AuthContext);
   const navigate = useNavigate();
   const location = useLocation();
@@ -39,8 +39,21 @@ const Login = () => {
         navigate(from, { replace: true });
       }
     } catch (err) {
+      const status = err?.response?.status;
       const detail = err?.response?.data?.detail;
-      toast.error(typeof detail === 'string' ? detail : t('login_failed'));
+      // A blocked sign-in is not a wrong password: it says how long to wait,
+      // in the page's own language, instead of the API's English sentence.
+      if (status === 429) {
+        const wait = Number(err?.response?.headers?.['retry-after']);
+        const seconds = Number.isFinite(wait) && wait > 0 ? Math.ceil(wait) : 60;
+        toast.error(
+          lang === 'ar'
+            ? `محاولات دخول كتير. استنى ${seconds} ثانية وجرّب تاني.`
+            : `Too many sign-in attempts. Wait ${seconds} seconds and try again.`
+        );
+      } else {
+        toast.error(typeof detail === 'string' ? detail : t('login_failed'));
+      }
     } finally {
       setSubmitting(false);
     }
