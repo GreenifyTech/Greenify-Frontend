@@ -47,6 +47,26 @@ const ROUTES = [
   ['/faq', 'faq'],
 ];
 
+// Screens behind a sign-in. Each carries the role whose session it needs; a run
+// without that session skips them and says so rather than pretending they fit.
+const STAFF_ROUTES = [
+  ['/profile', 'profile', 'buyer'],
+  ['/orders', 'my orders', 'buyer'],
+  ['/bouquets', 'bouquets', 'buyer'],
+  ['/seller', 'seller hub', 'seller'],
+  ['/seller/products', 'seller products', 'seller'],
+  ['/seller/orders', 'seller orders', 'seller'],
+  ['/seller/products/new', 'new product', 'seller'],
+  ['/admin', 'admin dashboard', 'admin'],
+  ['/admin/products', 'admin products', 'admin'],
+  ['/admin/categories', 'admin categories', 'admin'],
+  ['/admin/orders', 'admin orders', 'admin'],
+  ['/admin/shipping', 'admin shipping', 'admin'],
+  ['/admin/sellers', 'admin sellers', 'admin'],
+  ['/admin/support', 'admin support', 'admin'],
+  ['/admin/knowledge', 'admin knowledge', 'admin'],
+];
+
 // The element each route must show, per route, in addition to the header.
 const ROUTE_TARGET = {
   '/': 'main h1',
@@ -64,6 +84,21 @@ const ROUTE_TARGET = {
   '/about': 'main h1',
   '/shipping': 'main h1',
   '/faq': 'main h1',
+  '/profile': 'h1',
+  '/orders': 'h1',
+  '/bouquets': 'h1',
+  '/seller': 'h1',
+  '/seller/products': 'h1',
+  '/seller/orders': 'h1',
+  '/seller/products/new': 'h1',
+  '/admin': 'main h1',
+  '/admin/products': 'main h1',
+  '/admin/categories': 'main h1',
+  '/admin/orders': 'main h1',
+  '/admin/shipping': 'main h1',
+  '/admin/sellers': 'main h1',
+  '/admin/support': 'main h1',
+  '/admin/knowledge': 'main h1',
 };
 
 const API_HOST = process.env.WIDTH_CHECK_API || 'greenify-api-50cz.onrender.com';
@@ -71,6 +106,22 @@ const DIST = process.env.WIDTH_CHECK_DIST || 'dist';
 const PORT = Number(process.env.WIDTH_CHECK_PORT || 4178);
 const CHROME = process.env.CHROME_BIN || 'google-chrome';
 const CONCURRENCY = Number(process.env.WIDTH_CHECK_CONCURRENCY || 8);
+
+// A session per role, so the screens behind a sign-in are rendered as the person
+// who sees them. Each file holds {token, user} read from the shop's own storage.
+// `--session role=path` (repeatable) or WIDTH_CHECK_SESSION_<ROLE> in the
+// environment; a role with no session is skipped and named in the output.
+const SESSIONS = {};
+for (const role of ['buyer', 'seller', 'admin']) {
+  const fromEnv = process.env[`WIDTH_CHECK_SESSION_${role.toUpperCase()}`];
+  if (fromEnv) SESSIONS[role] = fromEnv;
+}
+for (let i = 0; i < process.argv.length; i += 1) {
+  if (process.argv[i] !== '--session') continue;
+  const pair = String(process.argv[i + 1] || '');
+  const at = pair.indexOf('=');
+  if (at > 0) SESSIONS[pair.slice(0, at)] = pair.slice(at + 1);
+}
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -93,9 +144,30 @@ const arg = (name, fallback) => {
 };
 
 const widths = arg('widths', WIDTHS.join(',')).split(',').map((n) => Number(n.trim())).filter(Boolean);
-const routes = arg('routes', null)
-  ? arg('routes').split(',').map((r) => [r.trim(), r.trim()])
-  : ROUTES;
+const explicitRoutes = arg('routes', null);
+const ALL_ROUTES = [...ROUTES.map(([path, label]) => [path, label, null]), ...STAFF_ROUTES];
+const routes = explicitRoutes
+  ? explicitRoutes.split(',').map((r) => {
+    const path = r.trim();
+    const known = ALL_ROUTES.find(([p]) => p === path);
+    return [path, known ? known[1] : path, known ? known[2] : null];
+  })
+  : ALL_ROUTES;
+
+// Read the session files once, before any page is rendered.
+const sessions = {};
+const skippedRoles = new Set();
+const readSessions = async () => {
+  for (const [role, path] of Object.entries(SESSIONS)) {
+    try {
+      const raw = JSON.parse(path.trim().startsWith('{') ? path : await readFile(path, 'utf8'));
+      if (raw && raw.token && raw.user) sessions[role] = { token: raw.token, user: raw.user };
+    } catch {
+      // A session that cannot be read is the same as no session: skip and say so.
+    }
+  }
+  for (const [, , role] of routes) if (role && !sessions[role]) skippedRoles.add(role);
+};
 
 const send = (res, status, body, type = 'text/plain; charset=utf-8') => {
   res.writeHead(status, { 'Content-Type': type, 'Content-Length': Buffer.byteLength(body) });
@@ -146,17 +218,31 @@ const staticFile = async (req, res) => {
   }
 };
 
-const probe = (width, route, nonce) => `<!doctype html>
+const probe = (width, route, nonce, session) => `<!doctype html>
 <html><head><meta charset="utf-8"><title>probe ${width}</title>
 <style>html,body{margin:0;background:#fff}iframe{border:0;display:block}</style></head>
 <body>
-<iframe id="f" src="${route}${route.includes('?') ? '&' : '?'}w=${nonce}" style="width:${width}px;height:900px"></iframe>
 <script>
   const route = ${JSON.stringify(route)};
+  const session = ${JSON.stringify(session || null)};
+  // Same origin as the page under test, so the app finds its session already
+  // there when it boots. Without this the staff screens could only ever be
+  // measured as a signed-out visitor, which is not who uses them.
+  if (session) {
+    localStorage.setItem('token', session.token);
+    localStorage.setItem('user', session.user);
+  }
+  const frame = document.createElement('iframe');
+  frame.id = 'f';
+  frame.src = route + (route.includes('?') ? '&' : '?') + 'w=${nonce}';
+  frame.style.width = '${width}px';
+  frame.style.height = '900px';
+  frame.style.border = '0';
+  frame.style.display = 'block';
+  document.body.appendChild(frame);
   const routeTarget = ${JSON.stringify(ROUTE_TARGET)};
   const report = (data) => { document.body.setAttribute('data-result', JSON.stringify(data)); };
   const measure = () => {
-    const frame = document.getElementById('f');
     const doc = frame.contentDocument;
     const win = frame.contentWindow;
     const W = ${width};
@@ -165,6 +251,7 @@ const probe = (width, route, nonce) => `<!doctype html>
     const out = {
       width: W,
       route,
+      landed: (() => { try { return doc.location.pathname; } catch { return null; } })(),
       innerWidth: win.innerWidth,
       scrollWidth: de.scrollWidth,
       overflow: de.scrollWidth - W,
@@ -194,15 +281,15 @@ const probe = (width, route, nonce) => `<!doctype html>
     }
     report(out);
   };
-  document.getElementById('f').addEventListener('load', () => setTimeout(measure, 3000));
+  frame.addEventListener('load', () => setTimeout(measure, 3000));
   setTimeout(() => { if (!document.body.getAttribute('data-result')) measure(); }, 13000);
 </script>
 </body></html>`;
 
-const run = (width, route) => new Promise((resolve) => {
+const run = (width, route, role) => new Promise((resolve) => {
   const nonce = randomUUID().slice(0, 8);
   const profile = join(tmpdir(), `width-check-${nonce}`);
-  const url = `http://127.0.0.1:${PORT}/__probe_${width}_${nonce}?r=${encodeURIComponent(route)}`;
+  const url = `http://127.0.0.1:${PORT}/__probe_${width}_${nonce}?r=${encodeURIComponent(route)}&role=${role || ''}`;
   const chrome = spawn(CHROME, [
     '--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars',
     `--user-data-dir=${profile}`,
@@ -236,7 +323,8 @@ const server = createServer((req, res) => {
   const probeMatch = req.url.match(/^\/__probe_(\d+)_/);
   if (probeMatch) {
     const route = decodeURIComponent((req.url.split('r=')[1] || '/').split('&')[0]);
-    return send(res, 200, probe(Number(probeMatch[1]), route, 'probe'), MIME['.html']);
+    const role = (req.url.split('role=')[1] || '').split('&')[0];
+    return send(res, 200, probe(Number(probeMatch[1]), route, 'probe', sessions[role]), MIME['.html']);
   }
   if (req.url.startsWith('/api/')) return proxy(req, res);
   return staticFile(req, res);
@@ -258,10 +346,15 @@ const pool = async (items, worker, limit) => {
 const main = async () => {
   await new Promise((ready) => server.listen(PORT, '127.0.0.1', ready));
 
-  const jobs = [];
-  for (const width of widths) for (const [route] of routes) jobs.push({ width, route });
+  await readSessions();
 
-  const results = await pool(jobs, ({ width, route }) => run(width, route), CONCURRENCY);
+  const jobs = [];
+  for (const width of widths) for (const [route, , role] of routes) {
+    if (role && !sessions[role]) continue; // no session for that role: skipped, and said below
+    jobs.push({ width, route, role });
+  }
+
+  const results = await pool(jobs, ({ width, route, role }) => run(width, route, role), CONCURRENCY);
   server.close();
 
   const failures = [];
@@ -269,6 +362,7 @@ const main = async () => {
   for (const result of results) {
     const problems = [];
     if (result.error) problems.push(result.error);
+    if (result.landed && result.landed !== result.route) problems.push(`landed on ${result.landed} instead of ${result.route}`);
     if (result.overflow > 0) problems.push(`overflows by ${result.overflow}px`);
     if (result.innerWidth && result.innerWidth !== result.width) problems.push(`layout viewport ${result.innerWidth}px, not ${result.width}px`);
     for (const item of result.clipped || []) problems.push(`${item.target} clipped: ${item.tag} spans ${item.left}..${item.right}`);
@@ -292,7 +386,13 @@ const main = async () => {
     console.log(`\n${failures.length} screen/width combination(s) failed.`);
     process.exit(1);
   }
-  console.log(`\nEvery screen fits at every width (${widths.length} widths x ${routes.length} routes).`);
+  const ran = routes.filter(([, , role]) => !role || sessions[role]).length;
+  console.log(`\nEvery screen fits at every width (${widths.length} widths x ${ran} routes).`);
+  if (skippedRoles.size) {
+    const names = [...skippedRoles].join(', ');
+    const skipped = routes.filter(([, , role]) => role && !sessions[role]).length;
+    console.log(`Not measured: ${skipped} screens that need a ${names} session. Pass --session ${[...skippedRoles][0]}=<file> (a JSON {token, user}) to include them.`);
+  }
   process.exit(0);
 };
 

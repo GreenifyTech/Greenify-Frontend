@@ -37,3 +37,9 @@ jobs:
         env:
           CHROME_BIN: google-chrome
           WIDTH_CHECK_CONCURRENCY: '6'
+          # One JSON {token, user} per role. Add them as repository secrets and
+          # the admin and seller screens are measured too; without them the run
+          # says which screens it skipped instead of quietly passing.
+          WIDTH_CHECK_SESSION_BUYER: ${{ secrets.WIDTH_CHECK_SESSION_BUYER }}
+          WIDTH_CHECK_SESSION_SELLER: ${{ secrets.WIDTH_CHECK_SESSION_SELLER }}
+          WIDTH_CHECK_SESSION_ADMIN: ${{ secrets.WIDTH_CHECK_SESSION_ADMIN }}
