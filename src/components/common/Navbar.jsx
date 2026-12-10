@@ -130,8 +130,11 @@ const Navbar = () => {
     <>
       <header className="sticky top-0 z-[100] bg-page">
         <div className="mx-auto flex max-w-[1200px] items-center gap-x-3 px-4 py-3 sm:px-6">
+          {/* Below 360 the lockup keeps the emblem and drops the wordmark:
+              the four controls and the full lockup cannot both fit, and the
+              emblem alone still says whose site this is. */}
           <Link to="/" className="shrink-0" aria-label="Greenify">
-            <Logo size={32} />
+            <Logo size={32} wordmarkClassName="max-[359px]:hidden" />
           </Link>
 
           <nav aria-label={t('pg_nav_main')} className="hidden min-w-0 items-center gap-x-3 xl:flex 2xl:gap-x-4">
