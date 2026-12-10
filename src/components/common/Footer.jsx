@@ -1,6 +1,7 @@
 import Logo, { Emblem } from '../common/Logo';
 import { ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import InstagramLink from './InstagramLink';
 import { useLang } from '../../context/LangContext';
 
 const TAGLINE = {
@@ -42,6 +43,7 @@ const Footer = () => {
               {lang === 'ar' ? 'عن المشروع' : 'About the project'}
               <ArrowLeft size={14} className="rtl:rotate-0 ltr:rotate-180" aria-hidden="true" />
             </Link>
+            <InstagramLink lang={lang} compact className="btn2 mt-3 ms-2 !min-h-[38px] !gap-1.5 !px-3 !text-[13px]" />
           </div>
 
           {column(t('shop'), [

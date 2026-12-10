@@ -2,6 +2,7 @@ import { useLang } from '../context/LangContext';
 import { GraduationCap, Users, Mail } from 'lucide-react';
 
 import TicketPanel from '../components/support/TicketPanel';
+import InstagramLink from '../components/common/InstagramLink';
 
 const team = [
   { 
@@ -158,9 +159,12 @@ export default function Support() {
               <Mail className="text-primary" size={24} />{t('pg_need_help')}</h4>
             <p className="text-ink-soft font-medium">{t('pg_need_help_sub')}</p>
           </div>
-          <a href="mailto:greenify.eg@gmail.com" className="bg-primary text-white px-8 py-4 rounded-2xl font-bold shadow-lg shadow-emerald-200 hover:bg-primary transition-all active:scale-95 cursor-pointer">
-            greenify.eg@gmail.com
-          </a>
+          <div className="flex flex-col items-center gap-3 sm:flex-row">
+            <a href="mailto:greenify.eg@gmail.com" className="bg-primary text-white px-8 py-4 rounded-2xl font-bold shadow-lg shadow-emerald-200 hover:bg-primary transition-all active:scale-95 cursor-pointer">
+              greenify.eg@gmail.com
+            </a>
+            <InstagramLink lang={lang} />
+          </div>
         </div>
       </div>
     </div>
