@@ -130,8 +130,11 @@ const Navbar = () => {
     <>
       <header className="sticky top-0 z-[100] bg-page">
         <div className="mx-auto flex max-w-[1200px] items-center gap-x-3 px-4 py-3 sm:px-6">
+          {/* Below 360 the lockup keeps the emblem and drops the wordmark:
+              the four controls and the full lockup cannot both fit, and the
+              emblem alone still says whose site this is. */}
           <Link to="/" className="shrink-0" aria-label="Greenify">
-            <Logo size={32} />
+            <Logo size={32} wordmarkClassName="max-[359px]:hidden" />
           </Link>
 
           <nav aria-label={t('pg_nav_main')} className="hidden min-w-0 items-center gap-x-3 xl:flex 2xl:gap-x-4">
@@ -156,13 +159,19 @@ const Navbar = () => {
               <Search size={ICON} strokeWidth={1.75} aria-hidden="true" />
             </Link>
 
+            {/* Theme and language live in the mobile menu below xl. On a
+                phone every control in this row costs width the row does not
+                have, and the row widening the layout viewport is what clipped
+                the menu button. From xl the menu button is gone, so they come
+                back here where there is room. */}
             <IconButton
               type="button"
               onClick={toggleTheme}
               icon={theme === 'dark' ? Sun : Moon}
               label={theme === 'dark' ? (lang === 'ar' ? 'خلي الوضع الفاتح' : 'Switch to light mode') : (lang === 'ar' ? 'خلي الوضع الداكن' : 'Switch to dark mode')}
+              className="hidden xl:inline-flex"
             />
-            <Chip type="button" onClick={toggleLang} icon={Globe} label={langLabel} aria-label={t('language_toggle')} className="hidden sm:inline-flex" />
+            <Chip type="button" onClick={toggleLang} icon={Globe} label={langLabel} aria-label={t('language_toggle')} className="hidden xl:inline-flex" />
             <IconButton
               as={Link}
               to="/cart"

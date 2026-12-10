@@ -1,6 +1,6 @@
 import { useContext, useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, Filter, Search, SlidersHorizontal, Sprout, X } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, Filter, Search, SlidersHorizontal, Sprout, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 import { getFacets, productApi } from '../api/productApi';
@@ -241,18 +241,26 @@ const Products = () => {
   };
 
   return (
-    <div className="mx-auto max-w-[1200px] px-5 py-12 sm:px-6 lg:px-8">
-      <header className="mb-10 max-w-[46rem]">
-        <p className="lab">{t('shop_all')}</p>
-        <h1 className="display-m mt-4">
+    <div className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
+      {/* The label and the count sit on one line across the full width and
+          the title below them, so the block reads as a composition instead of
+          one right-aligned column with the other half of the screen empty. */}
+      <header className="mb-6 max-w-[46rem] border-b border-line pb-5 sm:mb-10 sm:border-0 sm:pb-0">
+        <div className="flex items-baseline justify-between gap-3">
+          <p className="lab">{t('shop_all')}</p>
+          <p className="text-[13px] leading-none text-muted sm:hidden">
+            {loading ? t('loading_products') : tCount('products_count', total)}
+          </p>
+        </div>
+        <h1 className="display-m mt-2 text-[2rem] leading-[1.15] sm:mt-4 sm:text-[2.6rem]">
           {q ? `${t('results_for')} "${q}"` : t('shop_all')}
         </h1>
-        <p className="mt-4 text-[17px] leading-[1.6] text-muted">
+        <p className="mt-2 hidden text-[15px] leading-[1.6] text-muted sm:mt-4 sm:block sm:text-[17px]">
           {loading ? t('loading_products') : tCount('products_count', total)}
         </p>
       </header>
 
-      <div className="mb-8 flex flex-col gap-3 border-b border-line pb-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-5 flex flex-col gap-2 border-b border-line pb-4 sm:mb-8 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pb-6">
         <form onSubmit={submitSearch} role="search" className="relative w-full sm:max-w-md">
           <label htmlFor="results-search" className="sr-only">{t('search_label')}</label>
           <Search size={16} aria-hidden="true" className="pointer-events-none absolute inset-y-0 start-3 my-auto text-muted" />
@@ -267,22 +275,27 @@ const Products = () => {
           />
         </form>
 
-        <div className="flex items-center gap-2">
-          <label htmlFor="sort" className="text-sm text-muted">{t('sort_by_label')}</label>
+        {/* One control, label inside it. On a phone the label beside a
+            full-width select was left outside the box, cramped against the
+            edge, with the arrow stranded at the far side. */}
+        <div className="relative flex h-11 w-full items-center gap-2 rounded-[4px] border border-line bg-surface ps-3 pe-9 sm:w-auto sm:min-w-[15rem]">
+          <label htmlFor="sort" className="shrink-0 text-[13px] text-muted">{t('sort_by_label')}</label>
+          <span aria-hidden="true" className="h-5 w-px shrink-0 bg-line" />
           <select
             id="sort"
             value={sort}
             onChange={(event) => updateParams({ sort: event.target.value })}
-            className="field h-11 min-w-[11.5rem] text-[15px]"
+            className="min-w-0 flex-1 appearance-none bg-transparent text-[15px] font-semibold text-ink outline-none"
           >
             {sortOptions.map((option) => (
               <option key={option.value} value={option.value}>{t(option.labelKey)}</option>
             ))}
           </select>
+          <ChevronDown size={16} aria-hidden="true" className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-muted" />
         </div>
       </div>
 
-      <div className="grid gap-10 lg:grid-cols-[264px_1fr]">
+      <div className="grid gap-5 lg:grid-cols-[264px_1fr] lg:gap-10">
         <aside className="hidden lg:block">
           <div className="sticky top-28 rounded-[6px] border border-line bg-surface p-6">
             <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold text-ink">
@@ -292,17 +305,20 @@ const Products = () => {
           </div>
         </aside>
 
-        <details className="rounded-[6px] border border-line bg-surface p-6 lg:hidden">
-          <summary className="flex cursor-pointer items-center justify-between text-sm font-semibold text-ink">
+        {/* Collapsed, this is a row, not a box with a button inside it: the
+            old summary carried "Show results", which read as a control and did
+            nothing. The count and the chevron are the whole of it. */}
+        <details className="group rounded-[6px] border border-line bg-surface lg:hidden">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-ink [&::-webkit-details-marker]:hidden">
             <span className="flex items-center gap-2">
               <Filter size={16} aria-hidden="true" /> {t('filters')}
               {activeFilterCount > 0 && (
                 <span className="rounded-full bg-brand px-2 py-0.5 text-xs font-semibold text-on-brand">{activeFilterCount}</span>
               )}
             </span>
-            <span className="text-xs text-ink-soft">{t('apply_filters')}</span>
+            <ChevronDown size={16} aria-hidden="true" className="text-muted transition-transform group-open:rotate-180" />
           </summary>
-          <div className="mt-4">
+          <div className="border-t border-line p-4">
             <FilterPanel {...filterProps} />
           </div>
         </details>
@@ -337,7 +353,7 @@ const Products = () => {
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
                 {products.map((product) => (
                   <ProductCard key={product.id} product={product} onAddToCart={handleAddToCart} />
                 ))}
