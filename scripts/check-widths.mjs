@@ -105,6 +105,12 @@ const ROUTE_TARGET = {
   '/admin/knowledge': 'main h1',
 };
 
+// Where a screen is expected to send a visitor, because the app does that on
+// purpose: checkout with an empty cart goes back to the cart.
+const EXPECTED_LANDING = {
+  '/checkout': ['/cart'],
+};
+
 const API_HOST = process.env.WIDTH_CHECK_API || 'greenify-api-50cz.onrender.com';
 const DIST = process.env.WIDTH_CHECK_DIST || 'dist';
 const PORT = Number(process.env.WIDTH_CHECK_PORT || 4178);
@@ -366,11 +372,25 @@ const main = async () => {
   for (const result of results) {
     const problems = [];
     if (result.error) problems.push(result.error);
-    if (result.landed && result.landed !== result.route) problems.push(`landed on ${result.landed} instead of ${result.route}`);
+    if (result.landed && result.landed !== result.route) {
+      const expected = EXPECTED_LANDING[result.route] || [];
+      if (!expected.includes(result.landed)) {
+        const signedIn = routes.find(([path]) => path === result.route)?.[2];
+        if (result.landed === '/login' && signedIn) {
+          problems.push(`sent to /login: the ${signedIn} session is missing or has expired`);
+        } else {
+          problems.push(`landed on ${result.landed} instead of ${result.route}`);
+        }
+      }
+    }
     if (result.overflow > 0) problems.push(`overflows by ${result.overflow}px`);
     if (result.innerWidth && result.innerWidth !== result.width) problems.push(`layout viewport ${result.innerWidth}px, not ${result.width}px`);
     for (const item of result.clipped || []) problems.push(`${item.target} clipped: ${item.tag} spans ${item.left}..${item.right}`);
-    if ((result.missing || []).length) problems.push(`not found: ${result.missing.join(', ')}`);
+    if ((result.missing || []).length) {
+      const role = routes.find(([path]) => path === result.route)?.[2];
+      const why = role ? ` (the page did not render; the ${role} session may have expired)` : '';
+      problems.push(`not found: ${result.missing.join(', ')}${why}`);
+    }
     if (result.route === '/products' && result.width === 390) cards = result.cards || 0;
     if (problems.length) failures.push({ width: result.width, route: result.route, problems });
   }
