@@ -47,7 +47,7 @@ const Faq = () => {
   const { lang } = useLang();
   const c = FAQ[lang === 'ar' ? 'ar' : 'en'];
   return (
-    <article className="mx-auto max-w-[1200px] px-5 py-12 sm:px-6 lg:px-8">
+    <article className="mx-auto max-w-[1200px] px-[clamp(16px,4vw,32px)] py-[clamp(24px,4vw,48px)]">
       <p className="lab">{c.kicker}</p>
       <h1 className="display-l mt-4 max-w-[18ch]">{c.title}</h1>
       <p className="mt-5 max-w-[42rem] text-[17px] leading-[1.7] text-muted">{c.intro}</p>

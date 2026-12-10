@@ -49,7 +49,7 @@ const OrderHistory = () => {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-4xl px-[clamp(16px,4vw,32px)] py-[clamp(32px,4vw,48px)]">
         <div className="skeleton h-8 w-48 rounded-lg" aria-hidden="true" />
         <div className="mt-6 space-y-3">
           <div className="skeleton h-28 rounded-2xl" aria-hidden="true" />
@@ -61,7 +61,7 @@ const OrderHistory = () => {
 
   if (orders.length === 0) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-3xl px-[clamp(16px,4vw,32px)] py-[clamp(48px,7vw,80px)]">
         <div className="rounded-2xl border border-line bg-surface p-10 text-center">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary-soft text-primary">
             <Package size={26} aria-hidden="true" />
@@ -81,7 +81,7 @@ const OrderHistory = () => {
   }
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-4xl px-[clamp(16px,4vw,32px)] py-[clamp(32px,4vw,48px)]">
       <header className="mb-6">
         <h1 className="text-3xl font-bold">{t('orders_title')}</h1>
         <p className="mt-1 text-sm text-ink-soft">{t('orders_sub')}</p>

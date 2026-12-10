@@ -15,7 +15,7 @@ const PlantMedicines = () => {
 
   return (
     <div className="w-full">
-      <div className="mx-auto w-full max-w-[1200px] px-4 pt-12 sm:px-6">
+      <div className="mx-auto w-full max-w-[1200px] px-[clamp(16px,4vw,32px)] pt-[clamp(32px,5vw,48px)]">
         <header className="max-w-[56ch]">
           <p className="lab">{KICKER[lang] || KICKER.en}</p>
           <h1 className="mt-3">{t('medicine_cabinet')}</h1>

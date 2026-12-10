@@ -402,7 +402,7 @@ const AdminProducts = () => {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] gap-3">
                 <div>
                   <label className={label} htmlFor="p-price">
                     {t('adm_form_price')}
@@ -435,7 +435,7 @@ const AdminProducts = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] gap-3">
                 <div>
                   <label className={label} htmlFor="p-cat">
                     {t('adm_form_category')}

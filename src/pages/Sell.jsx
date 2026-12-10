@@ -152,7 +152,7 @@ const Sell = () => {
 
   if (loading || checking) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-3xl px-[clamp(16px,4vw,32px)] py-[clamp(48px,7vw,80px)]">
         <div className="skeleton h-8 w-56 rounded-lg" aria-hidden="true" />
         <div className="skeleton mt-6 h-64 rounded-2xl" aria-hidden="true" />
       </div>
@@ -168,7 +168,7 @@ const Sell = () => {
 
   if (!user) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-3xl px-[clamp(16px,4vw,32px)] py-[clamp(32px,5vw,48px)]">
         {header}
         <div className="mt-6 rounded-2xl border border-line bg-surface p-6">
           <p className="text-sm text-ink">{copy.need_account}</p>
@@ -190,7 +190,7 @@ const Sell = () => {
   const showForm = !application || editing || application.status === 'rejected';
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-3xl px-[clamp(16px,4vw,32px)] py-[clamp(32px,5vw,48px)]">
       {header}
 
       {alreadySeller ? (

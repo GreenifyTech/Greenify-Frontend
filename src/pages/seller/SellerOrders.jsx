@@ -78,7 +78,7 @@ const SellerOrders = () => {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-5xl px-[clamp(16px,4vw,32px)] py-[clamp(32px,4vw,48px)]">
         <div className="skeleton h-8 w-40 rounded-lg" aria-hidden="true" />
         <div className="skeleton mt-6 h-64 rounded-2xl" aria-hidden="true" />
       </div>
@@ -86,7 +86,7 @@ const SellerOrders = () => {
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-5xl px-[clamp(16px,4vw,32px)] py-[clamp(32px,4vw,48px)]">
       <header>
         <h1 className="text-3xl font-bold">{t('seller_orders')}</h1>
         <p className="mt-1 text-sm text-ink-soft">{t('seller_orders_sub')}</p>

@@ -96,7 +96,7 @@ const ProductDetails = () => {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-[clamp(16px,4vw,32px)] py-[clamp(32px,4vw,48px)]">
         <div className="grid gap-10 lg:grid-cols-2">
           <div className="skeleton aspect-square rounded-3xl" aria-hidden="true" />
           <div className="space-y-4">

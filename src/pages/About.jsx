@@ -139,7 +139,7 @@ const About = () => {
     : [];
 
   return (
-    <article className="mx-auto max-w-[1200px] px-5 py-12 sm:px-6 lg:px-8">
+    <article className="mx-auto max-w-[1200px] px-[clamp(16px,4vw,32px)] py-[clamp(24px,4vw,48px)]">
       <header className="grid items-end gap-8 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="text-start">
           <p className="lab">{c.kicker}</p>

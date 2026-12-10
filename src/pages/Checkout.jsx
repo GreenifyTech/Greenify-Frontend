@@ -259,7 +259,7 @@ const Checkout = () => {
 
   if (placed) {
     return (
-      <div className="mx-auto max-w-lg px-4 py-16 text-center">
+      <div className="mx-auto max-w-lg px-[clamp(16px,4vw,32px)] py-[clamp(48px,7vw,80px)] text-center">
         <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-sprout/15 text-sprout">
           <CheckCircle2 size={28} aria-hidden="true" />
         </span>
@@ -306,7 +306,7 @@ const Checkout = () => {
         : shippingWords(lang).pending;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-6xl px-[clamp(16px,4vw,32px)] py-[clamp(24px,3vw,40px)]">
       <h1 className="text-2xl font-extrabold sm:text-3xl">{t('checkout_title')}</h1>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_340px]">

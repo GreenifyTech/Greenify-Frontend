@@ -125,7 +125,7 @@ const OrderDetail = () => {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-5xl px-[clamp(16px,4vw,32px)] py-[clamp(32px,4vw,48px)]">
         <div className="skeleton h-8 w-40 rounded-lg" aria-hidden="true" />
         <div className="mt-6 grid gap-4 lg:grid-cols-3">
           <div className="skeleton h-64 rounded-2xl lg:col-span-2" aria-hidden="true" />
@@ -137,7 +137,7 @@ const OrderDetail = () => {
 
   if (!order) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-3xl px-[clamp(16px,4vw,32px)] py-[clamp(48px,7vw,80px)] text-center">
         <h1 className="text-2xl font-bold">{t('order_not_found')}</h1>
         <Link to="/orders" className="mt-4 inline-block text-sm font-semibold text-primary hover:underline">
           {t('back_to_orders')}
@@ -157,7 +157,7 @@ const OrderDetail = () => {
   const removed = Number(order.total_amount) - due;
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-5xl px-[clamp(16px,4vw,32px)] py-[clamp(32px,4vw,48px)]">
       <Link
         to="/orders"
         className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-soft hover:text-primary"

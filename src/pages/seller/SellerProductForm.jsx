@@ -105,7 +105,7 @@ const SellerProductForm = () => {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-3xl px-[clamp(16px,4vw,32px)] py-[clamp(32px,4vw,48px)]">
         <div className="skeleton h-8 w-40 rounded-lg" aria-hidden="true" />
         <div className="skeleton mt-6 h-96 rounded-2xl" aria-hidden="true" />
       </div>
@@ -116,7 +116,7 @@ const SellerProductForm = () => {
   const label = 'text-xs font-semibold text-ink-soft';
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-3xl px-[clamp(16px,4vw,32px)] py-[clamp(32px,4vw,48px)]">
       <Link to="/seller/products" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-soft hover:text-primary">
         <ArrowLeft size={16} className="rtl:rotate-180" aria-hidden="true" />
         {t('seller_products')}

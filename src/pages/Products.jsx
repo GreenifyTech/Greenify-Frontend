@@ -241,7 +241,7 @@ const Products = () => {
   };
 
   return (
-    <div className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
+    <div className="mx-auto max-w-[1200px] px-[clamp(16px,4vw,32px)] py-[clamp(24px,4vw,48px)]">
       {/* The label and the count sit on one line across the full width and
           the title below them, so the block reads as a composition instead of
           one right-aligned column with the other half of the screen empty. */}
@@ -252,7 +252,7 @@ const Products = () => {
             {loading ? t('loading_products') : tCount('products_count', total)}
           </p>
         </div>
-        <h1 className="display-m mt-2 text-[2rem] leading-[1.15] sm:mt-4 sm:text-[2.6rem]">
+        <h1 className="display-m mt-2 text-[clamp(1.75rem,6.5vw,2.6rem)] leading-[1.15] sm:mt-4">
           {q ? `${t('results_for')} "${q}"` : t('shop_all')}
         </h1>
         <p className="mt-2 hidden text-[15px] leading-[1.6] text-muted sm:mt-4 sm:block sm:text-[17px]">
@@ -353,7 +353,7 @@ const Products = () => {
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
+              <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap-[clamp(14px,2.2vw,20px)]">
                 {products.map((product) => (
                   <ProductCard key={product.id} product={product} onAddToCart={handleAddToCart} />
                 ))}

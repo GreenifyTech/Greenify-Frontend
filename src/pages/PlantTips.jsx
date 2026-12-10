@@ -67,7 +67,7 @@ const PlantTips = () => {
         </defs>
       </svg>
 
-      <div className="mx-auto w-full max-w-[1200px] px-4 pt-12 sm:px-6">
+      <div className="mx-auto w-full max-w-[1200px] px-[clamp(16px,4vw,32px)] pt-[clamp(32px,5vw,48px)]">
         <header className="max-w-[56ch]">
           <p className="lab">{copy.kicker}</p>
           <h1 className="mt-3">{t('plant_care_secrets')}</h1>
@@ -91,7 +91,7 @@ const PlantTips = () => {
       </div>
 
       <section className="greenfield mt-12">
-        <div className="mx-auto grid w-full max-w-[1200px] items-center gap-8 px-4 py-16 sm:px-6 md:grid-cols-[3fr_2fr]">
+        <div className="mx-auto grid w-full max-w-[1200px] items-center gap-8 px-[clamp(16px,4vw,32px)] py-[clamp(40px,6vw,64px)] md:grid-cols-[3fr_2fr]">
           <div>
             <p
               className="lab inline-block"
@@ -124,7 +124,7 @@ const PlantTips = () => {
         </div>
       </section>
 
-      <div className="mx-auto w-full max-w-[1200px] px-4 py-12 sm:px-6" />
+      <div className="mx-auto w-full max-w-[1200px] px-[clamp(16px,4vw,32px)] py-[clamp(32px,5vw,48px)]" />
     </div>
   );
 };

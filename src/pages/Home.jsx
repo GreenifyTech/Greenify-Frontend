@@ -85,7 +85,7 @@ const Home = () => {
       {/* The search and the shop numbers used to sit beside the hero copy. The
           approved hero is the photograph alone, so they move to the first strip
           under it rather than disappearing. */}
-      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-[clamp(16px,4vw,32px)] py-[clamp(24px,3vw,40px)]">
         <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
             <form onSubmit={handleSearch} role="search" className="flex max-w-lg gap-2">
@@ -165,7 +165,7 @@ const Home = () => {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-[clamp(16px,4vw,32px)] py-[clamp(32px,4vw,48px)]">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="text-2xl font-extrabold sm:text-3xl">{t('shop_by_crate')}</h2>
@@ -198,7 +198,7 @@ const Home = () => {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-[clamp(16px,4vw,32px)] py-[clamp(32px,4vw,48px)]">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="text-2xl font-extrabold sm:text-3xl">{t('fresh_picks')}</h2>
@@ -209,7 +209,7 @@ const Home = () => {
           </Link>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap-[clamp(14px,2.2vw,20px)]">
           {loading
             ? [0, 1, 2, 3].map((key) => (
                 <div key={key} className="skeleton h-72 rounded-2xl" aria-hidden="true" />
@@ -220,7 +220,7 @@ const Home = () => {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-[clamp(16px,4vw,32px)] py-[clamp(32px,4vw,48px)]">
         <h2 className="text-2xl font-extrabold sm:text-3xl">{t('why_greenify')}</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {reasons.map((reason) => (
@@ -235,7 +235,7 @@ const Home = () => {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-[clamp(16px,4vw,32px)] pb-[clamp(40px,6vw,64px)]">
         <div className="flex flex-col items-start justify-between gap-4 rounded-3xl border border-line bg-surface-2 p-6 sm:flex-row sm:items-center sm:p-8">
           <div className="flex items-start gap-4">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface text-sprout">

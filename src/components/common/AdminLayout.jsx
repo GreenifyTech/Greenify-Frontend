@@ -45,7 +45,7 @@ const AdminLayout = () => {
   return (
     <div className="min-h-screen bg-page">
       <header className="sticky top-0 z-30 border-b border-line bg-surface lg:hidden">
-        <div className="flex items-center justify-between px-4 py-3">
+        <div className="flex items-center justify-between px-[clamp(16px,4vw,32px)] py-3">
           <span className="font-display text-lg font-bold">{t('admin_title')}</span>
           <button type="button" onClick={() => setOpen(true)} className="rounded-lg p-2 text-ink-soft" aria-label={t('admin_menu')}>
             <Menu size={20} aria-hidden="true" />
@@ -53,7 +53,7 @@ const AdminLayout = () => {
         </div>
       </header>
 
-      <div className="mx-auto flex max-w-7xl gap-6 px-4 py-6 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl gap-6 px-[clamp(16px,4vw,32px)] py-[clamp(24px,3vw,32px)]">
         <aside className="sticky top-6 hidden h-fit w-56 shrink-0 rounded-2xl border border-line bg-surface p-4 lg:block">
           <Link to="/" className="flex items-center gap-2 px-2 py-1 font-display text-lg font-bold">
             <Emblem height={20} className="text-ink" />

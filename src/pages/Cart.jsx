@@ -41,7 +41,7 @@ const Cart = () => {
 
   if (loading && items.length === 0) {
     return (
-      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-5xl px-[clamp(16px,4vw,32px)] py-[clamp(32px,4vw,48px)]">
         <div className="skeleton h-8 w-40 rounded-lg" aria-hidden="true" />
         <div className="mt-6 space-y-3">
           <div className="skeleton h-24 rounded-2xl" aria-hidden="true" />
@@ -67,7 +67,7 @@ const Cart = () => {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-6xl px-[clamp(16px,4vw,32px)] py-[clamp(24px,3vw,40px)]">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-extrabold sm:text-3xl">{t('cart_title')}</h1>

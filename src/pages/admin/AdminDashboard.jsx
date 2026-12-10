@@ -201,7 +201,7 @@ const AdminDashboard = () => {
       {/* The answer: one claim, the three figures it is made of. */}
       <section className="rounded-[6px] border border-line bg-surface p-5">
         <p className="max-w-[46rem] text-[22px] font-semibold leading-[1.35] text-ink">{claim}</p>
-        <dl className="mt-5 grid gap-4 sm:grid-cols-3">
+        <dl className="mt-5 grid gap-4 grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))]">
           {[
             ['dash_revenue', formatPrice(fig.revenue.value, lang)],
             ['dash_orders', count(fig.orders.value)],
@@ -225,7 +225,7 @@ const AdminDashboard = () => {
       </section>
 
       {/* Three reports, each from rows that exist. An empty one says why. */}
-      <section className="grid gap-4 lg:grid-cols-3">
+      <section className="grid gap-4 grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))]">
         {[
           {
             key: 'searches',
@@ -417,7 +417,7 @@ const AdminDashboard = () => {
       })()}
 
       {/* The rail: the shop's mechanism, traffic to money. */}
-      <section className="grid grid-cols-2 gap-x-6 gap-y-4 border-y border-line py-4 sm:grid-cols-3 lg:grid-cols-6">
+      <section className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-x-6 gap-y-4 border-y border-line py-4">
         {[
           ['dash_sessions', count(fig.sessions.value)],
           ['dash_conversion', fig.conversion.value === null ? '—' : `${fig.conversion.value}%`],
