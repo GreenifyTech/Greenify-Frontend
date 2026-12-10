@@ -125,12 +125,20 @@
   outline-offset: 2px;
 }
 
+/* The wordmark used to be revealed by a clip-path wipe. A clip-path animation
+   with a fill mode leaves the glyph in its own composited layer, and the layer
+   kept a stale copy of the word painted at an earlier size: on a real load the
+   A sat behind the word in the heading's dark colour, and it stayed there until
+   something forced a repaint. The reveal is now a short fade and rise, which
+   paints the same way but leaves nothing behind. */
 @keyframes heroSignIn {
   from {
-    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+    transform: translateY(8px);
   }
   to {
-    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -143,18 +151,8 @@
   }
 }
 
-[dir='ltr'] .hero__sign {
-  animation-name: heroSignInLtr;
-}
-
-@keyframes heroSignInLtr {
-  from {
-    clip-path: inset(0 0 0 100%);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
+/* One reveal for both directions now: the wipe used to run from the reading
+   direction's end, and a fade has no direction to mirror. */
 
 /* On a phone the hero gives the next section room: the frame comes down and the
    sign comes down with it (see the fit in Hero.jsx), so the type never overflows

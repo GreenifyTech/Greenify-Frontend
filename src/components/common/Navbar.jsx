@@ -148,7 +148,10 @@ const Navbar = () => {
           </nav>
 
           <div className="ms-auto flex shrink-0 items-center justify-end gap-1">
-            <div className="hidden w-40 2xl:block">{searchField('nav-search')}</div>
+            {/* Wide enough for its own placeholder: at 160px the field left
+                110px of text room for a 124px placeholder, so "Search the shop"
+                was cut at the edge of the box. */}
+            <div className="hidden w-48 2xl:block">{searchField('nav-search')}</div>
             <Link to="/products" aria-label={t('search_label')} title={t('search_label')} className="btn2 !min-h-[34px] !px-2 hidden xl:inline-flex 2xl:hidden">
               <Search size={ICON} strokeWidth={1.75} aria-hidden="true" />
             </Link>
