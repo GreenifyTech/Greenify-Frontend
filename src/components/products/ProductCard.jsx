@@ -43,7 +43,7 @@ const ProductCard = ({ product, onAddToCart }) => {
   return (
     <article className="flex flex-col overflow-hidden rounded-[6px] border border-line bg-surface">
       <Link to={`/products/${product.id}`} className="relative block">
-        <div className="aspect-[4/3] overflow-hidden border-b border-line bg-surface-2">
+        <div className="aspect-[16/10] overflow-hidden border-b border-line bg-surface-2 sm:aspect-[4/3]">
           {product.image_url ? (
             <>
               <SafeImage
@@ -78,7 +78,7 @@ const ProductCard = ({ product, onAddToCart }) => {
         )}
       </Link>
 
-      <div className="flex flex-grow flex-col gap-2 p-[20px]">
+      <div className="flex flex-grow flex-col gap-1.5 p-4 sm:gap-2 sm:p-[20px]">
         <div className="flex items-center justify-between gap-2">
           <span className="lab truncate">{categoryName || t('shop_all')}</span>
           {ratingCount > 0 && (
@@ -95,7 +95,7 @@ const ProductCard = ({ product, onAddToCart }) => {
 
         <Link
           to={`/products/${product.id}`}
-          className="line-clamp-2 font-display text-[18px] font-semibold leading-snug text-ink transition-colors hover:text-brand"
+          className="line-clamp-2 font-display text-[16px] font-semibold leading-snug text-ink transition-colors hover:text-brand sm:text-[18px]"
         >
           {title}
         </Link>
@@ -106,7 +106,7 @@ const ProductCard = ({ product, onAddToCart }) => {
 
         <div className="mt-auto space-y-3 pt-2">
           <div className="flex items-baseline gap-2">
-            <p className="whitespace-nowrap font-display text-[19px] font-semibold text-ink">
+            <p className="whitespace-nowrap font-display text-[17px] font-semibold text-ink sm:text-[19px]">
               {formatPrice(effective, lang)}
             </p>
             {hasDiscount && (
