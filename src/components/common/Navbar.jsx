@@ -156,13 +156,19 @@ const Navbar = () => {
               <Search size={ICON} strokeWidth={1.75} aria-hidden="true" />
             </Link>
 
+            {/* Theme and language live in the mobile menu below xl. On a
+                phone every control in this row costs width the row does not
+                have, and the row widening the layout viewport is what clipped
+                the menu button. From xl the menu button is gone, so they come
+                back here where there is room. */}
             <IconButton
               type="button"
               onClick={toggleTheme}
               icon={theme === 'dark' ? Sun : Moon}
               label={theme === 'dark' ? (lang === 'ar' ? 'خلي الوضع الفاتح' : 'Switch to light mode') : (lang === 'ar' ? 'خلي الوضع الداكن' : 'Switch to dark mode')}
+              className="hidden xl:inline-flex"
             />
-            <Chip type="button" onClick={toggleLang} icon={Globe} label={langLabel} aria-label={t('language_toggle')} className="hidden sm:inline-flex" />
+            <Chip type="button" onClick={toggleLang} icon={Globe} label={langLabel} aria-label={t('language_toggle')} className="hidden xl:inline-flex" />
             <IconButton
               as={Link}
               to="/cart"
