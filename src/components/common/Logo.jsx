@@ -58,7 +58,7 @@ export const Emblem = ({ height = 24, className = '' }) => (
  * sits lower than the Latin face, so the emblem drops 0.06em in Arabic to keep
  * the foot on the Arabic baseline.
  */
-const Logo = ({ size = 32, className = '', wordmarkClassName = '' }) => {
+const Logo = ({ size = 32, className = '', wordmarkClassName = '', fluid = false }) => {
   const { lang } = useLang();
   const emblem = Math.round(size * 1.05);
   const gap = Math.round(emblem * 0.3);
@@ -72,7 +72,7 @@ const Logo = ({ size = 32, className = '', wordmarkClassName = '' }) => {
           transform: lang === 'ar' ? 'translateY(0.06em)' : undefined,
         }}
       />
-      <span className={`wordmark-plain ${wordmarkClassName}`} style={{ marginInlineStart: gap, fontSize: size, direction: 'ltr' }}>
+      <span className={`wordmark-plain ${wordmarkClassName}`} style={{ marginInlineStart: gap, ...(fluid ? null : { fontSize: size }), direction: 'ltr' }}>
         Greenify
       </span>
     </span>

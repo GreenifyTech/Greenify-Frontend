@@ -2,7 +2,7 @@ import Logo from './Logo';
 import { useContext, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
-  DoorOpen, Flower2, Globe, House, Info, LayoutDashboard, LogIn, Menu, Moon, Phone,
+  DoorOpen, Flower2, Globe, House, Info, LayoutDashboard, LogIn, LogOut, Menu, Moon, Phone,
   Search, ShoppingBag, Sprout, Stethoscope, Store, Sun, User, X,
 } from 'lucide-react';
 import { AuthContext } from '../../context/AuthContext';
@@ -25,15 +25,18 @@ const Chip = ({ as: Tag = 'button', icon: Icon, label, children, className = '',
 
 /* A control whose word has gone. The tooltip is the label: it is the title
    attribute, so it appears on hover on a desktop and is read out as the name
-   of the button by a screen reader, and it needs no JavaScript. */
+   of the button by a screen reader, and it needs no JavaScript.
+   The box is 44 by 44 so the target is the same size as a finger, and every
+   icon in the row is drawn at the same weight and size, so the four read as
+   one set rather than four different buttons. */
 const IconButton = ({ as: Tag = 'button', icon: Icon, label, className = '', children, ...rest }) => (
   <Tag
-    className={`btn2 relative !min-h-[34px] !px-2 ${className}`}
+    className={`btn2 relative !min-h-[44px] !min-w-[44px] !px-0 ${className}`}
     aria-label={label}
     title={label}
     {...rest}
   >
-    <Icon size={ICON} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
+    <Icon size={18} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
     {children}
   </Tag>
 );
@@ -134,7 +137,7 @@ const Navbar = () => {
               the four controls and the full lockup cannot both fit, and the
               emblem alone still says whose site this is. */}
           <Link to="/" className="shrink-0" aria-label="Greenify">
-            <Logo size={32} wordmarkClassName="max-[359px]:hidden" />
+            <Logo size={32} fluid wordmarkClassName="text-[clamp(19px,6.1vw,32px)] max-[359px]:hidden" />
           </Link>
 
           <nav aria-label={t('pg_nav_main')} className="hidden min-w-0 items-center gap-x-3 xl:flex 2xl:gap-x-4">
@@ -150,7 +153,7 @@ const Navbar = () => {
             ))}
           </nav>
 
-          <div className="ms-auto flex shrink-0 items-center justify-end gap-1">
+          <div className="ms-auto flex shrink-0 items-center justify-end gap-2">
             {/* Wide enough for its own placeholder: at 160px the field left
                 110px of text room for a 124px placeholder, so "Search the shop"
                 was cut at the edge of the box. */}
@@ -196,21 +199,20 @@ const Navbar = () => {
             )}
             {user ? (
               <>
+                <IconButton type="button" onClick={logout} icon={LogOut} label={t('logout')} />
                 <IconButton as={Link} to="/profile" icon={User} label={t('profile')} />
-                <IconButton type="button" onClick={logout} icon={DoorOpen} label={t('logout')} />
               </>
             ) : (
               <Chip as={Link} to="/login" icon={LogIn} label={t('login')} />
             )}
-            <button
+            <IconButton
               type="button"
               onClick={openMobileMenu}
-              className="btn2 !min-h-[36px] !px-2.5 xl:hidden"
-              aria-label={t('menu')}
+              icon={Menu}
+              label={t('menu')}
               aria-expanded={isMobileMenuOpen}
-            >
-              <Menu size={ICON} strokeWidth={1.75} aria-hidden="true" />
-            </button>
+              className="xl:hidden"
+            />
           </div>
         </div>
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
