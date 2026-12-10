@@ -65,6 +65,8 @@ const AiDoctor = () => {
   const [busy, setBusy] = useState(false);
   const [adding, setAdding] = useState(false);
   const [result, setResult] = useState(null);
+  // Why the last ask failed, in the shop's words, plus a way back.
+  const [failure, setFailure] = useState('');
   const fileRef = useRef(null);
 
   const suggestions = [t('suggestion_1'), t('suggestion_2'), t('suggestion_3'), t('suggestion_4'), t('suggestion_5')];
@@ -117,7 +119,13 @@ const AiDoctor = () => {
       if (error && error.code === 'auth') {
         navigate('/login?reason=doctor');
       } else {
-        toast.error(t('doctor_busy'));
+        // The raw reason is for us, in the console. The screen gets a sentence a
+        // person would say, and a way to try again.
+        console.warn('[doctor] request failed', error);
+        const status = error && error.response ? error.response.status : 0;
+        const busy = status === 429;
+        setFailure(busy ? 'busy' : 'offline');
+        toast.error(busy ? t('doctor_busy') : t('doctor_offline'));
       }
     } finally {
       setBusy(false);
@@ -146,7 +154,7 @@ const AiDoctor = () => {
   const product = result?.product || null;
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-4xl px-[clamp(16px,4vw,32px)] py-[clamp(32px,4vw,48px)]">
       <header className="text-center">
         <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-soft text-primary">
           <Stethoscope size={24} aria-hidden="true" />
@@ -158,6 +166,24 @@ const AiDoctor = () => {
 
       {user ? (
         <form onSubmit={diagnose} className="mt-8 rounded-2xl border border-line bg-surface p-5">
+
+          {failure && (
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface-2 px-4 py-3 text-[14px] leading-[1.5] text-ink">
+              <span className="min-w-0 flex-1">
+                {failure === 'busy' ? t('doctor_busy') : t('doctor_offline')}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setFailure('');
+                  diagnose({ preventDefault() {} });
+                }}
+                className="shrink-0 rounded-lg border-2 border-ink px-3 py-1.5 text-[13px] font-bold text-ink hover:bg-primary hover:text-on-primary"
+              >
+                {t('doctor_retry')}
+              </button>
+            </div>
+          )}
           <label className="block">
             <span className="text-xs font-semibold text-ink-soft">{t('describe_symptoms')}</span>
             <textarea

@@ -3,48 +3,73 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Loader2, Send, ShoppingBag, X } from 'lucide-react';
 
 import { aiApi } from '../../api/aiApi';
+import { chatApi } from '../../api/chatApi';
 import { AuthContext } from '../../context/AuthContext';
 import { useLang } from '../../context/LangContext';
 import { formatPrice } from '../../utils/formatCurrency';
 
 const COPY = {
   en: {
-    open: 'Ask the plant doctor',
-    greeting: 'Hi, I am the Greenify doctor. Ask me about a sick plant.',
+    open: 'Ask the Greenify assistant',
+    greeting: 'Need a hand picking a plant? I am right here.',
     dismiss: 'Dismiss greeting',
-    close: 'Close the doctor',
-    title: 'Plant doctor',
-    hint: 'Describe what you see: the plant, the leaves, the soil.',
-    placeholder: 'Ask me about your plant or about its problem',
-    send: 'Ask',
-    thinking: 'Looking at it...',
-    error: 'The doctor could not answer just now. Try again in a moment.',
+    close: 'Close the assistant',
+    title: 'Greenify Assistant',
+    subtitle: 'Plants, care and the shop',
+    hint: 'Ask me what suits your home, how to care for it, or what the shop has.',
+    placeholder: 'Type your message',
+    send: 'Send',
+    thinking: 'Thinking...',
+    error: 'I could not answer just now. Try again in a moment.',
     again: 'Ask something else',
-    signin: 'Sign in to ask',
-    signinNote: 'The doctor answers signed-in customers, so the free questions go to real customers.',
-    ended: 'Your session ended. Sign in again to keep asking.',
+    signin: 'Sign in to chat',
+    signinNote: 'The assistant answers signed-in customers, so the free questions go to real customers.',
+    ended: 'Your session ended. Sign in again to keep chatting.',
+    doctor: 'Ask the plant doctor',
+    products: 'From the shop',
     confidence: { high: 'Confident', medium: 'Fairly sure', low: 'Not sure yet' },
   },
   ar: {
-    open: 'اسأل طبيب النباتات',
-    greeting: 'أهلاً، أنا طبيب جرينيفاي. اسألني عن نبات تعبان.',
+    open: 'اسأل مساعد جرينيفاي',
+    greeting: 'محتاج مساعدة تختار نبات؟ أنا هنا.',
     dismiss: 'إغلاق الترحيب',
-    close: 'إغلاق الطبيب',
-    title: 'طبيب النباتات',
-    hint: 'اوصف اللي شايفه: النبات، الأوراق، التربة.',
-    placeholder: 'اسألني عن نباتك أو عن مشكلته',
-    send: 'اسأل',
-    thinking: 'بص على الحالة...',
-    error: 'الطبيب مش قادر يجاوب دلوقتي. جرّب تاني بعد لحظة.',
+    close: 'إغلاق المساعد',
+    title: 'مساعد جرينيفاي',
+    subtitle: 'نباتات وعناية والمتجر',
+    hint: 'اسألني إيه اللي يناسب بيتك، أو إزاي تعتني بيه، أو إيه اللي في المتجر.',
+    placeholder: 'اكتب رسالتك',
+    send: 'إرسال',
+    thinking: 'بفكر...',
+    error: 'مش قادر أجاوب دلوقتي. جرّب تاني بعد لحظة.',
     again: 'اسأل عن حاجة تانية',
-    signin: 'سجّل الدخول عشان تسأل',
-    signinNote: 'الطبيب بيجاوب العملاء المسجلين، عشان الأسئلة المجانية تفضل للعملاء الحقيقيين.',
+    signin: 'سجّل الدخول عشان تتكلم',
+    signinNote: 'المساعد بيجاوب العملاء المسجلين، عشان الأسئلة المجانية تفضل للعملاء الحقيقيين.',
     ended: 'انتهت جلستك. سجّل الدخول تاني عشان تكمل.',
+    doctor: 'اسأل طبيب النباتات',
+    products: 'من المتجر',
     confidence: { high: 'واثق', medium: 'شبه متأكد', low: 'لسه مش متأكد' },
   },
 };
 
 const GREETING_KEY = 'greenify_doctor_greeting_seen';
+
+// The opening questions are the ones the shop can answer from its own data: what
+// suits a room, how to water a plant, what is in stock, and a health question that
+// hands off to the doctor. Nothing here promises an answer the assistant cannot give.
+const STARTERS = {
+  en: [
+    { label: 'What suits a low-light room?', text: 'What plant suits a low-light room?' },
+    { label: 'How often do I water a pothos?', text: 'How often should I water a golden pothos?' },
+    { label: 'What is in the shop now?', text: 'What plants do you have in stock right now?' },
+    { label: 'My plant leaves are yellowing', text: 'My plant leaves are turning yellow, what should I do?' },
+  ],
+  ar: [
+    { label: 'إيه اللي يناسب أوضة قليلة الضوء؟', text: 'إيه النبات اللي يناسب أوضة قليلة الضوء؟' },
+    { label: 'أسقي البوتس كل قد إيه؟', text: 'أسقي البوتس الذهبي كل قد إيه؟' },
+    { label: 'إيه الموجود في المتجر دلوقتي؟', text: 'إيه النباتات المتوفرة عندكم دلوقتي؟' },
+    { label: 'أوراق نباتي بتبقى صفرا', text: 'أوراق نباتي بتبقى صفرا، أعمل إيه؟' },
+  ],
+};
 
 const Robot = ({ className = '' }) => (
   <svg viewBox="0 0 48 48" aria-hidden="true" className={className} fill="none">
@@ -56,6 +81,13 @@ const Robot = ({ className = '' }) => (
     <path d="M18 28h12" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
     <path d="M15 35v4M33 35v4" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
     <path d="M20 15c1.6-2 6.4-2 8 0" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+  </svg>
+);
+
+const LeafMark = ({ className = '' }) => (
+  <svg viewBox="0 0 48 48" aria-hidden="true" className={className} fill="none">
+    <path d="M38 10c0 13-7.6 22-19 22-3.2 0-6-.8-8-2.2C11 16.9 20.6 10 38 10Z" stroke="currentColor" strokeWidth="2.6" strokeLinejoin="round" />
+    <path d="M11 40c3-8.5 8.4-15 16.6-20" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
   </svg>
 );
 
@@ -86,6 +118,9 @@ const FloatingDoctor = () => {
   const [busy, setBusy] = useState(false);
   // The conversation, one entry per message, so each side keeps its own bubble.
   const [messages, setMessages] = useState([]);
+  // The stored thread this conversation belongs to, so it survives a refresh.
+  const threadIdRef = useRef(null);
+  const loadedRef = useRef(false);
   // The phone keyboard shrinks the visible page; the panel follows that height so
   // the input row stays on screen instead of falling behind the keyboard.
   const [viewport, setViewport] = useState(null);
@@ -305,25 +340,98 @@ const FloatingDoctor = () => {
     setOpen(true);
   };
 
-  const ask = async (event) => {
-    event.preventDefault();
-    const text = question.trim();
+  // A stored reply comes back as the answer the panel drew the first time, so a
+  // reopened conversation shows the same product cards and suggestions.
+  const asAnswer = (row) => {
+    let payload = row.payload;
+    if (typeof payload === 'string') {
+      try {
+        payload = JSON.parse(payload);
+      } catch {
+        payload = null;
+      }
+    }
+    if (payload && payload.answer) return payload;
+    return { answer: row.content, source: '', health_handoff: false, products: [], quick_actions: [] };
+  };
+
+  // Reopen the customer's last conversation when the panel opens. A refresh is
+  // not a new customer, and the assistant should remember the plant it was told
+  // about an hour ago.
+  useEffect(() => {
+    if (!open || !user || loadedRef.current) return undefined;
+    loadedRef.current = true;
+    let alive = true;
+    (async () => {
+      try {
+        const threads = await chatApi.threads();
+        const last = threads[0];
+        if (!last) return;
+        const rows = await chatApi.messages(last.id);
+        if (!alive || !rows.length) return;
+        threadIdRef.current = last.id;
+        setMessages(rows.map((row) => (
+          row.role === 'user'
+            ? { id: `u-${row.id}`, role: 'user', text: row.content }
+            : { id: `a-${row.id}`, role: 'assistant', answer: asAnswer(row) }
+        )));
+      } catch {
+        // History is a convenience: without it the panel still answers.
+      }
+    })();
+    return () => { alive = false; };
+  }, [open, user]);
+
+  // Every turn is written back to the thread. A failed write never interrupts the
+  // answer the customer already has; it only means that turn is not remembered.
+  const keep = async (entry) => {
+    if (!user) return;
+    try {
+      let id = threadIdRef.current;
+      if (!id) {
+        const thread = await chatApi.createThread(entry.role === 'user' ? entry.content : undefined);
+        id = thread && thread.id ? thread.id : null;
+        if (id) threadIdRef.current = id;
+      }
+      if (id) await chatApi.addMessage(id, entry);
+    } catch {
+      // Best effort by design.
+    }
+  };
+
+  const send = async (raw) => {
+    const text = String(raw || '').trim();
     if (text.length < 3 || busy) return;
+    // The conversation goes with the message, so the assistant follows what was
+    // already said instead of starting over on every line.
+    const history = messages
+      .filter((message) => message.text || (message.answer && message.answer.answer))
+      .map((message) => ({
+        role: message.role === 'user' ? 'user' : 'assistant',
+        text: message.role === 'user' ? message.text : message.answer.answer,
+      }));
     setMessages((prev) => [...prev, { id: `u-${Date.now()}`, role: 'user', text }]);
     setQuestion('');
     setBusy(true);
+    keep({ role: 'user', content: text, lang });
     try {
-      const data = await aiApi.diagnose(text, { lang });
-      setMessages((prev) => [...prev, { id: `d-${Date.now()}`, role: 'doctor', answer: data }]);
+      const data = await aiApi.assistant(text, { lang, history });
+      setMessages((prev) => [...prev, { id: `a-${Date.now()}`, role: 'assistant', answer: data }]);
+      keep({ role: 'assistant', content: data.answer, lang, payload: data });
     } catch (error) {
       const auth = error && error.code === 'auth';
       setMessages((prev) => [
         ...prev,
-        { id: `d-${Date.now()}`, role: 'doctor', failed: !auth, auth },
+        { id: `a-${Date.now()}`, role: 'assistant', failed: !auth, auth },
       ]);
     } finally {
       setBusy(false);
     }
+  };
+
+  const ask = (event) => {
+    event.preventDefault();
+    send(question);
   };
 
   const answerOf = (answer) => ({
@@ -417,6 +525,31 @@ const FloatingDoctor = () => {
               <span className="shrink-0 text-ink-soft">{formatPrice(message.answer.product.price, lang)}</span>
             </Link>
           ) : null}
+          {message.answer && message.answer.products && message.answer.products.length > 0 && (
+            <div className="mt-2 space-y-1">
+              {message.answer.products.slice(0, 3).map((product) => (
+                <Link
+                  key={product.id}
+                  to={`/products/${product.id}`}
+                  className="flex items-center gap-2 rounded-lg border border-line px-2 py-1.5 text-[11px] font-semibold text-primary hover:border-primary"
+                >
+                  <ShoppingBag size={12} aria-hidden="true" />
+                  <span className="min-w-0 flex-1 truncate" dir="auto">
+                    {lang === 'ar' && product.name_ar ? product.name_ar : product.name}
+                  </span>
+                  <span className="shrink-0 text-ink-soft">{formatPrice(product.price, lang)}</span>
+                </Link>
+              ))}
+            </div>
+          )}
+          {message.answer && message.answer.health_handoff && (
+            <Link
+              to="/ai-doctor"
+              className="mt-2 inline-flex items-center gap-1.5 rounded-lg border-2 border-ink px-2 py-1 text-[11px] font-bold text-ink hover:bg-primary hover:text-on-primary"
+            >
+              {copy.doctor}
+            </Link>
+          )}
         </div>
       </div>
     );
@@ -476,7 +609,7 @@ const FloatingDoctor = () => {
           aria-hidden={!buttonClear}
           className={`${hideOnPhone}fixed bottom-4 end-4 z-40 flex h-14 w-14 items-center justify-center rounded-full border-2 border-ink bg-primary text-on-primary shadow-lg transition-opacity duration-200 hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${buttonClear ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
         >
-          <Robot className="h-8 w-8" />
+          <LeafMark className="h-8 w-8" />
         </button>
       )}
 
@@ -491,8 +624,11 @@ const FloatingDoctor = () => {
         >
           <header className="flex shrink-0 items-center justify-between gap-3 border-b-2 border-ink bg-page px-4 py-3">
             <span className="flex items-center gap-2">
-              <Robot className="h-6 w-6 text-primary" />
-              <span className="text-[15px] font-bold">{copy.title}</span>
+              <LeafMark className="h-6 w-6 shrink-0 text-primary" />
+              <span className="flex min-w-0 flex-col">
+                <span className="text-[15px] font-bold leading-tight">{copy.title}</span>
+                <span className="text-[11px] leading-tight text-ink-soft">{copy.subtitle}</span>
+              </span>
             </span>
             <button
               type="button"
@@ -509,7 +645,21 @@ const FloatingDoctor = () => {
 
           <div ref={listRef} className="min-h-0 flex-1 space-y-2 overflow-y-auto overscroll-contain px-3 py-3">
             {messages.length === 0 && !busy && (
-              <p className="text-[13px] leading-[1.5] text-ink-soft">{copy.hint}</p>
+              <div className="space-y-3">
+                <p className="text-[13px] leading-[1.5] text-ink-soft">{copy.hint}</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {(STARTERS[lang] || STARTERS.en).map((starter) => (
+                    <button
+                      key={starter.label}
+                      type="button"
+                      onClick={() => send(starter.text)}
+                      className="rounded-full border border-line bg-surface px-2.5 py-1 text-[11px] font-semibold text-ink hover:border-primary hover:text-primary"
+                    >
+                      {starter.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
             )}
             {messages.map(bubble)}
             {busy && (
