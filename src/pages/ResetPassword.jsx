@@ -57,8 +57,10 @@ const ResetPassword = () => {
   const navigate = useNavigate();
 
   const [email, setEmail] = useState(params.get('email') || '');
-  // A link may name its code "code" or "token"; both are the same six digits.
-  const [code, setCode] = useState(params.get('code') || params.get('token') || '');
+  // A link from the shop carries an opaque token. An older link may carry six
+  // digits instead; both are accepted, and each goes to its own endpoint.
+  const [token] = useState(params.get('token') || '');
+  const [code, setCode] = useState(params.get('code') || '');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [shown, setShown] = useState(false);
@@ -68,7 +70,7 @@ const ResetPassword = () => {
   const submit = async (event) => {
     event.preventDefault();
     setError('');
-    if (!email.trim() || !code.trim()) {
+    if (!token && (!email.trim() || !code.trim())) {
       setError(copy.missing);
       return;
     }
@@ -82,11 +84,15 @@ const ResetPassword = () => {
     }
     setBusy(true);
     try {
-      await authApi.confirmPasswordReset({
-        email: email.trim(),
-        code: code.trim(),
-        new_password: password,
-      });
+      if (token) {
+        await authApi.confirmPasswordResetToken({ token, new_password: password });
+      } else {
+        await authApi.confirmPasswordReset({
+          email: email.trim(),
+          code: code.trim(),
+          new_password: password,
+        });
+      }
       toast.success(copy.done);
       navigate('/login', { replace: true });
     } catch (err) {
@@ -106,6 +112,7 @@ const ResetPassword = () => {
         <p className="mt-1 text-sm text-ink-soft">{copy.sub}</p>
 
         <form onSubmit={submit} className="mt-6 space-y-4">
+          {!token && (
           <label className="block text-sm">
             <span className="mb-1 block font-medium text-ink">{copy.email}</span>
             <input
@@ -117,7 +124,9 @@ const ResetPassword = () => {
               dir="ltr"
             />
           </label>
+          )}
 
+          {!token && (
           <label className="block text-sm">
             <span className="mb-1 block font-medium text-ink">{copy.code}</span>
             <input
@@ -129,6 +138,7 @@ const ResetPassword = () => {
               dir="ltr"
             />
           </label>
+          )}
 
           <label className="block text-sm">
             <span className="mb-1 block font-medium text-ink">{copy.password}</span>

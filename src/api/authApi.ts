@@ -30,6 +30,14 @@ export const authApi = {
     const response = await api.post('/auth/password-reset/request', { email });
     return response.data;
   },
+  // The link's way in: the token is the whole credential, so no address travels.
+  confirmPasswordResetToken: async (payload: {
+    token: string;
+    new_password: string;
+  }): Promise<{ status: string }> => {
+    const response = await api.post('/auth/password-reset/confirm-token', payload);
+    return response.data;
+  },
   confirmPasswordReset: async (payload: {
     email: string;
     code: string;
