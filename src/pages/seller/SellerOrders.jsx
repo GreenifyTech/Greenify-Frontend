@@ -13,8 +13,17 @@ const NEXT_STEP = {
   shipped: { status: 'delivered', icon: PackageCheck, key: 'seller_mark_delivered' },
 };
 
+// The card shows two amounts and they must not be confusable: what this
+// seller's items are worth, and what the buyer paid for the whole order with
+// shipping named separately.
+const AMOUNT_COPY = {
+  en: { items: 'Your items', total: 'Order total', shipping: 'shipping' },
+  ar: { items: 'قيمة أصنافك', total: 'إجمالي الطلب', shipping: 'الشحن' },
+};
+
 const SellerOrders = () => {
   const { t, lang } = useLang();
+  const amounts = AMOUNT_COPY[lang === 'ar' ? 'ar' : 'en'];
   const [lines, setLines] = useState([]);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState(null);
@@ -123,7 +132,16 @@ const SellerOrders = () => {
                   </div>
 
                   <div className="flex flex-col items-end gap-2">
-                    <span className="font-display text-lg font-bold">{formatPrice(line.subtotal, lang)}</span>
+                    <div className="text-end">
+                      <span className="block text-[11px] font-semibold text-ink-soft">{amounts.items}</span>
+                      <span className="font-display text-lg font-bold">{formatPrice(line.subtotal, lang)}</span>
+                      {line.order_total != null ? (
+                        <span className="mt-0.5 block text-[11px] text-ink-soft">
+                          {amounts.total} {formatPrice(line.order_total, lang)}
+                          {line.shipping_fee != null ? ` · ${amounts.shipping} ${formatPrice(line.shipping_fee, lang)}` : ''}
+                        </span>
+                      ) : null}
+                    </div>
                     {step ? (
                       <button
                         type="button"
@@ -168,12 +186,9 @@ const SellerOrders = () => {
                         </button>
                       )
                     ) : null}
-                    <Link
-                      to={`/orders/${line.order_id}`}
-                      className="text-xs font-semibold text-primary hover:underline"
-                    >
-                      {t('seller_view_order')}
-                    </Link>
+                    {/* No link to the order page here: /orders/:id is the buyer's own
+                        order and answers not found to a seller. The card above already
+                        carries the customer, the address, the items and both amounts. */}
                   </div>
                 </div>
               </li>
