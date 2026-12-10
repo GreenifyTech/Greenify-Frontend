@@ -78,7 +78,7 @@ const Cart = () => {
         </button>
       </header>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_340px]">
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,22rem)]">
         <ul className="space-y-3">
           {items.map((item) => (
             <li key={item.id} className="flex gap-4 rounded-2xl border border-line bg-surface p-3 sm:p-4">
