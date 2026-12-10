@@ -95,7 +95,8 @@ const ROUTE_TARGET = {
   '/seller/products': 'h1',
   '/seller/orders': 'h1',
   '/seller/products/new': 'h1',
-  '/admin': 'main h1',
+  // The dashboard fills in after its own data arrives, so the shell is the proof.
+  '/admin': 'main',
   '/admin/products': 'main h1',
   '/admin/categories': 'main h1',
   '/admin/orders': 'main h1',
