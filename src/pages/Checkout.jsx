@@ -83,6 +83,16 @@ const phoneOk = (value) => {
   return /^01\d{9}$/.test(international);
 };
 
+// Every field the courier needs says so on its own label. An empty field that
+// only reveals itself as required after Confirm is the customer's problem to
+// discover; the asterisk is the same one screen readers get as a word.
+const RequiredMark = () => (
+  <>
+    <span className="text-clay" aria-hidden="true"> *</span>
+    <span className="sr-only">required</span>
+  </>
+);
+
 const cardDigits = (value) => String(value || '').replace(/\D/g, '');
 const groupCardNumber = (value) => cardDigits(value).slice(0, 19).replace(/(.{4})/g, '$1 ').trim();
 const formatExpiry = (value) => {
@@ -307,11 +317,12 @@ const Checkout = () => {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block text-sm">
-              <span className="mb-1 block font-medium text-ink">{t('governorate')}</span>
+              <span className="mb-1 block font-medium text-ink">{t('governorate')}<RequiredMark /></span>
               <select
                 value={form.governorate}
                 onChange={update('governorate')}
                 disabled={!profileReady}
+                aria-required="true"
                 className={`${fieldClass} ${form.governorate ? '' : 'text-ink-soft'} ${profileReady ? '' : 'opacity-60'}`}
               >
                 {profileReady ? (
@@ -327,11 +338,12 @@ const Checkout = () => {
             </label>
 
             <label className="block text-sm">
-              <span className="mb-1 block font-medium text-ink">{t('checkout_name')}</span>
+              <span className="mb-1 block font-medium text-ink">{t('checkout_name')}<RequiredMark /></span>
               <input
                 value={form.name}
                 onChange={update('name')}
                 autoComplete="name"
+                aria-required="true"
                 className={`${fieldClass} ${fieldErrors.name ? 'border-danger' : ''}`}
                 dir="auto"
               />
@@ -339,15 +351,15 @@ const Checkout = () => {
             </label>
 
             <label className="block text-sm">
-              <span className="mb-1 block font-medium text-ink">{t('phone')}</span>
-              <input value={form.phone} onChange={update('phone')} inputMode="tel" autoComplete="tel" placeholder="01xxxxxxxxx" dir="ltr" className={`${fieldClass} ${fieldErrors.phone ? 'border-danger' : ''}`} />
+              <span className="mb-1 block font-medium text-ink">{t('phone')}<RequiredMark /></span>
+              <input value={form.phone} onChange={update('phone')} inputMode="tel" autoComplete="tel" aria-required="true" placeholder="01xxxxxxxxx" dir="ltr" className={`${fieldClass} ${fieldErrors.phone ? 'border-danger' : ''}`} />
               {fieldErrors.phone && <span className="mt-1 block text-xs text-danger">{fieldErrors.phone}</span>}
             </label>
           </div>
 
           <label className="block text-sm">
-            <span className="mb-1 block font-medium text-ink">{t('area')}</span>
-            <input value={form.area} onChange={update('area')} autoComplete="street-address" dir="auto" className={`${fieldClass} ${fieldErrors.area ? 'border-danger' : ''}`} />
+            <span className="mb-1 block font-medium text-ink">{t('area')}<RequiredMark /></span>
+            <input value={form.area} onChange={update('area')} autoComplete="street-address" aria-required="true" dir="auto" className={`${fieldClass} ${fieldErrors.area ? 'border-danger' : ''}`} />
             {fieldErrors.area && <span className="mt-1 block text-xs text-danger">{fieldErrors.area}</span>}
           </label>
 
