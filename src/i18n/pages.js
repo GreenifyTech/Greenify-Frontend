@@ -6,7 +6,7 @@ export const pageStrings = {
     pg_join: ' & ',
     pg_academic: 'Academic context',
     pg_university: 'Helwan National University',
-    pg_faculty: 'Faculty of Humanities, Commerce, and Business Administration',
+    pg_faculty: 'Faculty of Commerce and Business Administration',
     pg_program: 'Business Informatics and Digital Transformation (BIDT), graduation project 2026',
     pg_project_no: 'Project No. 15',
     pg_supervisors: 'Supervisors',

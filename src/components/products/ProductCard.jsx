@@ -53,11 +53,6 @@ const ProductCard = ({ product, onAddToCart }) => {
                 loading="lazy"
                 className="h-full w-full object-cover"
               />
-              {isPlant && (
-                <span className="absolute bottom-2 start-2 rounded-[2px] bg-page/90 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.06em] text-muted">
-                  {t('photo_species_tag')}
-                </span>
-              )}
             </>
           ) : (
             <div className="flex h-full w-full items-center justify-center px-6 py-5">

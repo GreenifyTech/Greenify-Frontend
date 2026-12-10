@@ -18,7 +18,7 @@ const team = [
       portfolio: "https://khalid-samy.vercel.app/"
     }
   },
-  { name: "Mahmoud Ahmed saad", id: "971221304" },
+  { name: "Mahmoud Ahmed Saad", id: "971221304" },
   { 
     name: "Hesham Amr Mohammed", 
     id: "971221386",

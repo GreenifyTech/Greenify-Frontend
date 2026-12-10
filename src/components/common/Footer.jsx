@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { useLang } from '../../context/LangContext';
 
 const TAGLINE = {
-  en: 'An Egyptian agricultural market: plants, seeds, soil, fertiliser, pots and tools from independent sellers, delivered to your door. Pay cash when it arrives.',
+  en: 'An Egyptian agricultural market: plants, seeds, soil, fertilizer, pots and tools from independent sellers, delivered to your door. Pay cash when it arrives.',
   ar: 'سوق زراعي مصري: نباتات وتقاوي وتربة وأسمدة وأصص وأدوات من بائعين مستقلين، لحد باب البيت. والدفع نقدًا عند الاستلام.',
 };
 

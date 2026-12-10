@@ -225,9 +225,6 @@ const ProductDetails = () => {
             ) : (
               <span className="font-semibold text-brand">{t('in_stock', { count: product.stock })}</span>
             )}
-            {viewers > 1 && !soldOut && (
-              <span className="ms-3 text-muted">{t('viewing_now', { count: viewers })}</span>
-            )}
           </p>
 
           {product.care &&

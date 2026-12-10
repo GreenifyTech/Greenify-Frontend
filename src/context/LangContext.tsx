@@ -139,7 +139,7 @@ const translations: Record<Lang, Record<string, string>> = {
  // Product Card
  'add': 'Add',
  'adding': 'Adding...',
- 'in_stock': '{{count}} In Stock',
+ 'in_stock': '{{count}} in stock',
  'low_stock': 'Only {{count}} Left!',
  'out_of_stock': 'Out of Stock',
  'FLOWERS': 'FLOWERS',
