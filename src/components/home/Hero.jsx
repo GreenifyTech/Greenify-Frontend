@@ -50,7 +50,11 @@ const Hero = () => {
       // Never wider than the screen itself: if anything on the page pushes the
       // hero wider than the viewport, the word still has to fit what the visitor
       // can see, not the box it was given.
-      const columnWidth = Math.min(480, frame.width, window.innerWidth) - 32;
+      // The advance width is not the ink: Aref Ruqaa's swashes and dots reach
+      // past the measured box, which is how the word was being cut at the right
+      // edge at 100 percent zoom. Fit to 93 percent of the column so the ink,
+      // not just the box, stays inside the picture and nothing scrolls.
+      const columnWidth = (Math.min(480, frame.width, window.innerWidth) - 32) * 0.93;
       // On a phone the hero is shorter, so the sign gives up part of its width
       // fill: frame and type come down together instead of a tall sign in a short
       // picture.

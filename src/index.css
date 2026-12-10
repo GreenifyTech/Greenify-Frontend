@@ -452,3 +452,44 @@ html[lang="ar"] span[class*="text-[10px]"] {
    keeps its quotes on the correct side. */
 .q-example::before { content: "\201C"; }
 .q-example::after { content: "\201D"; }
+
+/* Scrollbars belong to the page, not to the operating system. Before this the
+   page, the admin tables and the cart drawer each drew the platform's own bar:
+   a grey slab on a cream page in light mode and a bright one on the dark theme.
+   One rule paints every scroller in the page's own ink, thin, with a track you
+   can see through. Firefox reads the two standard properties, Chrome and Safari
+   read the ::-webkit- pseudo elements; both are given the same look. */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--ink) 24%, transparent) transparent;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--ink) 24%, transparent) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--ink) 24%, transparent);
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--ink) 38%, transparent);
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}

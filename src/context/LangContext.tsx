@@ -318,7 +318,14 @@ export const LangProvider = ({ children }: { children: ReactNode }) => {
   const extraDict = extra as Record<Lang, Record<string, string>>;
 
   const t = (key: string, data: Record<string, string | number> = {}) => {
-    let text: string = translations[lang]?.[key] ?? extraDict[lang]?.[key] ?? key;
+    const found = translations[lang]?.[key] ?? extraDict[lang]?.[key];
+    // A missing translation is our bug, never the customer's reading: the key
+    // goes to the console for us and an empty string goes to the screen, so no
+    // internal name like "doctor_busy" can ever appear in the interface.
+    if (found === undefined && import.meta.env.DEV) {
+      console.warn(`[i18n] missing translation: ${key} (${lang})`);
+    }
+    let text: string = found ?? '';
     if (typeof text === 'string') {
       Object.keys(data).forEach(k => {
         text = text.replace(`{{${k}}}`, String(data[k]));

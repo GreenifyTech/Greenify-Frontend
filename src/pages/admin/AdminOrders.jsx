@@ -121,7 +121,7 @@ const AdminOrders = () => {
                 {shown.map((order) => (
                   <tr key={order.id}>
                     <td className="px-4 py-3">
-                      <Link to={`/orders/${order.id}`} className="font-semibold text-primary hover:underline">
+                      <Link to={`/admin/orders/${order.id}`} className="font-semibold text-primary hover:underline">
                         {t('order_number', { id: order.id })}
                       </Link>
                       {order.user?.full_name ? (

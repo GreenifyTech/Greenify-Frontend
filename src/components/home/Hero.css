@@ -5,7 +5,10 @@
 .hero {
   position: relative;
   width: 100%;
-  height: 600px;
+  /* Height follows the viewport instead of a fixed 600px, so browser zoom and a
+     short window cannot clip the text block. The floor keeps the photograph
+     readable; the ceiling stops it from swallowing the whole screen. */
+  height: clamp(430px, 82svh, 600px);
   overflow: hidden;
   background: #0e6b47;
 }
@@ -52,8 +55,8 @@
   right: 0;
   left: 0;
   bottom: 0;
-  max-width: 480px;
-  padding: 0 16px 60px;
+  max-width: min(480px, calc(100% - 32px));
+  padding: 0 16px clamp(28px, 6svh, 60px);
   color: #f4f5ef;
 }
 
@@ -61,6 +64,9 @@
   margin: 0;
   padding: 0;
   font-weight: 700;
+  /* The wordmark scales against this box, not the whole viewport. */
+  container-type: inline-size;
+  max-width: 100%;
 }
 
 .hero__sign {
@@ -70,7 +76,10 @@
   /* The script measures the word and sets the final size, but that happens after
      the webfont resolves. Until then this size has to fit on its own, so it is
      tied to the viewport and capped: the longest word we use cannot overflow. */
-  font-size: clamp(2rem, 8.5vw, 4.6rem);
+  /* Nowrap is what keeps the wordmark unbroken, so the size has to answer to
+     the box it sits in: the viewport width, the viewport height, and the text
+     block's own width, whichever is tightest. */
+  font-size: min(4.6rem, max(1.6rem, min(8.5vw, 11svh, 15cqw)));
   line-height: 1.1;
   letter-spacing: 0;
   white-space: nowrap;

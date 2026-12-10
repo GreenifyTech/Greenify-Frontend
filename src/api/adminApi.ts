@@ -17,7 +17,7 @@ export const adminApi = {
     return response.data;
   },
 
-  getActivity: async (params: { entity_type?: string; action?: string; q?: string; limit?: number } = {}): Promise<ActivityRow[]> => {
+  getActivity: async (params: { entity_type?: string; action?: string; q?: string; limit?: number; date_from?: string; date_to?: string } = {}): Promise<ActivityRow[]> => {
     const response = await api.get<ActivityRow[]>('/admin/activity', { params });
     return response.data;
   },
@@ -62,6 +62,10 @@ export const adminApi = {
 
   getOrders: async (params?: { status?: string; page?: number; page_size?: number }): Promise<Order[]> => {
     const response = await api.get<Order[]>('/admin/orders', { params });
+    return response.data;
+  },
+  getOrder: async (orderId: number | string): Promise<any> => {
+    const response = await api.get(`/admin/orders/${orderId}`);
     return response.data;
   },
   updateOrderStatus: async (orderId: number, status: string): Promise<Order> => {

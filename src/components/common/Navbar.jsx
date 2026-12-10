@@ -2,7 +2,7 @@ import Logo from './Logo';
 import { useContext, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
-  Flower2, Globe, House, Info, LayoutDashboard, LogIn, LogOut, Menu, Moon, Phone,
+  DoorOpen, Flower2, Globe, House, Info, LayoutDashboard, LogIn, Menu, Moon, Phone,
   Search, ShoppingBag, Sprout, Stethoscope, Store, Sun, User, X,
 } from 'lucide-react';
 import { AuthContext } from '../../context/AuthContext';
@@ -19,6 +19,21 @@ const Chip = ({ as: Tag = 'button', icon: Icon, label, children, className = '',
   <Tag className={`btn2 !min-h-[34px] !gap-1 !px-2 !text-[13px] ${className}`} {...rest}>
     <Icon size={ICON} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
     <span className={labelClass} dir="auto">{label}</span>
+    {children}
+  </Tag>
+);
+
+/* A control whose word has gone. The tooltip is the label: it is the title
+   attribute, so it appears on hover on a desktop and is read out as the name
+   of the button by a screen reader, and it needs no JavaScript. */
+const IconButton = ({ as: Tag = 'button', icon: Icon, label, className = '', children, ...rest }) => (
+  <Tag
+    className={`btn2 relative !min-h-[34px] !px-2 ${className}`}
+    aria-label={label}
+    title={label}
+    {...rest}
+  >
+    <Icon size={ICON} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
     {children}
   </Tag>
 );
@@ -90,10 +105,12 @@ const Navbar = () => {
     { name: lang === 'ar' ? 'عن المشروع' : 'About', path: '/about' },
   ];
 
+  const langLabel = lang === 'en' ? 'العربية' : 'English';
+  // The drawer keeps the words, because it has the room and a phone user has no
+  // hover to reveal a tooltip with.
   const themeLabel = lang === 'ar'
     ? (theme === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن')
     : (theme === 'dark' ? 'Light mode' : 'Dark mode');
-  const langLabel = lang === 'en' ? 'العربية' : 'English';
 
   const searchField = (id) => (
     <form onSubmit={submitSearch} role="search" className="relative w-full">
@@ -117,12 +134,12 @@ const Navbar = () => {
             <Logo size={32} />
           </Link>
 
-          <nav aria-label={t('pg_nav_main')} className="hidden shrink-0 items-center gap-x-4 xl:flex">
+          <nav aria-label={t('pg_nav_main')} className="hidden min-w-0 items-center gap-x-3 xl:flex 2xl:gap-x-4">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
-                className="navlink"
+                className="navlink whitespace-nowrap"
                 aria-current={pathname === link.path ? 'page' : undefined}
               >
                 {link.name}
@@ -136,11 +153,19 @@ const Navbar = () => {
               <Search size={ICON} strokeWidth={1.75} aria-hidden="true" />
             </Link>
 
-            <Chip type="button" onClick={toggleTheme} icon={theme === 'dark' ? Sun : Moon} label={themeLabel} aria-label={themeLabel} title={themeLabel} labelClass="hidden sm:inline xl:hidden 2xl:inline" className="hidden sm:inline-flex" />
+            <IconButton
+              type="button"
+              onClick={toggleTheme}
+              icon={theme === 'dark' ? Sun : Moon}
+              label={theme === 'dark' ? (lang === 'ar' ? 'خلي الوضع الفاتح' : 'Switch to light mode') : (lang === 'ar' ? 'خلي الوضع الداكن' : 'Switch to dark mode')}
+            />
             <Chip type="button" onClick={toggleLang} icon={Globe} label={langLabel} aria-label={t('language_toggle')} className="hidden sm:inline-flex" />
-            <Link to="/cart" className="btn2 relative !min-h-[34px] !gap-1 !px-2 !text-[13px]" aria-label={`${t('cart')} (${itemCount})`}>
-              <ShoppingBag size={ICON} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
-              <span className="hidden sm:inline" dir="auto">{t('cart')}</span>
+            <IconButton
+              as={Link}
+              to="/cart"
+              icon={ShoppingBag}
+              label={itemCount > 0 ? `${t('cart')} (${itemCount})` : t('cart')}
+            >
               {itemCount > 0 && (
                 <span
                   aria-hidden="true"
@@ -149,8 +174,8 @@ const Navbar = () => {
                   {itemCount}
                 </span>
               )}
-            </Link>
-            <Chip as={Link} to="/support" icon={Phone} label={t('support_contact')} className="hidden 2xl:inline-flex" />
+            </IconButton>
+            <Chip as={Link} to="/support" icon={Phone} label={t('support_contact')} className="hidden lg:inline-flex" />
             {isSeller && (
               <Chip as={Link} to="/seller" icon={Store} label={t('seller_hub')} className="hidden xl:inline-flex" />
             )}
@@ -159,8 +184,8 @@ const Navbar = () => {
             )}
             {user ? (
               <>
-                <Chip as={Link} to="/profile" icon={User} label={t('profile')} className="hidden sm:inline-flex" />
-                <Chip type="button" onClick={logout} icon={LogOut} label={t('logout')} className="hidden sm:inline-flex" />
+                <IconButton as={Link} to="/profile" icon={User} label={t('profile')} />
+                <IconButton type="button" onClick={logout} icon={DoorOpen} label={t('logout')} />
               </>
             ) : (
               <Chip as={Link} to="/login" icon={LogIn} label={t('login')} />

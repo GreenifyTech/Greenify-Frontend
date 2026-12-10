@@ -148,28 +148,39 @@ const AdminDashboard = () => {
         </div>
       </header>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-y border-line py-2.5">
-        <p className="text-[13px] text-ink-soft">
-          {data.sample.included ? t('dash_sample_on') : t('dash_sample_off')}
-        </p>
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-4 border-y border-line py-2.5">
+        <div className="flex flex-col gap-1">
+          <span className="text-[13px] font-semibold text-ink">{t('dash_sample_toggle')}</span>
+          <span className="text-[12px] text-ink-soft">
+            {data.sample.included ? t('dash_sample_on') : t('dash_sample_off')}
+          </span>
+        </div>
+        {/* The knob used to sit on the pill's edge and spill past it, jammed
+            against its own label. It now travels inside a track that is wider
+            than the knob on both sides, and the label is the row's own text on
+            the other side, with a gap between them. */}
         <button
           type="button"
           role="switch"
           aria-checked={data.sample.included}
+          aria-label={t('dash_sample_toggle')}
+          title={t('dash_sample_toggle')}
           onClick={() => {
             const next = new URLSearchParams(params);
             if (includeSample) next.delete('sample');
             else next.set('sample', '1');
             setParams(next, { replace: true });
           }}
-          className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[12px] font-semibold transition ${
-            data.sample.included ? 'border-accent bg-accent/10 text-ink' : 'border-line bg-surface-2 text-ink-soft hover:border-primary'
-          }`}
+          className="shrink-0 rounded-full p-1 outline-offset-2 transition hover:bg-surface-2"
         >
-          <span className={`h-3.5 w-6 rounded-full ${data.sample.included ? 'bg-accent' : 'bg-line'}`}>
-            <span className={`block h-3 w-3 translate-y-[1px] rounded-full bg-white transition ${data.sample.included ? 'translate-x-[13px]' : 'translate-x-[2px]'}`} />
+          <span
+            aria-hidden="true"
+            className={`flex h-5 w-9 items-center rounded-full px-0.5 transition ${
+              data.sample.included ? 'justify-end bg-accent' : 'justify-start bg-line'
+            }`}
+          >
+            <span className="block h-4 w-4 rounded-full bg-white shadow-sm transition" />
           </span>
-          {t('dash_sample_toggle')}
         </button>
       </div>
 

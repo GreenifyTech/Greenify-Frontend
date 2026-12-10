@@ -1,4 +1,5 @@
 import Logo, { Emblem } from '../common/Logo';
+import { ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLang } from '../../context/LangContext';
 
@@ -34,8 +35,12 @@ const Footer = () => {
               <Logo size={15} />
             </Link>
             <p className="mt-2 max-w-[34ch] text-[14px] leading-[1.5] text-muted">{TAGLINE[lang] || TAGLINE.en}</p>
-            <Link to="/about" className="mt-2 inline-flex text-[14px] font-semibold text-ink underline decoration-line underline-offset-4 transition-colors hover:text-accent">
+            <Link
+              to="/about"
+              className="btn2 mt-3 !min-h-[38px] !gap-1.5 !px-3 !text-[13px]"
+            >
               {lang === 'ar' ? 'عن المشروع' : 'About the project'}
+              <ArrowLeft size={14} className="rtl:rotate-0 ltr:rotate-180" aria-hidden="true" />
             </Link>
           </div>
 
@@ -46,6 +51,7 @@ const Footer = () => {
           ])}
 
           {column(t('ecosystem'), [
+            { to: '/support', label: t('support_contact') },
             { to: '/ai-doctor', label: t('ai_doctor') },
             { to: '/plant-tips', label: t('care_tips') },
             { to: '/plant-medicines', label: t('medicine_cabinet') },
