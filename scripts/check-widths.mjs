@@ -173,6 +173,9 @@ const probe = (width, route, nonce) => `<!doctype html>
     };
     const targets = [['header', 'header']];
     if (routeTarget[route]) targets.push(['main element', routeTarget[route]]);
+    // The hero is not inside main, so it is guarded on its own: the wordmark is
+    // sized by script and that is exactly where a word can end up cut at the edge.
+    if (route === '/') targets.push(['hero headline', '.hero__sign'], ['hero text', '.hero__text']);
     if (route === '/products') targets.push(['product card', 'article']);
     for (const [name, selector] of targets) {
       const root = doc.querySelector(selector);
