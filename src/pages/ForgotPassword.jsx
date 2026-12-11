@@ -6,7 +6,7 @@ import { authApi } from '../api/authApi';
 import { useLang } from '../context/LangContext';
 
 const fieldClass =
-  'w-full rounded-xl border border-field-line bg-page px-3 py-2.5 text-sm text-ink focus:border-primary';
+  'w-full rounded-xl border border-field-line bg-page min-h-[44px] px-3 py-2.5 text-sm text-ink focus:border-primary';
 
 /**
  * Password reset. The screen reports which of three things the shop did, never

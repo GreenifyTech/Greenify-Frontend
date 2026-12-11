@@ -98,12 +98,12 @@ const Home = () => {
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder={t('search_placeholder')}
-                  className="w-full rounded-xl border border-line bg-surface py-3 ps-10 pe-3 text-sm text-ink placeholder:text-ink-soft/70 focus:border-primary"
+                  className="field ps-10 pe-3 text-[15px] placeholder:text-ink-soft/70"
                 />
               </div>
               <button
                 type="submit"
-                className="rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90"
+                className="btn btn-sm px-5"
               >
                 {t('search')}
               </button>
@@ -121,7 +121,7 @@ const Home = () => {
                     <button
                       type="button"
                       onClick={() => window.dispatchEvent(new CustomEvent('greenify:open-doctor'))}
-                      className="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90"
+                      className="btn btn-sm px-4"
                     >
                       {t('doctor_card_cta')}
                     </button>
@@ -248,7 +248,7 @@ const Home = () => {
           </div>
           <Link
             to="/sell"
-            className="shrink-0 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90"
+            className="btn btn-sm shrink-0 px-5"
           >
             {t('seller_band_cta')}
           </Link>

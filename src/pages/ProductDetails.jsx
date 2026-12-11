@@ -268,7 +268,7 @@ const ProductDetails = () => {
                   type="button"
                   onClick={() => setQuantity((value) => Math.max(1, value - 1))}
                   disabled={quantity <= 1 || soldOut}
-                  className="p-2.5 text-ink disabled:opacity-40"
+                  className="flex h-10 w-10 items-center justify-center text-ink disabled:opacity-40"
                   aria-label={t('quantity')}
                 >
                   <Minus size={16} aria-hidden="true" />
@@ -278,7 +278,7 @@ const ProductDetails = () => {
                   type="button"
                   onClick={() => setQuantity((value) => Math.min(maxQuantity, value + 1))}
                   disabled={quantity >= maxQuantity || soldOut}
-                  className="p-2.5 text-ink disabled:opacity-40"
+                  className="flex h-10 w-10 items-center justify-center text-ink disabled:opacity-40"
                   aria-label={t('quantity')}
                 >
                   <Plus size={16} aria-hidden="true" />

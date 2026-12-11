@@ -102,7 +102,7 @@ const Cart = () => {
                     onClick={() => remove(item)}
                     disabled={busyId === item.id}
                     aria-label={`${t('remove')}: ${productLineName(item, lang)}`}
-                    className="rounded-lg p-1.5 text-ink-soft hover:bg-surface-2 hover:text-danger disabled:opacity-40"
+                    className="flex h-10 w-10 items-center justify-center rounded-[4px] text-ink-soft hover:bg-surface-2 hover:text-danger disabled:opacity-40"
                   >
                     <Trash2 size={16} aria-hidden="true" />
                   </button>
@@ -110,25 +110,25 @@ const Cart = () => {
                 <p className="text-sm text-ink-soft">{formatPrice(item.discount_price ?? item.price, lang)}</p>
 
                 <div className="mt-auto flex items-center justify-between gap-2">
-                  <div className="flex items-center rounded-xl border border-line">
+                  <div className="flex items-center rounded-[4px] border border-line">
                     <button
                       type="button"
                       onClick={() => changeQuantity(item, item.quantity - 1)}
                       disabled={item.quantity <= 1 || busyId === item.id}
-                      className="p-1.5 text-ink disabled:opacity-40"
+                      className="flex h-10 w-10 items-center justify-center text-ink disabled:opacity-40"
                       aria-label={t('quantity')}
                     >
-                      <Minus size={14} aria-hidden="true" />
+                      <Minus size={16} aria-hidden="true" />
                     </button>
-                    <span className="w-8 text-center text-sm font-semibold" aria-live="polite">{item.quantity}</span>
+                    <span className="w-10 text-center text-[15px] font-semibold" aria-live="polite">{item.quantity}</span>
                     <button
                       type="button"
                       onClick={() => changeQuantity(item, item.quantity + 1)}
                       disabled={busyId === item.id}
-                      className="p-1.5 text-ink disabled:opacity-40"
+                      className="flex h-10 w-10 items-center justify-center text-ink disabled:opacity-40"
                       aria-label={t('quantity')}
                     >
-                      <Plus size={14} aria-hidden="true" />
+                      <Plus size={16} aria-hidden="true" />
                     </button>
                   </div>
                   <span className="whitespace-nowrap font-display font-bold text-clay">{formatPrice(item.subtotal, lang)}</span>
