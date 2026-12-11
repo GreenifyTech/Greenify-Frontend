@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useLang } from '../context/LangContext';
+import { btn } from '../components/ui/button';
 
 const TICKS = Array.from({ length: 11 }, (_, index) => index * 20);
 
@@ -29,6 +30,7 @@ const COPY = {
       { zone: [15, 20], ends: ['Dry', 'Soaked'], best: { pre: 'Best: ', num: '2-3', post: ' cm of soil dry' } },
       { zone: [80, 40], ends: ['0 %', '100 %'], best: { pre: 'Best: ', num: '40-60', post: ' % humidity' } },
       { zone: [64, 48], ends: ['10 °', '35 °'], best: { pre: 'Best: ', num: '18-24', post: ' °C' } },
+
     ],
   },
   ar: {
@@ -61,6 +63,7 @@ const PlantTips = () => {
           <symbol id="tk" viewBox="0 0 200 16">
             <line x1="0" y1="8" x2="200" y2="8" stroke="currentColor" strokeWidth="1" />
             {TICKS.map((x) => (
+
               <line key={x} x1={x} y1="1" x2={x} y2="15" stroke="currentColor" strokeWidth="1" />
             ))}
           </symbol>
@@ -93,6 +96,7 @@ const PlantTips = () => {
       <section className="greenfield mt-12">
         <div className="mx-auto grid w-full max-w-[1200px] items-center gap-8 px-[clamp(16px,4vw,32px)] py-[clamp(40px,6vw,64px)] md:grid-cols-[3fr_2fr]">
           <div>
+
             <p
               className="lab inline-block"
               style={{ background: 'var(--warn)', color: 'var(--on-warn)', borderRadius: 'var(--r1)', padding: '4px 12px' }}
@@ -106,7 +110,7 @@ const PlantTips = () => {
               {t('yellow_leaf_desc')}
             </p>
             <div className="mt-6">
-              <Link to="/products" className="btn">{t('explore_collection')}</Link>
+              <Link to="/products" className={`${btn('primary')} inline-flex`}>{t('explore_collection')}</Link>
             </div>
           </div>
 
@@ -125,6 +129,7 @@ const PlantTips = () => {
       </section>
 
       <div className="mx-auto w-full max-w-[1200px] px-[clamp(16px,4vw,32px)] py-[clamp(32px,5vw,48px)]" />
+
     </div>
   );
 };

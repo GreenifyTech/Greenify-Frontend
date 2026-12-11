@@ -5,6 +5,7 @@ import { useLang } from '../../context/LangContext';
 import { formatPrice } from '../../utils/formatCurrency';
 import ProductIllustration from './ProductIllustration';
 import SafeImage, { staticProductUrl } from '../common/SafeImage';
+import { btn } from '../ui/button';
 
 const ProductCard = ({ product, onAddToCart }) => {
   const { t, tCount, lang } = useLang();
@@ -29,6 +30,7 @@ const ProductCard = ({ product, onAddToCart }) => {
   const isPlant = product.category?.name === 'Plants' || product.category?.name_ar === 'نباتات';
 
   const handleAdd = async (event) => {
+
     event.preventDefault();
     event.stopPropagation();
     if (soldOut || isAdding) return;
@@ -93,6 +95,7 @@ const ProductCard = ({ product, onAddToCart }) => {
           className="line-clamp-2 font-display text-[16px] font-semibold leading-snug text-ink transition-colors hover:text-brand sm:text-[18px]"
         >
           {title}
+
         </Link>
 
         {product.seller?.full_name && (
@@ -114,7 +117,7 @@ const ProductCard = ({ product, onAddToCart }) => {
             disabled={soldOut || isAdding}
             aria-label={soldOut ? `${t('out_of_stock')}: ${title}` : `${t('add_to_cart')}: ${title}`}
             aria-busy={isAdding}
-            className="btn2 w-full whitespace-nowrap"
+            className={`${btn('secondary')} inline-flex w-full whitespace-nowrap`}
           >
             {!soldOut && <Plus size={16} aria-hidden="true" />}
             <span>{soldOut ? t('out_of_stock') : isAdding ? t('adding') : t('add_to_cart')}</span>
