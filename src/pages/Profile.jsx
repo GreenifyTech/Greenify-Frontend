@@ -486,7 +486,7 @@ const Profile = () => {
                           className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-6 bg-surface-2 border border-line rounded-3xl hover:border-emerald-400 transition-all group shadow-sm"
                         >
                           <div className="flex items-center gap-5 mb-4 sm:mb-0">
-                            <div className="w-12 h-12 bg-surface rounded-xl flex items-center justify-center text-primary shadow-sm border border-line ">
+                            <div className="w-12 h-12 bg-surface rounded-medium flex items-center justify-center text-primary shadow-sm border border-line ">
                               <Package size={24} />
                             </div>
                             <div>

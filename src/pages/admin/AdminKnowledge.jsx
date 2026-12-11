@@ -227,7 +227,7 @@ const AdminKnowledge = () => {
                       value={form.ref_document ?? ''}
                       onChange={(event) => setForm({ ...form, ref_document: event.target.value })}
                       dir="auto"
-                      className="mt-0.5 w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-primary focus:outline-none"
+                      className="mt-0.5 w-full rounded-medium border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-primary focus:outline-none"
                     />
                   </div>
                   <div>
@@ -239,7 +239,7 @@ const AdminKnowledge = () => {
                       value={form.ref_page ?? ''}
                       onChange={(event) => setForm({ ...form, ref_page: event.target.value })}
                       dir="auto"
-                      className="mt-0.5 w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-primary focus:outline-none"
+                      className="mt-0.5 w-full rounded-medium border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-primary focus:outline-none"
                     />
                   </div>
                 </div>
@@ -252,7 +252,7 @@ const AdminKnowledge = () => {
                   dir="auto"
                   value={form.ref_text ?? ''}
                   onChange={(event) => setForm({ ...form, ref_text: event.target.value })}
-                  className="mt-0.5 w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-primary focus:outline-none"
+                  className="mt-0.5 w-full rounded-medium border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-primary focus:outline-none"
                 />
               </div>
 
@@ -262,7 +262,7 @@ const AdminKnowledge = () => {
                     type="button"
                     onClick={reset}
                     disabled={busy}
-                    className="inline-flex items-center gap-2 rounded-xl border border-line px-4 py-2 text-sm font-semibold text-ink-soft transition hover:border-primary disabled:opacity-50"
+                    className="inline-flex items-center gap-2 rounded-medium border border-line px-4 py-2 text-sm font-semibold text-ink-soft transition hover:border-primary disabled:opacity-50"
                   >
                     <RotateCcw size={15} />
                     {t('kb_reset')}

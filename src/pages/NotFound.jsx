@@ -18,7 +18,7 @@ const NotFound = () => {
         <Link to="/products" className="inline-flex items-center gap-2 rounded-medium bg-primary px-5 py-3 text-sm font-semibold text-on-primary">
           <ArrowLeft size={16} className="rtl:rotate-180" aria-hidden="true" /> {t('not_found_shop')}
         </Link>
-        <Link to="/" className="rounded-xl border border-line px-5 py-3 text-sm font-semibold text-ink">
+        <Link to="/" className="rounded-medium border border-line px-5 py-3 text-sm font-semibold text-ink">
           {t('not_found_home')}
         </Link>
       </div>

@@ -68,7 +68,7 @@ const Login = () => {
         <h1 className="mt-4 font-display text-2xl font-extrabold text-ink md:text-3xl">{t('login_title')}</h1>
         <p className="mt-1 text-sm text-ink-soft">{t('login_sub')}</p>
         {reason === 'doctor' && (
-          <p className="mt-3 rounded-xl border border-line bg-page px-3 py-2 text-sm text-ink">
+          <p className="mt-3 rounded-medium border border-line bg-page px-3 py-2 text-sm text-ink">
             {t('login_doctor_reason')}
           </p>
         )}

@@ -158,7 +158,7 @@ const Home = () => {
                 </div>
               </div>
             </div>
-            <span className="absolute -bottom-3 -start-3 rounded-xl bg-wheat px-3 py-1 text-xs font-bold text-on-wheat">
+            <span className="absolute -bottom-3 -start-3 rounded-medium bg-wheat px-3 py-1 text-xs font-bold text-on-wheat">
               {lang === 'ar' ? 'شحن لكل المحافظات' : 'Ships across Egypt'}
             </span>
           </div>

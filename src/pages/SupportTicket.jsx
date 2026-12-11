@@ -133,7 +133,7 @@ const SupportTicket = () => {
               value={body}
               onChange={(event) => setBody(event.target.value)}
               placeholder={t('support_reply_ph')}
-              className="w-full rounded-xl border border-line bg-page px-3 py-2 text-ink outline-none focus:border-primary"
+              className="w-full rounded-medium border border-line bg-page px-3 py-2 text-ink outline-none focus:border-primary"
             />
           </label>
           <div className="mt-3 flex flex-wrap items-center gap-3">

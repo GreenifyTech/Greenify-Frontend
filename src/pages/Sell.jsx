@@ -75,7 +75,7 @@ const COPY = {
 };
 
 const field =
-  'w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink outline-none transition-colors focus:border-primary';
+  'w-full rounded-medium border border-line bg-surface px-3 py-2 text-sm text-ink outline-none transition-colors focus:border-primary';
 const label = 'mb-1 block text-xs font-semibold text-ink-soft';
 
 const emptyForm = { shop_name: '', governorate: '', phone: '', sells: '' };
@@ -238,7 +238,7 @@ const Sell = () => {
           <button
             type="button"
             onClick={() => setEditing(true)}
-            className="mt-4 inline-flex items-center gap-2 rounded-xl border border-line px-4 py-2 text-sm font-semibold text-ink hover:border-primary hover:text-primary"
+            className="mt-4 inline-flex items-center gap-2 rounded-medium border border-line px-4 py-2 text-sm font-semibold text-ink hover:border-primary hover:text-primary"
           >
             <PencilLine size={15} aria-hidden="true" />
             {copy.edit}
@@ -278,7 +278,7 @@ const Sell = () => {
           <button
             type="button"
             onClick={() => setEditing(true)}
-            className="mt-4 inline-flex rounded-xl border border-line px-4 py-2 text-sm font-semibold text-ink hover:border-primary hover:text-primary"
+            className="mt-4 inline-flex rounded-medium border border-line px-4 py-2 text-sm font-semibold text-ink hover:border-primary hover:text-primary"
           >
             {copy.again}
           </button>

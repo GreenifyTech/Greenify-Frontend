@@ -272,7 +272,7 @@ const Checkout = () => {
           <Link to={`/orders/${placed.order_id}`} className="rounded-medium bg-primary px-5 py-3 text-sm font-semibold text-on-primary">
             {t('view_order')}
           </Link>
-          <Link to="/products" className="rounded-xl border border-line px-5 py-3 text-sm font-semibold text-ink">
+          <Link to="/products" className="rounded-medium border border-line px-5 py-3 text-sm font-semibold text-ink">
             {t('continue_shopping')}
           </Link>
         </div>

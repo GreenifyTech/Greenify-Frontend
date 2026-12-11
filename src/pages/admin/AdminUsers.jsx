@@ -94,7 +94,7 @@ const AdminUsers = () => {
           onChange={(event) => setQuery(event.target.value)}
           placeholder={t('adm_search_users')}
           aria-label={t('adm_search_users')}
-          className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink outline-none ps-9 focus:border-primary"
+          className="w-full rounded-medium border border-line bg-surface px-3 py-2 text-sm text-ink outline-none ps-9 focus:border-primary"
         />
       </div>
 

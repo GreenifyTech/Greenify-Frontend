@@ -112,7 +112,7 @@ const SellerProductForm = () => {
     );
   }
 
-  const field = 'mt-1 w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm';
+  const field = 'mt-1 w-full rounded-medium border border-line bg-surface px-3 py-2 text-sm';
   const label = 'text-xs font-semibold text-ink-soft';
 
   return (

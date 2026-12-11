@@ -207,7 +207,7 @@ const AiDoctor = () => {
                 <button
                   type="button"
                   onClick={() => fileRef.current?.click()}
-                  className="inline-flex items-center gap-2 rounded-xl border border-line px-3 py-2 text-sm font-semibold text-ink hover:border-primary hover:text-primary"
+                  className="inline-flex items-center gap-2 rounded-medium border border-line px-3 py-2 text-sm font-semibold text-ink hover:border-primary hover:text-primary"
                 >
                   {photoUrl ? <Camera size={16} aria-hidden="true" /> : <ImagePlus size={16} aria-hidden="true" />}
                   {copy.photo_choose}
@@ -362,7 +362,7 @@ const AiDoctor = () => {
                   setSymptoms((current) => (current ? current + ' ' + extra : extra));
                   setResult(null);
                 }}
-                className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-line px-3 py-2 text-xs font-semibold text-ink hover:border-primary hover:text-primary"
+                className="mt-3 inline-flex items-center gap-1.5 rounded-medium border border-line px-3 py-2 text-xs font-semibold text-ink hover:border-primary hover:text-primary"
               >
                 <Check size={14} aria-hidden="true" />
                 {copy.ask_again}
@@ -408,7 +408,7 @@ const AiDoctor = () => {
           <div className="mt-4 flex flex-wrap gap-2">
             <Link
               to="/plant-medicines"
-              className="rounded-xl border border-line px-4 py-2.5 text-sm font-semibold hover:border-primary hover:text-primary"
+              className="rounded-medium border border-line px-4 py-2.5 text-sm font-semibold hover:border-primary hover:text-primary"
             >
               {t('doctor_shop_care')}
             </Link>
@@ -420,7 +420,7 @@ const AiDoctor = () => {
                 setDuration('');
                 clearPhoto();
               }}
-              className="rounded-xl px-4 py-2.5 text-sm font-semibold text-ink-soft hover:text-primary"
+              className="rounded-medium px-4 py-2.5 text-sm font-semibold text-ink-soft hover:text-primary"
             >
               {t('doctor_again')}
             </button>

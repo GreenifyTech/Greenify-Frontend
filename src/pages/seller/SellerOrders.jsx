@@ -147,7 +147,7 @@ const SellerOrders = () => {
                         type="button"
                         onClick={() => advance(line)}
                         disabled={busyId === line.item_id}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-line px-3 py-2 text-xs font-semibold transition-colors hover:border-primary hover:text-primary disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 rounded-medium border border-line px-3 py-2 text-xs font-semibold transition-colors hover:border-primary hover:text-primary disabled:opacity-50"
                       >
                         {busyId === line.item_id ? (
                           <Loader2 size={14} className="animate-spin" aria-hidden="true" />

@@ -301,7 +301,7 @@ const OrderDetail = () => {
               <button
                 type="button"
                 onClick={() => setConfirming(true)}
-                className="mt-5 w-full rounded-xl border border-line px-4 py-2.5 text-sm font-semibold text-danger transition-colors hover:border-danger"
+                className="mt-5 w-full rounded-medium border border-line px-4 py-2.5 text-sm font-semibold text-danger transition-colors hover:border-danger"
               >
                 {t('cancel_order')}
               </button>
@@ -336,7 +336,7 @@ const OrderDetail = () => {
             <p className="font-semibold">{t('need_help')}</p>
             <Link
               to="/support"
-              className="mt-3 block rounded-xl border border-line px-4 py-2.5 text-center text-sm font-semibold hover:border-primary hover:text-primary"
+              className="mt-3 block rounded-medium border border-line px-4 py-2.5 text-center text-sm font-semibold hover:border-primary hover:text-primary"
             >
               {t('contact_support')}
             </Link>
