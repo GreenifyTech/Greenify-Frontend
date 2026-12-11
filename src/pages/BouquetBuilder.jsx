@@ -11,6 +11,7 @@ import { AuthContext } from '../context/AuthContext';
 import { formatPrice } from '../utils/formatCurrency';
 import { useLang } from '../context/LangContext';
 import { FIELD, FIELD_TEXT } from '../components/ui/field';
+import { btn } from '../components/ui/button';
 
 const FLOWER_TYPES = [
   { id: 'rose', name: 'Rose', label: { en: 'Rose', ar: 'ورد' }, price: 5, icon: '🌹' },
@@ -61,6 +62,7 @@ const COPY = {
     placeOrder: 'Place Order',
     bouquetName: 'Botanical Creation',
     maxFlowers: 'Maximum 6 flower types per bouquet.',
+
     maxColors: 'Limit: 3 colors per palette.',
     pickFlower: 'Please select at least one flower type',
     pickColor: 'Please select at least one color',
@@ -93,6 +95,7 @@ const COPY = {
     ordering: 'ما تطلبه',
     nothing: 'لم تختر شيئاً بعد',
     summaryNote: 'هذا بالضبط ما يستلمه المنسّق. رسم توضيحي للتنسيقة قادم.',
+
     creation: 'باقتك',
     total: 'الإجمالي',
     order: 'اطلب التنسيقة',
@@ -125,6 +128,7 @@ const COPY = {
 const stems = (lang, n) => {
   if (lang !== 'ar') return `${n} ${n === 1 ? 'stem' : 'stems'}`;
   if (n === 1) return 'ساق واحدة';
+
   if (n === 2) return 'ساقان';
   if (n <= 10) return `${n} سيقان`;
   return `${n} ساقاً`;
@@ -157,6 +161,7 @@ const BouquetBuilder = () => {
       .then((rows) => setCatalogue(rows))
       .catch(() => setCatalogue([]));
     fetchSavedBouquets();
+
   }, []);
 
   const handleReference = async (event) => {
@@ -189,6 +194,7 @@ const BouquetBuilder = () => {
     try {
       const data = await bouquetApi.getMyBouquets();
       setSavedBouquets(data);
+
     } catch (error) {
       console.error("Failed to fetch bouquets", error);
     } finally {
@@ -216,11 +222,11 @@ const BouquetBuilder = () => {
     }
   };
 
-
   const handleSubmit = async () => {
     if (selectedFlowers.length === 0) {
       toast.error(c.pickFlower);
       return;
+
     }
     if (selectedColors.length === 0) {
       toast.error(c.pickColor);
@@ -253,6 +259,7 @@ const BouquetBuilder = () => {
       await bouquetApi.createBouquet(payload);
       toast.success(c.savedOk, { icon: '🌿' });
       setSelectedFlowers([]);
+
       setSelectedColors([]);
       setQuantity(1);
       setNotes('');
@@ -285,6 +292,7 @@ const BouquetBuilder = () => {
   }));
 
   const [estimate, setEstimate] = useState(0);
+
   useEffect(() => {
     let alive = true;
     const types = selectedFlowers.map((f) => f.id);
@@ -317,6 +325,7 @@ const BouquetBuilder = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-16 items-start">
         {/* LEFT COLUMN: BUILDER FORM */}
         <div className="lg:col-span-2 space-y-8 md:space-y-12">
+
           {/* Flower Selection - Step 1: Icon Grid */}
           <section className="tagcard p-8 md:p-12">
             <div className="flex items-center justify-between mb-8">
@@ -349,6 +358,7 @@ const BouquetBuilder = () => {
                     {isSelected && (
                       <div className="absolute top-4 right-4 bg-brand text-on-brand rounded-[2px] p-1.5 ">
                         <Plus size={12} className="rotate-45" />
+
                       </div>
                     )}
                   </button>
@@ -381,6 +391,7 @@ const BouquetBuilder = () => {
                         <div className="w-full h-full flex items-center justify-center text-on-brand">
                           <CheckIcon colorId={color.id} />
                         </div>
+
                       )}
                     </div>
                     <span className={`text-[10px] md:text-xs font-black uppercase tracking-[0.2em] transition-colors ${isSelected ? 'text-brand' : 'text-muted group-hover:text-ink'}`}>
@@ -413,6 +424,7 @@ const BouquetBuilder = () => {
                   onClick={() => setQuantity(Math.min(30, quantity + 1))}
                   className="w-14 h-14 flex items-center justify-center bg-surface rounded-[4px] text-muted hover:text-brand  transition-colors cursor-pointer"
                 >
+
                   <Plus size={24} />
                 </button>
               </div>
@@ -445,6 +457,7 @@ const BouquetBuilder = () => {
                     onClick={() => { setReferenceUrl(''); setReferencePreview(''); }}
                     className="absolute top-3 right-3 rounded-[2px] bg-surface/90 px-3 py-1 text-xs font-semibold text-ink "
                   >
+
                     {c.remove}
                   </button>
                   {isUploadingReference ? (
@@ -477,6 +490,7 @@ const BouquetBuilder = () => {
                   if (!colour) return null;
                   return (
                     <span key={id} className="inline-flex items-center gap-2 rounded-[2px] border border-field bg-surface px-3 py-1 text-xs font-semibold text-ink">
+
                       <span className="h-3 w-3 rounded-[2px] border border-line" style={{ backgroundColor: colour.hex }} />
                       {colour.label[lang]}
                     </span>
@@ -509,6 +523,7 @@ const BouquetBuilder = () => {
             )}
 
             <div className="mb-10">
+
               <div className="pt-8 border-t border-line flex justify-between items-end">
                 <div>
                   <p className="text-[10px] font-black text-muted uppercase tracking-[0.3em] mb-2">{c.total}</p>
@@ -532,7 +547,7 @@ const BouquetBuilder = () => {
             <button
               onClick={handleSubmit}
               disabled={isSubmitting || selectedFlowers.length === 0}
-              className="btn w-full"
+              className={`${btn('primary')} inline-flex w-full`}
             >
               {isSubmitting ? (
                 <Loader2 className="animate-spin" />
@@ -541,6 +556,7 @@ const BouquetBuilder = () => {
                   <span>{c.order}</span>
                   <ArrowRight size={24} className="" />
                 </>
+
               )}
             </button>
           </div>
@@ -567,12 +583,13 @@ const BouquetBuilder = () => {
           <div className="border border-line bg-surface px-6 py-12 text-center">
             <p className="text-[17px] text-muted">{c.empty}</p>
             <div className="mt-4 flex justify-center">
-              <Link to="/products" className="btn2">{c.browse}</Link>
+              <Link to="/products" className={`${btn('secondary')} inline-flex`}>{c.browse}</Link>
             </div>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
             {savedBouquets.map((bouquet) => (
+
               <div key={bouquet.id} className="bg-surface rounded-[6px] p-8  border border-line   group relative overflow-hidden">
                 <div className="flex justify-between items-start mb-6">
                   <div className="w-14 h-14 bg-page rounded-[4px] flex items-center justify-center text-brand border border-line/50 ">
@@ -605,6 +622,7 @@ const BouquetBuilder = () => {
                 >
                   {c.placeOrder} <ArrowRight size={18} />
                 </Link>
+
                 
               </div>
             ))}

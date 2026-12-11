@@ -5,6 +5,7 @@ import toast from 'react-hot-toast';
 import { dashboardApi } from '../../api/dashboardApi';
 import { useLang } from '../../context/LangContext';
 import { formatPrice } from '../../utils/formatCurrency';
+import { btn } from '../../components/ui/button';
 
 const WINDOWS = ['7d', '30d', '90d'];
 
@@ -29,6 +30,7 @@ const AdminDashboard = () => {
   const windowKey = WINDOWS.includes(params.get('window')) ? params.get('window') : '30d';
   // Off unless it is asked for: the figures are the shop's real trade by default.
   const includeSample = params.get('sample') === '1';
+
   const [data, setData] = useState(null);
   const [reports, setReports] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -61,6 +63,7 @@ const AdminDashboard = () => {
     const values = data.trend.map((row) => row.revenue);
     const peak = Math.max(...values, 1);
     return data.trend
+
       .map((row, index) => {
         const f = index / Math.max(data.trend.length - 1, 1);
         const x = (lang === 'ar' ? 1 - f : f) * 100;
@@ -93,6 +96,7 @@ const AdminDashboard = () => {
   };
 
   if (loading || !data) {
+
     return (
       <div>
         <div className="skeleton h-8 w-52 rounded-[2px]" aria-hidden="true" />
@@ -125,6 +129,7 @@ const AdminDashboard = () => {
   return (
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-3">
+
         <h1 className="display-s">{t('dash_title')}</h1>
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex rounded-[4px] border border-line" role="group" aria-label={t('dash_window')}>
@@ -142,7 +147,7 @@ const AdminDashboard = () => {
               </button>
             ))}
           </div>
-          <button type="button" onClick={exportCsv} className="btn2 !min-h-[36px] !px-3 !text-[13px]">
+          <button type="button" onClick={exportCsv} className={`${btn('secondary', 'small')} inline-flex`}>
             {t('dash_export')}
           </button>
         </div>
@@ -157,6 +162,7 @@ const AdminDashboard = () => {
         </div>
         {/* The knob used to sit on the pill's edge and spill past it, jammed
             against its own label. It now travels inside a track that is wider
+
             than the knob on both sides, and the label is the row's own text on
             the other side, with a gap between them. */}
         <button
@@ -189,6 +195,7 @@ const AdminDashboard = () => {
         <span className="text-ink-soft">{t('dash_today')}</span>
         <span className="text-ink">
           <bdi className="font-semibold">{count(data.today.pending_orders)}</bdi> {t('dash_pending_orders')}
+
         </span>
         <span className="text-ink">
           <bdi className="font-semibold">{count(data.today.out_of_stock)}</bdi> {t('dash_out_of_stock')}
@@ -221,6 +228,7 @@ const AdminDashboard = () => {
               </div>
             );
           })}
+
         </dl>
       </section>
 
@@ -253,6 +261,7 @@ const AdminDashboard = () => {
               </>
             ),
           },
+
           {
             key: 'questions',
             title: 'dash_rep_questions',
@@ -285,6 +294,7 @@ const AdminDashboard = () => {
           <div key={card.key} className="rounded-[6px] border border-line bg-surface p-4">
             <div className="flex items-baseline justify-between gap-2">
               <h2 className="text-[14px] font-semibold text-ink">{t(card.title)}</h2>
+
               {card.key === 'questions' && card.block?.total ? (
                 <bdi className="text-[12px] text-muted">
                   {tCount('dash_rep_questions_total', card.block.total)}
@@ -317,6 +327,7 @@ const AdminDashboard = () => {
         const locale = lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB';
         const dayLabel = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString(locale, { day: 'numeric', month: 'short' });
         const stamp = (iso) => {
+
           const d = new Date(iso.endsWith('Z') || iso.includes('+') ? iso : `${iso}Z`);
           return `${d.toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' })}, ${d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`;
         };
@@ -349,6 +360,7 @@ const AdminDashboard = () => {
                       : t('dash_trend_none_real')}
                 </p>
               )}
+
               {state === 'list' && (
                 <div className="flex h-full flex-col">
                   <ul className="divide-y divide-line text-[13px]">
@@ -381,6 +393,7 @@ const AdminDashboard = () => {
                   </div>
                   <div className="mt-1 flex h-4 gap-[3px] text-[11px] text-muted">
                     {span.map((row, i) => (
+
                       <span key={row.date} className="relative flex-1">
                         {(i % 4 === 0 || i === span.length - 1) && <bdi className="absolute start-0 whitespace-nowrap">{dayLabel(row.date)}</bdi>}
                       </span>
@@ -413,6 +426,7 @@ const AdminDashboard = () => {
               )}
             </div>
           </section>
+
         );
       })()}
 
@@ -445,6 +459,7 @@ const AdminDashboard = () => {
         <p className="text-[12px] text-muted">
           {data.tracking?.since
             ? t('dash_no_visits', {
+
                 date: new Date(data.tracking.since).toLocaleDateString(
                   lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB',
                   { day: 'numeric', month: 'short' },
@@ -477,6 +492,7 @@ const AdminDashboard = () => {
             );
           })}
         </ul>
+
       </section>
 
       {/* Mix and movers in one surface. */}
@@ -509,6 +525,7 @@ const AdminDashboard = () => {
             {!data.movers.ranked && <p className="mt-1 text-[12px] text-muted">{t('dash_ranked_from')}</p>}
             <ul className="mt-3 space-y-1 text-[13px]">
               {data.movers.top.map((row) => (
+
                 <li key={row.name} className="flex justify-between">
                   <span className="text-ink">{name(row)}</span>
                   <bdi className="text-ink-soft">{count(row.units)}</bdi>
