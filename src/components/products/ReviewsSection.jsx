@@ -6,6 +6,7 @@ import toast from 'react-hot-toast';
 import { reviewApi } from '../../api/reviewApi';
 import { AuthContext } from '../../context/AuthContext';
 import { useLang } from '../../context/LangContext';
+import { btn } from '../ui/button';
 
 const StarPicker = ({ value, onChange, label }) => (
   <div className="flex items-center gap-1" role="radiogroup" aria-label={label}>
@@ -13,6 +14,7 @@ const StarPicker = ({ value, onChange, label }) => (
       <button
         key={step}
         type="button"
+
         role="radio"
         aria-checked={value === step}
         aria-label={`${step}`}
@@ -29,6 +31,7 @@ const Stars = ({ value }) => (
   <span className="flex items-center gap-0.5" aria-hidden="true">
     {[1, 2, 3, 4, 5].map((step) => (
       <Star key={step} size={13} className={step <= Math.round(value) ? 'fill-wheat text-wheat' : 'text-line'} />
+
     ))}
   </span>
 );
@@ -45,6 +48,7 @@ const ReviewsSection = ({ productId, onReviewed }) => {
 
   const load = useCallback(() => {
     reviewApi
+
       .list(productId)
       .then((payload) => {
         setData(payload);
@@ -61,6 +65,7 @@ const ReviewsSection = ({ productId, onReviewed }) => {
 
   useEffect(() => {
     load();
+
   }, [load]);
 
   const mine = (data.items || []).find((review) => review.mine);
@@ -77,6 +82,7 @@ const ReviewsSection = ({ productId, onReviewed }) => {
       toast.success(t('review_saved'));
       load();
       onReviewed?.();
+
     } catch (error) {
       toast.error(error?.response?.data?.detail || t('review_save_failed'));
     } finally {
@@ -93,6 +99,7 @@ const ReviewsSection = ({ productId, onReviewed }) => {
     });
 
   return (
+
     <section className="mt-6 rounded-[6px] border border-line bg-surface p-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h2 className="display-s">{tCount('reviews_count', data.count)}</h2>
@@ -109,6 +116,7 @@ const ReviewsSection = ({ productId, onReviewed }) => {
           <div className="skeleton h-16 rounded-[4px]" aria-hidden="true" />
           <div className="skeleton h-16 rounded-[4px]" aria-hidden="true" />
         </div>
+
       ) : (data.items || []).length === 0 ? (
         <p className="mt-3 text-[15px] leading-[1.6] text-muted">{t('review_first')}</p>
       ) : (
@@ -125,6 +133,7 @@ const ReviewsSection = ({ productId, onReviewed }) => {
                     <BadgeCheck size={12} aria-hidden="true" />
                     {t('review_verified')}
                   </span>
+
                 )}
                 <span className="ms-auto text-[12px] text-muted">{dateFormat(review.created_at)}</span>
               </div>
@@ -141,6 +150,7 @@ const ReviewsSection = ({ productId, onReviewed }) => {
             </li>
           ))}
         </ul>
+
       )}
 
       <div className="mt-4 border-t border-line pt-4">
@@ -157,6 +167,7 @@ const ReviewsSection = ({ productId, onReviewed }) => {
             <label className="mt-3 block">
               <span className="text-[12px] font-semibold text-muted">{t('review_body_label')}</span>
               <textarea
+
                 className={`${field} min-h-24`}
                 value={body}
                 onChange={(event) => setBody(event.target.value)}
@@ -164,7 +175,7 @@ const ReviewsSection = ({ productId, onReviewed }) => {
                 dir="auto"
               />
             </label>
-            <button type="submit" disabled={saving} className="btn mt-4 w-full">
+            <button type="submit" disabled={saving} className={`${btn('primary')} inline-flex mt-4 w-full`}>
               {saving && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
               {saving ? t('review_saving') : t('review_submit')}
             </button>
@@ -173,6 +184,7 @@ const ReviewsSection = ({ productId, onReviewed }) => {
           <p className="text-[14px] leading-[1.6] text-muted">
             {t('review_login_to_write')}{' '}
             <Link to="/login" className="font-semibold text-brand hover:underline">
+
               {t('review_sign_in')}
             </Link>
           </p>

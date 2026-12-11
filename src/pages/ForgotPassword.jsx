@@ -4,6 +4,7 @@ import { Eye, EyeOff, KeyRound, Loader2, Mail } from 'lucide-react';
 
 import { authApi } from '../api/authApi';
 import { useLang } from '../context/LangContext';
+import { btn } from '../components/ui/button';
 
 const fieldClass =
   'w-full rounded-medium border border-field-line bg-page min-h-11 px-3 py-2 text-base text-ink sm:text-sm focus:border-primary';
@@ -13,6 +14,7 @@ const fieldClass =
  * what it hoped to do: a code went out, the address has no account, or the shop
  * cannot send mail at the moment. Each needs a different next step, so the page
  * repeats the API's answer instead of guessing. Telling "no account" apart from
+
  * "code sent" does reveal whether an address is registered; the owner accepted
  * that trade for a shop this size because a dead end is worse than the leak.
  */
@@ -29,6 +31,7 @@ const ForgotPassword = () => {
   const [error, setError] = useState('');
 
   const ask = async (event) => {
+
     event.preventDefault();
     setError('');
     if (!email.trim()) {
@@ -45,6 +48,7 @@ const ForgotPassword = () => {
       else if (data?.status === 'no_account') setStep('no_account');
       else setStep('cannot');
     } catch (err) {
+
       // A validation error answers with a list of objects, which would crash the
       // page if rendered as a child. Only a plain sentence is shown.
       const detail = err?.response?.data?.detail;
@@ -61,6 +65,7 @@ const ForgotPassword = () => {
       setError(t('pw_reset_short'));
       return;
     }
+
     if (password !== confirm) {
       setError(t('pw_reset_mismatch'));
       return;
@@ -77,6 +82,7 @@ const ForgotPassword = () => {
   };
 
   return (
+
     <div className="min-h-[80vh] bg-page px-4 py-10">
       <div className="mx-auto w-full max-w-md rounded-2xl border border-line bg-surface p-6 md:p-8">
         <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-soft text-primary">
@@ -93,6 +99,7 @@ const ForgotPassword = () => {
               <label className="block text-sm">
                 <span className="mb-1 block font-medium text-ink">{t('pw_reset_email')}</span>
                 <input
+
                   type="email"
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
@@ -102,7 +109,7 @@ const ForgotPassword = () => {
                 />
               </label>
               {error && <p className="text-sm text-danger">{error}</p>}
-              <button type="submit" disabled={busy} className="btn2 w-full justify-center">
+              <button type="submit" disabled={busy} className={`${btn('secondary')} inline-flex w-full`}>
                 {busy ? <Loader2 size={18} className="animate-spin" /> : <Mail size={18} />}
                 {t('pw_reset_send')}
               </button>
@@ -114,7 +121,7 @@ const ForgotPassword = () => {
           <div className="mt-4 space-y-4">
             <p className="text-sm font-semibold text-ink">{t('pw_reset_no_account_title')}</p>
             <p className="text-sm text-ink-soft">{t('pw_reset_no_account_body')}</p>
-            <Link to="/register" className="btn2 inline-flex">
+            <Link to="/register" className={`${btn('secondary')} inline-flex`}>
               {t('pw_reset_no_account_cta')}
             </Link>
           </div>
@@ -124,7 +131,8 @@ const ForgotPassword = () => {
           <div className="mt-4 space-y-4">
             <p className="text-sm font-semibold text-ink">{t('pw_reset_cant_title')}</p>
             <p className="text-sm text-ink-soft">{t('pw_reset_cant_body')}</p>
-            <Link to="/support" className="btn2 inline-flex">
+            <Link to="/support" className={`${btn('secondary')} inline-flex`}>
+
               {t('pw_reset_contact')}
             </Link>
           </div>
@@ -141,6 +149,7 @@ const ForgotPassword = () => {
                   pattern="[0-9]{6}"
                   maxLength={6}
                   value={code}
+
                   onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
                   className={`${fieldClass} text-center text-lg tracking-[0.4em]`}
                   autoComplete="one-time-code"
@@ -157,6 +166,7 @@ const ForgotPassword = () => {
                     className={`${fieldClass} pe-11`}
                     autoComplete="new-password"
                     required
+
                   />
                   <button
                     type="button"
@@ -173,6 +183,7 @@ const ForgotPassword = () => {
                 <span className="mb-1 block font-medium text-ink">{t('pw_reset_confirm')}</span>
                 <span className="relative block">
                   <input
+
                     type={shownConfirm ? 'text' : 'password'}
                     value={confirm}
                     onChange={(event) => setConfirm(event.target.value)}
@@ -189,10 +200,11 @@ const ForgotPassword = () => {
                   >
                     {shownConfirm ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
+
                 </span>
               </label>
               {error && <p className="text-sm text-danger">{error}</p>}
-              <button type="submit" disabled={busy || code.length !== 6} className="btn2 w-full justify-center">
+              <button type="submit" disabled={busy || code.length !== 6} className={`${btn('secondary')} inline-flex w-full`}>
                 {busy ? <Loader2 size={18} className="animate-spin" /> : null}
                 {t('pw_reset_change')}
               </button>
@@ -203,8 +215,9 @@ const ForgotPassword = () => {
         {step === 'done' && (
           <div className="mt-4 space-y-4">
             <p className="text-sm font-semibold text-ink">{t('pw_reset_changed')}</p>
-            <Link to="/login" className="btn2 inline-flex">
+            <Link to="/login" className={`${btn('secondary')} inline-flex`}>
               {t('pg_back_login')}
+
             </Link>
           </div>
         )}
