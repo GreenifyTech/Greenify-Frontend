@@ -309,9 +309,14 @@
      theme change, so the button is light on green in both. Using --page here
      made it near-black on green in dark, at 1.32:1. */
   .greenfield .btn, .panel-green .btn { background: var(--on-deep); color: var(--deep); border-color: var(--on-deep); }
+  .greenfield .btn:disabled, .panel-green .btn:disabled { background: transparent; color: var(--on-deep); border-color: var(--on-deep); opacity: .45; }
+  @media (hover: hover) {
   .greenfield .btn:hover, .panel-green .btn:hover { background: transparent; color: var(--on-deep); border-color: var(--on-deep); }
+  }
   .greenfield .btn2, .panel-green .btn2 { border-color: var(--on-deep); color: var(--on-deep); }
+  @media (hover: hover) {
   .greenfield .btn2:hover, .panel-green .btn2:hover { background: var(--on-deep); color: var(--deep); border-color: var(--on-deep); }
+  }
   .greenfield :focus-visible, .panel-green :focus-visible { outline-color: var(--on-deep); }
 
   /* Long-form pages: legal, privacy, security. One class so the three pages
@@ -429,7 +434,6 @@ html[lang="ar"] :is(h1,h2,h3,h4,h5,h6,p,li,a,button,label,span,dt,dd,th,td,
 
 /* 11px is under what Arabic needs to stay legible, so micro labels get a floor.
    Latin keeps its own sizes. */
-html[lang="ar"] label,
 html[lang="ar"] .lab,
 html[lang="ar"] p[class*="text-[11px]"],
 html[lang="ar"] span[class*="text-[11px]"],
@@ -438,6 +442,16 @@ html[lang="ar"] p[class*="text-[10px]"],
 html[lang="ar"] span[class*="text-[10px]"] {
   font-size: 13px;
 }
+
+/* outline-none on a field beats the base-layer :focus-visible, which would
+   leave a keyboard user with nothing but a border colour change. Unlayered so
+   it wins, and the green panels get their own ring colour. */
+input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.greenfield input:focus-visible, .panel-green input:focus-visible,
+.greenfield textarea:focus-visible, .panel-green textarea:focus-visible { outline-color: var(--on-deep); }
 
 /* The quotation marks around a quoted example are drawn by CSS, not typed
    into the string. The example itself carries its own direction on the bdi
@@ -486,3 +500,8 @@ html {
 ::-webkit-scrollbar-corner {
   background: transparent;
 }
+
+/* Arabic keeps a readable line height inside buttons: the font shorthand on
+   .btn, .btn2 and .navlink sets line-height 1, which touches when a label wraps
+   at 320px. min-height is unchanged, so single-line buttons look the same. */
+html[lang="ar"] :is(.btn, .btn2, .navlink) { line-height: 1.5; }
