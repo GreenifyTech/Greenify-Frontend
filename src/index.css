@@ -3,6 +3,8 @@
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
 
+@custom-variant ar (&:where(html[lang="ar"] *));
+
 /* Hover only where a real pointer exists, and never on a disabled control, so a
    tap on a touch screen cannot leave a button stuck in its hover state. */
 @custom-variant hov {

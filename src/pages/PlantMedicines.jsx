@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useLang } from '../context/LangContext';
 import { btn } from '../components/ui/button';
+import { LAB, NUM } from '../components/ui/type';
 
 const KICKER = { en: 'What to reach for', ar: 'بماذا تبدأ' };
 const KICKER_PANEL = { en: 'Before you spray', ar: 'قبل أن ترش' };
@@ -18,7 +19,7 @@ const PlantMedicines = () => {
     <div className="w-full">
       <div className="mx-auto w-full max-w-[1200px] px-[clamp(16px,4vw,32px)] pt-[clamp(32px,5vw,48px)]">
         <header className="max-w-[56ch]">
-          <p className="lab">{KICKER[lang] || KICKER.en}</p>
+          <p className={LAB}>{KICKER[lang] || KICKER.en}</p>
           <h1 className="mt-3">{t('medicine_cabinet')}</h1>
           <p className="mt-4 max-w-[56ch] text-[20px] leading-[1.5] text-muted">{t('medicine_desc')}</p>
         </header>
@@ -27,10 +28,10 @@ const PlantMedicines = () => {
         <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-3">
           {categories.map((category, index) => (
             <article key={category.title} className="tagcard">
-              <p className="num">{String(index + 1).padStart(2, '0')}</p>
+              <p className={NUM}>{String(index + 1).padStart(2, '0')}</p>
               <h2>{category.title}</h2>
-              <p className="flex-1 text-[17px] leading-[1.6] text-muted">{category.desc}</p>
 
+              <p className="flex-1 text-[17px] leading-[1.6] text-muted">{category.desc}</p>
               <ul className="list-none">
                 {category.items.split(' · ').map((item, itemIndex) => (
                   <li
@@ -48,7 +49,7 @@ const PlantMedicines = () => {
 
         <div className="mt-8 mb-12 grid grid-cols-1 items-stretch gap-4 md:grid-cols-2">
           <section className="panel-green flex flex-col gap-3">
-            <p className="lab">{KICKER_PANEL[lang] || KICKER_PANEL.en}</p>
+            <p className={LAB}>{KICKER_PANEL[lang] || KICKER_PANEL.en}</p>
             <h2>{t('when_to_use_medicine')}</h2>
             <p className="max-w-[46ch] text-[17px] leading-[1.6]" >
               {t('when_to_use_medicine_desc')}
@@ -59,11 +60,11 @@ const PlantMedicines = () => {
           </section>
 
           <section className="flex flex-col gap-3 border p-8" style={{ background: 'var(--surface)', borderColor: 'var(--field)' }}>
-            <p className="lab">{t('talk_to_us')}</p>
+            <p className={LAB}>{t('talk_to_us')}</p>
             <h2>{t('professional_consultation')}</h2>
             <p className="max-w-[46ch] text-[17px] leading-[1.6] text-muted">{t('professional_consultation_desc')}</p>
-            <div className="mt-auto pt-4">
 
+            <div className="mt-auto pt-4">
               <Link to="/support" className={`${btn('secondary')} inline-flex`}>{t('contact_support')}</Link>
             </div>
           </section>
