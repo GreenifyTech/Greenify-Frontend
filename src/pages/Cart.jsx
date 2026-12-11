@@ -109,7 +109,7 @@ const Cart = () => {
                 </div>
                 <p className="text-sm text-ink-soft">{formatPrice(item.discount_price ?? item.price, lang)}</p>
 
-                <div className="mt-auto flex items-center justify-between gap-2">
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-3">
                   <div className="flex items-center rounded-[4px] border border-line">
                     <button
                       type="button"
