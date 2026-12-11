@@ -6,7 +6,7 @@ import { Eye, EyeOff, Leaf, Loader2 } from 'lucide-react';
 import { AuthContext } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
 
-const fieldClass = 'w-full rounded-xl border border-field-line bg-page min-h-[44px] px-3 py-2.5 text-sm text-ink focus:border-primary';
+const fieldClass = 'w-full rounded-medium border border-field-line bg-page min-h-[44px] px-3 py-2.5 text-sm text-ink focus:border-primary';
 
 const Login = () => {
   const { t, lang } = useLang();
@@ -115,7 +115,7 @@ const Login = () => {
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-medium bg-primary px-5 py-3 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             {submitting && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
             {submitting ? t('login_signing_in') : t('login_submit')}

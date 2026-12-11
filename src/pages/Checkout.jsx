@@ -269,7 +269,7 @@ const Checkout = () => {
           {placed.shipping_status === 'quoted' ? t('pay_cash', { total: formatPrice(placed.total, lang) }) : (lang === 'ar' ? `ادفع ${formatPrice(placed.total, lang)} ثمن الأصناف نقدًا عند الوصول. الشحن ما زال يُحدَّد لاحقاً.` : `Pay ${formatPrice(placed.total, lang)} for the items in cash when it arrives. Shipping is still to be confirmed.`)}
         </p>
         <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-center">
-          <Link to={`/orders/${placed.order_id}`} className="rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-on-primary">
+          <Link to={`/orders/${placed.order_id}`} className="rounded-medium bg-primary px-5 py-3 text-sm font-semibold text-on-primary">
             {t('view_order')}
           </Link>
           <Link to="/products" className="rounded-xl border border-line px-5 py-3 text-sm font-semibold text-ink">
@@ -290,7 +290,7 @@ const Checkout = () => {
     );
   }
 
-  const fieldClass = 'w-full rounded-xl border border-field-line bg-page min-h-[44px] px-3 py-2.5 text-sm text-ink focus:border-primary';
+  const fieldClass = 'w-full rounded-medium border border-field-line bg-page min-h-[44px] px-3 py-2.5 text-sm text-ink focus:border-primary';
 
   // Shipping comes from the tier the chosen governorate falls in, so the customer
   // sees the exact amount before confirming rather than a "from" price.
@@ -448,7 +448,7 @@ const Checkout = () => {
             )}
           </div>
 
-          <button type="submit" disabled={submitting} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90 disabled:opacity-50">
+          <button type="submit" disabled={submitting} className="inline-flex w-full items-center justify-center gap-2 rounded-medium bg-primary px-5 py-3 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90 disabled:opacity-50">
             {submitting && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
             {submitting ? t('placing_order') : t('place_order')}
           </button>
