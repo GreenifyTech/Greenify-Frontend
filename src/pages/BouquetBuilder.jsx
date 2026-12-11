@@ -12,6 +12,7 @@ import { formatPrice } from '../utils/formatCurrency';
 import { useLang } from '../context/LangContext';
 import { FIELD, FIELD_TEXT } from '../components/ui/field';
 import { btn } from '../components/ui/button';
+import { NUM } from '../components/ui/type';
 
 const FLOWER_TYPES = [
   { id: 'rose', name: 'Rose', label: { en: 'Rose', ar: 'ورد' }, price: 5, icon: '🌹' },
@@ -29,6 +30,7 @@ const COLORS = [
   { id: 'yellow', name: 'Yellow', label: { en: 'Yellow', ar: 'أصفر' }, hex: '#FACC15' },
   { id: 'purple', name: 'Purple', label: { en: 'Purple', ar: 'بنفسجي' }, hex: '#A855F7' },
   { id: 'blue', name: 'Blue', label: { en: 'Blue', ar: 'أزرق' }, hex: '#3B82F6' },
+
 ];
 
 const COPY = {
@@ -61,8 +63,8 @@ const COPY = {
     valuation: 'Valuation',
     placeOrder: 'Place Order',
     bouquetName: 'Botanical Creation',
-    maxFlowers: 'Maximum 6 flower types per bouquet.',
 
+    maxFlowers: 'Maximum 6 flower types per bouquet.',
     maxColors: 'Limit: 3 colors per palette.',
     pickFlower: 'Please select at least one flower type',
     pickColor: 'Please select at least one color',
@@ -94,8 +96,8 @@ const COPY = {
     choose: 'اختر صورة',
     ordering: 'ما تطلبه',
     nothing: 'لم تختر شيئاً بعد',
-    summaryNote: 'هذا بالضبط ما يستلمه المنسّق. رسم توضيحي للتنسيقة قادم.',
 
+    summaryNote: 'هذا بالضبط ما يستلمه المنسّق. رسم توضيحي للتنسيقة قادم.',
     creation: 'باقتك',
     total: 'الإجمالي',
     order: 'اطلب التنسيقة',
@@ -127,8 +129,8 @@ const COPY = {
 // Arabic counted noun for stems: 1, 2, 3-10 and 11+ each take a different form.
 const stems = (lang, n) => {
   if (lang !== 'ar') return `${n} ${n === 1 ? 'stem' : 'stems'}`;
-  if (n === 1) return 'ساق واحدة';
 
+  if (n === 1) return 'ساق واحدة';
   if (n === 2) return 'ساقان';
   if (n <= 10) return `${n} سيقان`;
   return `${n} ساقاً`;
@@ -160,8 +162,8 @@ const BouquetBuilder = () => {
       .flowers()
       .then((rows) => setCatalogue(rows))
       .catch(() => setCatalogue([]));
-    fetchSavedBouquets();
 
+    fetchSavedBouquets();
   }, []);
 
   const handleReference = async (event) => {
@@ -193,8 +195,8 @@ const BouquetBuilder = () => {
   const fetchSavedBouquets = async () => {
     try {
       const data = await bouquetApi.getMyBouquets();
-      setSavedBouquets(data);
 
+      setSavedBouquets(data);
     } catch (error) {
       console.error("Failed to fetch bouquets", error);
     } finally {
@@ -330,7 +332,7 @@ const BouquetBuilder = () => {
           <section className="tagcard p-8 md:p-12">
             <div className="flex items-center justify-between mb-8">
               <div className="flex items-center gap-4">
-                <span className="num">01</span>
+                <span className={NUM}>01</span>
                 <h2>{c.step1}</h2>
               </div>
               <Info size={20} className="text-muted hover:text-brand transition-colors cursor-help" />
@@ -370,7 +372,7 @@ const BouquetBuilder = () => {
           {/* Color Selection - Step 2 */}
           <section className="tagcard p-8 md:p-12">
             <div className="flex items-center gap-4 mb-10">
-              <span className="num">02</span>
+              <span className={NUM}>02</span>
               <h2>{c.step2}</h2>
             </div>
             <div className="flex flex-wrap gap-6 md:gap-10 justify-center md:justify-start">
@@ -407,7 +409,7 @@ const BouquetBuilder = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <section className="tagcard p-8 md:p-12">
               <div className="flex items-center gap-4 mb-8">
-                <span className="num">03</span>
+                <span className={NUM}>03</span>
                 <h2>{c.step3}</h2>
               </div>
               <div className="flex items-center justify-between bg-page border border-line rounded-[6px] p-3">
@@ -432,7 +434,7 @@ const BouquetBuilder = () => {
            
             <section className="tagcard p-8 md:p-12">
               <div className="flex items-center gap-4 mb-8">
-                <span className="num">04</span>
+                <span className={NUM}>04</span>
                 <h2>{c.step4}</h2>
               </div>
               <textarea
@@ -445,7 +447,7 @@ const BouquetBuilder = () => {
 
             <section className="tagcard p-8 md:p-12">
               <div className="flex items-center gap-4 mb-4">
-                <span className="num">05</span>
+                <span className={NUM}>05</span>
                 <h2>{c.step5}</h2>
               </div>
               <p className="text-sm text-muted mb-6">{c.refHelp}</p>
