@@ -6,6 +6,7 @@ import toast from 'react-hot-toast';
 import { adminApi } from '../../api/adminApi';
 import { useLang } from '../../context/LangContext';
 import { formatPrice } from '../../utils/formatCurrency';
+import { btn } from '../../components/ui/button';
 
 /* One order, opened from the admin list.
 
@@ -13,6 +14,7 @@ import { formatPrice } from '../../utils/formatCurrency';
    not found" for anyone who did not place the order, so every order looked
    broken. This screen reads the admin route instead and shows whose order it is. */
 const AdminOrderDetail = () => {
+
   const { id } = useParams();
   const { t, lang } = useLang();
   const [order, setOrder] = useState(null);
@@ -29,6 +31,7 @@ const AdminOrderDetail = () => {
       .catch(() => {
         if (alive) setFailed(true);
         toast.error(t('order_not_found'));
+
       })
       .finally(() => {
         if (alive) setLoading(false);
@@ -39,7 +42,7 @@ const AdminOrderDetail = () => {
   }, [id, t]);
 
   const back = (
-    <Link to="/admin/orders" className="btn2 !min-h-[34px] !gap-1.5 !px-3 !text-[13px]">
+    <Link to="/admin/orders" className={`${btn('secondary', 'small')} inline-flex`}>
       <ArrowLeft size={14} className="rtl:rotate-180" aria-hidden="true" />
       {t('admin_orders')}
     </Link>
@@ -61,6 +64,7 @@ const AdminOrderDetail = () => {
         <p className="text-ink">{t('order_not_found')}</p>
       </div>
     );
+
   }
 
   const customer = order.customer || {};
@@ -77,6 +81,7 @@ const AdminOrderDetail = () => {
         <section className="border border-line bg-surface p-4">
           <h2 className="lab mb-2">{t('adm_customer')}</h2>
           <p className="text-[15px] font-semibold text-ink" dir="auto">{customer.full_name || order.contact_name || '—'}</p>
+
           {customer.email && <p className="text-[13px] text-muted" dir="ltr">{customer.email}</p>}
           {(order.contact_phone || customer.phone) && (
             <p className="text-[13px] text-muted" dir="ltr">{order.contact_phone || customer.phone}</p>
@@ -93,6 +98,7 @@ const AdminOrderDetail = () => {
           <p className="text-[15px] text-ink">{t(`status_${order.status}`) || order.status}</p>
           <p className="text-[13px] text-muted">
             {t(order.payment_method) || order.payment_method}
+
             {' · '}
             {order.payment_status === 'paid' ? t('adm_paid') : t('adm_not_paid')}
           </p>
@@ -109,6 +115,7 @@ const AdminOrderDetail = () => {
       </div>
 
       <section className="overflow-x-auto border border-line bg-surface">
+
         <table className="w-full text-start text-[14px]">
           <thead className="border-b border-line text-muted">
             <tr>
@@ -125,6 +132,7 @@ const AdminOrderDetail = () => {
                 <td className="p-3 text-ink">{line.quantity}</td>
                 <td className="p-3 text-ink">{formatPrice(line.unit_price, lang)}</td>
                 <td className="p-3 text-ink">{formatPrice(line.subtotal, lang)}</td>
+
               </tr>
             ))}
           </tbody>

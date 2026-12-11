@@ -9,13 +9,14 @@ import { AuthContext } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
 import ProductCard from '../components/products/ProductCard';
 import { FIELD } from '../components/ui/field';
+import { btn } from '../components/ui/button';
 
 const SORT_OPTIONS = [
   { value: 'newest', labelKey: 'sort_newest' },
   { value: 'price_asc', labelKey: 'sort_price_low' },
+
   { value: 'price_desc', labelKey: 'sort_price_high' },
 ];
-
 
 const FilterPanel = ({ facets, category, stock, onCategory, onStock, onPrice, onClear, clearLabel, showClear, t, lang }) => {
   const [minDraft, setMinDraft] = useState('');
@@ -29,6 +30,7 @@ const FilterPanel = ({ facets, category, stock, onCategory, onStock, onPrice, on
   const chip = (isActive) =>
     `flex w-full items-center justify-between rounded-[4px] px-3 py-2 text-start text-[15px] ${
       isActive ? 'bg-brand font-semibold text-on-brand' : 'text-ink hover:bg-surface-2'
+
     }`;
 
   return (
@@ -45,6 +47,7 @@ const FilterPanel = ({ facets, category, stock, onCategory, onStock, onPrice, on
             <li key={cat.id}>
               <button
                 type="button"
+
                 onClick={() => onCategory(String(cat.id))}
                 disabled={cat.count === 0}
                 className={`${chip(category === String(cat.id))} disabled:opacity-40`}
@@ -61,6 +64,7 @@ const FilterPanel = ({ facets, category, stock, onCategory, onStock, onPrice, on
         <h3 className="mb-2 lab">{t('price')}</h3>
         <div className="flex items-center gap-2">
           <input
+
             type="number"
             min="0"
             inputMode="numeric"
@@ -77,6 +81,7 @@ const FilterPanel = ({ facets, category, stock, onCategory, onStock, onPrice, on
             inputMode="numeric"
             value={maxDraft}
             onChange={(event) => setMaxDraft(event.target.value)}
+
             placeholder={t('max')}
             aria-label={t('max')}
             className={`${FIELD} h-10 w-full text-sm`}
@@ -100,7 +105,7 @@ const FilterPanel = ({ facets, category, stock, onCategory, onStock, onPrice, on
         </button>
       ) : null}
 
-      <button type="submit" form="price-filter" className="btn h-11 w-full">
+      <button type="submit" form="price-filter" className={`${btn('primary')} inline-flex w-full`}>
         {t('apply_filters')}
       </button>
     </div>
@@ -109,6 +114,7 @@ const FilterPanel = ({ facets, category, stock, onCategory, onStock, onPrice, on
 
 const Products = () => {
   const { t, tCount, lang } = useLang();
+
   const { user } = useContext(AuthContext);
   const { addItem } = useContext(CartContext);
   const navigate = useNavigate();
@@ -125,6 +131,7 @@ const Products = () => {
   const category = searchParams.get('category') || '';
   // "Best match" only exists when there is something to match. With no query the
   // shop shows its own arrangement, which is a choice rather than a ranking.
+
   const sortOptions = q
     ? [{ value: 'relevance', labelKey: 'sort_best_match' }, ...SORT_OPTIONS]
     : [{ value: 'featured', labelKey: 'sort_featured' }, ...SORT_OPTIONS];
@@ -141,6 +148,7 @@ const Products = () => {
       if (value === '' || value === null || value === undefined || value === false) next.delete(key);
       else next.set(key, String(value));
     });
+
     if (resetPage) next.delete('page');
     setSearchParams(next, { replace: true });
   };
@@ -157,6 +165,7 @@ const Products = () => {
             search: q || undefined,
             category_id: category || undefined,
             min_price: minPrice || undefined,
+
             max_price: maxPrice || undefined,
             min_rating: rating || undefined,
             in_stock: inStock || undefined,
@@ -173,6 +182,7 @@ const Products = () => {
         setFacets(facetData);
       } catch (err) {
         if (!active) return;
+
         console.error('Product search failed', err);
         setError(true);
         setProducts([]);
@@ -189,6 +199,7 @@ const Products = () => {
 
   const handleAddToCart = async (product) => {
     if (!user) {
+
       toast.error(t('login_to_cart'));
       navigate('/login');
       return;
@@ -205,6 +216,7 @@ const Products = () => {
     event.preventDefault();
     const value = new FormData(event.currentTarget).get('q') || '';
     updateParams({ q: String(value).trim() });
+
   };
 
   const clearFilters = () => {
@@ -221,6 +233,7 @@ const Products = () => {
   };
 
   const activeFilterCount = [category, minPrice, maxPrice, rating, inStock ? '1' : ''].filter(Boolean).length;
+
   const hasQuery = Boolean(q);
   const hasFilters = activeFilterCount > 0;
   const canClear = hasFilters || hasQuery;
@@ -237,6 +250,7 @@ const Products = () => {
     onClear: clearAction,
     clearLabel,
     showClear: canClear,
+
     t,
     lang,
   };
@@ -253,6 +267,7 @@ const Products = () => {
             {loading ? t('loading_products') : tCount('products_count', total)}
           </p>
         </div>
+
         <h1 className="display-m mt-2 text-[clamp(1.75rem,6.5vw,2.6rem)] leading-[1.15] sm:mt-4">
           {q ? `${t('results_for')} "${q}"` : t('shop_all')}
         </h1>
@@ -269,6 +284,7 @@ const Products = () => {
             id="results-search"
             key={q}
             name="q"
+
             type="search"
             defaultValue={q}
             placeholder={t('search_placeholder')}
@@ -285,6 +301,7 @@ const Products = () => {
           <select
             id="sort"
             value={sort}
+
             onChange={(event) => updateParams({ sort: event.target.value })}
             className="min-w-0 flex-1 appearance-none bg-transparent text-[15px] font-semibold text-ink outline-none"
           >
@@ -301,6 +318,7 @@ const Products = () => {
           <div className="sticky top-28 rounded-[6px] border border-line bg-surface p-6">
             <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold text-ink">
               <SlidersHorizontal size={16} aria-hidden="true" /> {t('filters')}
+
             </h2>
             <FilterPanel {...filterProps} />
           </div>
@@ -317,6 +335,7 @@ const Products = () => {
                 <span className="rounded-full bg-brand px-2 py-0.5 text-xs font-semibold text-on-brand">{activeFilterCount}</span>
               )}
             </span>
+
             <ChevronDown size={16} aria-hidden="true" className="text-muted transition-transform group-open:rotate-180" />
           </summary>
           <div className="border-t border-line p-4">
@@ -333,6 +352,7 @@ const Products = () => {
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
               {[0, 1, 2, 3, 4, 5].map((key) => (
                 <div key={key} className="skeleton h-[22rem] rounded-[6px]" aria-hidden="true" />
+
               ))}
             </div>
           ) : products.length === 0 ? (
@@ -346,9 +366,10 @@ const Products = () => {
                 <button
                   type="button"
                   onClick={clearAction}
-                  className="btn mt-8"
+                  className={`${btn('primary')} inline-flex mt-8`}
                 >
                   <X size={14} aria-hidden="true" /> {clearLabel}
+
                 </button>
               ) : null}
             </div>
@@ -365,8 +386,9 @@ const Products = () => {
                   <button
                     type="button"
                     onClick={() => updateParams({ page: String(page - 1) }, false)}
+
                     disabled={page <= 1}
-                    className="btn inline-flex items-center gap-2 px-4 py-2.5 disabled:opacity-40"
+                    className={`${btn('primary', 'pager')} inline-flex disabled:opacity-40`}
                   >
                     <ChevronLeft size={16} className="rtl:rotate-180" aria-hidden="true" /> {t('prev_page')}
                   </button>
@@ -375,12 +397,13 @@ const Products = () => {
                     type="button"
                     onClick={() => updateParams({ page: String(page + 1) }, false)}
                     disabled={page >= pages}
-                    className="btn inline-flex items-center gap-2 px-4 py-2.5 disabled:opacity-40"
+                    className={`${btn('primary', 'pager')} inline-flex disabled:opacity-40`}
                   >
                     {t('next_page')} <ChevronRight size={16} className="rtl:rotate-180" aria-hidden="true" />
                   </button>
                 </nav>
               )}
+
             </>
           )}
         </section>

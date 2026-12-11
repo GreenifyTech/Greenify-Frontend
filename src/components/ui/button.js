@@ -37,6 +37,7 @@ const SIZE = {
   secondary: 'min-h-11 gap-2 px-6 text-[15px]',        // .btn2
   chip: 'min-h-11 min-w-11 gap-1.5 px-3 text-[14px]',  // header chip
   small: 'min-h-11 gap-1.5 px-3 text-[13px]',          // .btn2 with the footer's compact padding
+  pager: 'min-h-12 gap-2 px-4 text-[16px]',            // .btn with px-4, pagination
 };
 
 const DEFAULT_SIZE = { primary: 'primary', secondary: 'secondary' };
