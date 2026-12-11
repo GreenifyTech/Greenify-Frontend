@@ -12,6 +12,7 @@ import { useLang } from '../context/LangContext';
 import ProductCard from '../components/products/ProductCard';
 import Hero from '../components/home/Hero';
 import { FIELD } from '../components/ui/field';
+import { btn } from '../components/ui/button';
 
 const Home = () => {
   const { t, lang } = useLang();
@@ -61,6 +62,7 @@ const Home = () => {
 
   const handleAddToCart = async (product) => {
     if (!user) {
+
       toast.error(t('login_to_cart'));
       navigate('/login');
       return;
@@ -93,6 +95,7 @@ const Home = () => {
               <label htmlFor="hero-search" className="sr-only">{t('search_label')}</label>
               <div className="relative flex-grow">
                 <Search size={18} aria-hidden="true" className="pointer-events-none absolute inset-y-0 start-3 my-auto text-ink-soft" />
+
                 <input
                   id="hero-search"
                   type="search"
@@ -104,7 +107,7 @@ const Home = () => {
               </div>
               <button
                 type="submit"
-                className="btn btn-sm px-5"
+                className={`${btn('primary', 'compact')} inline-flex`}
               >
                 {t('search')}
               </button>
@@ -122,9 +125,10 @@ const Home = () => {
                     <button
                       type="button"
                       onClick={() => window.dispatchEvent(new CustomEvent('greenify:open-doctor'))}
-                      className="btn btn-sm px-4"
+                      className={`${btn('primary', 'tight')} inline-flex`}
                     >
                       {t('doctor_card_cta')}
+
                     </button>
                     <Link
                       to="/ai-doctor"
@@ -157,6 +161,7 @@ const Home = () => {
                   <p className="font-display text-xl font-extrabold text-clay">COD</p>
                   <p className="text-xs text-ink-soft">{t('stat_cash')}</p>
                 </div>
+
               </div>
             </div>
             <span className="absolute -bottom-3 -start-3 rounded-medium bg-wheat px-3 py-1 text-xs font-bold text-on-wheat">
@@ -189,6 +194,7 @@ const Home = () => {
                   className="tile-shadow-sm flex h-28 flex-col justify-between rounded-2xl border border-line bg-surface p-4 transition-transform hover:-translate-y-0.5"
                 >
                   <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-soft text-primary">
+
                     <Sprout size={16} aria-hidden="true" />
                   </span>
                   <span className="font-semibold text-ink">
@@ -249,10 +255,11 @@ const Home = () => {
           </div>
           <Link
             to="/sell"
-            className="btn btn-sm shrink-0 px-5"
+            className={`${btn('primary', 'compact')} inline-flex shrink-0`}
           >
             {t('seller_band_cta')}
           </Link>
+
         </div>
       </section>
     </div>

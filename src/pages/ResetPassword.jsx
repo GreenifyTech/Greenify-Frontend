@@ -5,6 +5,7 @@ import toast from 'react-hot-toast';
 
 import { authApi } from '../api/authApi';
 import { useLang } from '../context/LangContext';
+import { btn } from '../components/ui/button';
 
 const fieldClass =
   'w-full rounded-medium border border-field-line bg-page min-h-11 px-3 py-2 text-base text-ink sm:text-sm focus:border-primary';
@@ -29,6 +30,7 @@ const COPY = {
     tooMany: 'Too many attempts. Wait a minute and try again.',
     done: 'Password changed. Sign in with the new one.',
     back: 'Back to sign in',
+
     needLink: 'Need a new code?',
   },
   ar: {
@@ -61,6 +63,7 @@ const ResetPassword = () => {
   // digits instead; both are accepted, and each goes to its own endpoint.
   const [token] = useState(params.get('token') || '');
   const [code, setCode] = useState(params.get('code') || '');
+
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [shown, setShown] = useState(false);
@@ -93,6 +96,7 @@ const ResetPassword = () => {
           new_password: password,
         });
       }
+
       toast.success(copy.done);
       navigate('/login', { replace: true });
     } catch (err) {
@@ -157,6 +161,7 @@ const ResetPassword = () => {
                 aria-label={copy.password}
                 className="absolute end-2 top-1/2 -translate-y-1/2 p-1 text-ink-soft"
               >
+
                 {shown ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
             </span>
@@ -176,7 +181,7 @@ const ResetPassword = () => {
 
           {error && <p className="text-sm text-danger">{error}</p>}
 
-          <button type="submit" disabled={busy} className="btn2 w-full justify-center">
+          <button type="submit" disabled={busy} className={`${btn('secondary')} inline-flex w-full`}>
             {busy ? <Loader2 size={18} className="animate-spin" /> : <KeyRound size={18} />}
             {copy.submit}
           </button>
@@ -189,6 +194,7 @@ const ResetPassword = () => {
           <Link to="/forgot-password" className="text-ink-soft hover:text-primary">
             {copy.needLink}
           </Link>
+
         </div>
       </div>
     </div>
