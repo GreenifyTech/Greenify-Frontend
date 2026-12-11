@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useLang } from '../context/LangContext';
 import { btn } from '../components/ui/button';
+import { LAB, NUM, display } from '../components/ui/type';
 
 const TICKS = Array.from({ length: 11 }, (_, index) => index * 20);
 
@@ -29,8 +30,8 @@ const COPY = {
       { zone: [55, 60], ends: ['Shade', 'Full sun'], best: { pre: 'Best: ', num: '', post: 'bright, indirect light' } },
       { zone: [15, 20], ends: ['Dry', 'Soaked'], best: { pre: 'Best: ', num: '2-3', post: ' cm of soil dry' } },
       { zone: [80, 40], ends: ['0 %', '100 %'], best: { pre: 'Best: ', num: '40-60', post: ' % humidity' } },
-      { zone: [64, 48], ends: ['10 °', '35 °'], best: { pre: 'Best: ', num: '18-24', post: ' °C' } },
 
+      { zone: [64, 48], ends: ['10 °', '35 °'], best: { pre: 'Best: ', num: '18-24', post: ' °C' } },
     ],
   },
   ar: {
@@ -62,8 +63,8 @@ const PlantTips = () => {
         <defs>
           <symbol id="tk" viewBox="0 0 200 16">
             <line x1="0" y1="8" x2="200" y2="8" stroke="currentColor" strokeWidth="1" />
-            {TICKS.map((x) => (
 
+            {TICKS.map((x) => (
               <line key={x} x1={x} y1="1" x2={x} y2="15" stroke="currentColor" strokeWidth="1" />
             ))}
           </symbol>
@@ -72,7 +73,7 @@ const PlantTips = () => {
 
       <div className="mx-auto w-full max-w-[1200px] px-[clamp(16px,4vw,32px)] pt-[clamp(32px,5vw,48px)]">
         <header className="max-w-[56ch]">
-          <p className="lab">{copy.kicker}</p>
+          <p className={LAB}>{copy.kicker}</p>
           <h1 className="mt-3">{t('plant_care_secrets')}</h1>
           <p className="mt-4 max-w-[56ch] text-[20px] leading-[1.5] text-muted">{t('expert_advice')}</p>
         </header>
@@ -83,7 +84,7 @@ const PlantTips = () => {
             const strip = copy.strips[index];
             return (
               <article key={tip.title} className="tagcard">
-                <p className="num">{String(index + 1).padStart(2, '0')}</p>
+                <p className={NUM}>{String(index + 1).padStart(2, '0')}</p>
                 <h2>{tip.title}</h2>
                 <p className="flex-1 text-[17px] leading-[1.6] text-muted">{tip.desc}</p>
                 <ScaleStrip zone={strip.zone} ends={strip.ends} best={strip.best} />
@@ -95,15 +96,15 @@ const PlantTips = () => {
 
       <section className="greenfield mt-12">
         <div className="mx-auto grid w-full max-w-[1200px] items-center gap-8 px-[clamp(16px,4vw,32px)] py-[clamp(40px,6vw,64px)] md:grid-cols-[3fr_2fr]">
-          <div>
 
+          <div>
             <p
-              className="lab inline-block"
+              className={`${LAB} inline-block`}
               style={{ background: 'var(--warn)', color: 'var(--on-warn)', borderRadius: 'var(--r1)', padding: '4px 12px' }}
             >
               {t('critical_warning')}
             </p>
-            <h2 className="display-m mt-4">
+            <h2 className={`${display('m')} mt-4`}>
               {t('yellow_leaf_mystery')}
             </h2>
             <p className="mt-4 max-w-[52ch] text-[17px] leading-[1.6]" >
@@ -129,7 +130,6 @@ const PlantTips = () => {
       </section>
 
       <div className="mx-auto w-full max-w-[1200px] px-[clamp(16px,4vw,32px)] py-[clamp(32px,5vw,48px)]" />
-
     </div>
   );
 };

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useLang } from '../context/LangContext';
+import { LAB, display } from '../components/ui/type';
 
 /* Every answer states something the site actually does today, or sends the
    reader to Contact us. Nothing here promises a delivery time, a return or a
@@ -29,6 +30,7 @@ const FAQ = {
     intro: 'إجابات قصيرة عن طريقة عمل المتجر. إن لم تجد سؤالك هنا، اسألنا.',
     contact: 'ما زلت غير متأكد؟',
     contactLink: 'تواصل معنا',
+
     items: [
       { q: 'ما هو جرينيفاي؟', a: 'مشروع تخرّج لطلاب جامعة حلوان الوطنية: سوق للنباتات والبذور ومستلزمات العناية من مشاتل مصرية، مع طبيب للنباتات.' },
       { q: 'كيف أدفع؟', a: 'الدفع عند الاستلام. الموقع لا يقبل الدفع بالبطاقة ولا يحفظ بيانات أي بطاقة.' },
@@ -48,8 +50,8 @@ const Faq = () => {
   const c = FAQ[lang === 'ar' ? 'ar' : 'en'];
   return (
     <article className="mx-auto max-w-[1200px] px-[clamp(16px,4vw,32px)] py-[clamp(24px,4vw,48px)]">
-      <p className="lab">{c.kicker}</p>
-      <h1 className="display-l mt-4 max-w-[18ch]">{c.title}</h1>
+      <p className={LAB}>{c.kicker}</p>
+      <h1 className={`${display('l')} mt-4 max-w-[18ch]`}>{c.title}</h1>
       <p className="mt-5 max-w-[42rem] text-[17px] leading-[1.7] text-muted">{c.intro}</p>
 
       <div className="mt-8 max-w-[46rem] divide-y divide-line border-y border-line">
@@ -61,6 +63,7 @@ const Faq = () => {
             </summary>
             <p className="mt-3 text-[16px] leading-[1.7] text-muted" dir="auto">
               {item.a}{' '}
+
               {item.link && <Link to={item.link} className="underline">{item.linkLabel}</Link>}
             </p>
           </details>
