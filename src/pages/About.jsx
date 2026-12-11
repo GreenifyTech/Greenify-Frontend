@@ -56,7 +56,7 @@ const COPY = {
     ctaBody: 'Or open the plant doctor first, if the question is about a plant you already have.',
     ctaShop: 'Browse the shop',
     ctaDoctor: 'Ask the plant doctor',
-    academic: 'Project Greenify V2 | BIDT #15 | Helwan National University 2026',
+    academic: 'Project Greenify | BIDT #15 | Helwan National University 2026',
   },
   ar: {
     kicker: 'عن المشروع',
@@ -100,7 +100,7 @@ const COPY = {
     ctaBody: 'أو افتح طبيب النباتات أولاً، إن كان سؤالك عن نبات لديك بالفعل.',
     ctaShop: 'تصفّح المتجر',
     ctaDoctor: 'اسأل طبيب النباتات',
-    academic: 'Project Greenify V2 | BIDT #15 | Helwan National University 2026',
+    academic: 'Project Greenify | BIDT #15 | Helwan National University 2026',
   },
 };
 
