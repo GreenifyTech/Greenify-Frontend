@@ -1,4 +1,5 @@
 import { Component } from 'react';
+import { btn } from '../ui/button';
 
 /* A page that throws used to leave an empty document: React unmounts the whole
    tree when nothing catches. The commonest throw is a code chunk that no longer
@@ -51,8 +52,8 @@ export default class ErrorBoundary extends Component {
         <h1 className="text-2xl font-bold">{copy.title}</h1>
         <p className="text-muted">{copy.body}</p>
         <div className="flex gap-2">
-          <button type="button" className="btn" onClick={() => window.location.reload()}>{copy.reload}</button>
-          <a className="btn2" href="/products">{copy.home}</a>
+          <button type="button" className={`${btn('primary')} inline-flex`} onClick={() => window.location.reload()}>{copy.reload}</button>
+          <a className={`${btn('secondary')} inline-flex`} href="/products">{copy.home}</a>
         </div>
       </div>
     );

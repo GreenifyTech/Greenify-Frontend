@@ -61,6 +61,10 @@ const NAV_ICONS = {
   '/about': Info,
 };
 
+/* Drawer buttons: display is spelled at the call site, never in the shared string. */
+const DRAWER_BTN2 = `${btn('secondary')} inline-flex flex-1`;
+const DRAWER_BTN = `${btn('primary')} inline-flex w-full`;
+
 /* One row shape for the drawer: icon, label, and the current page marked. */
 const DrawerItem = ({ to, icon: Icon, label, onNavigate, active }) => (
   <Link
@@ -218,6 +222,7 @@ const Navbar = () => {
             ) : (
               <Chip as={Link} to="/login" icon={LogIn} label={t('login')} />
             )}
+
             <IconButton
               type="button"
               onClick={openMobileMenu}
@@ -250,6 +255,7 @@ const Navbar = () => {
             >
               <X size={ICON} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
             </button>
+
           </div>
 
           <div className="space-y-2 overflow-y-auto p-4">
@@ -276,12 +282,13 @@ const Navbar = () => {
             <div className="pt-4">
               <p className="lab">{t('display_settings')}</p>
               <div className="mt-3 flex gap-2">
-                <button type="button" onClick={toggleLang} className="btn2 flex-1">
+                <button type="button" onClick={toggleLang} className={DRAWER_BTN2}>
                   <span dir="auto">{langLabel}</span>
                 </button>
-                <button type="button" onClick={toggleTheme} className="btn2 flex-1">
+                <button type="button" onClick={toggleTheme} className={DRAWER_BTN2}>
                   <span dir="auto">{themeLabel}</span>
                 </button>
+
               </div>
             </div>
           </div>
@@ -289,11 +296,11 @@ const Navbar = () => {
           <div className="mt-auto border-t border-line p-4">
             {user ? (
               <div className="flex gap-2">
-                <Link to="/profile" onClick={closeMobileMenu} className="btn2 flex-1">{t('profile')}</Link>
-                <button type="button" onClick={() => { logout(); closeMobileMenu(); }} className="btn2 flex-1">{t('logout')}</button>
+                <Link to="/profile" onClick={closeMobileMenu} className={DRAWER_BTN2}>{t('profile')}</Link>
+                <button type="button" onClick={() => { logout(); closeMobileMenu(); }} className={DRAWER_BTN2}>{t('logout')}</button>
               </div>
             ) : (
-              <Link to="/login" onClick={closeMobileMenu} className="btn w-full">{t('login')}</Link>
+              <Link to="/login" onClick={closeMobileMenu} className={DRAWER_BTN}>{t('login')}</Link>
             )}
           </div>
         </div>
