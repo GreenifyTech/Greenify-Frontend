@@ -29,9 +29,19 @@ const Chip = ({ as: Tag = 'button', icon: Icon, label, children, className = '',
    The box is 44 by 44 so the target is the same size as a finger, and every
    icon in the row is drawn at the same weight and size, so the four read as
    one set rather than four different buttons. */
+/* The control's box as utilities: 44 by 44, one 4px corner, the field ring,
+   ink on hover. Tailwind puts hover behind a real-pointer query, so a tap on
+   a touch screen no longer leaves the button inverted. Display is left to the
+   caller: the row uses inline-flex, and the search control needs `hidden` at
+   phone width. */
+const CTL =
+  'h-11 w-11 shrink-0 items-center justify-center rounded-medium border border-field bg-transparent p-0 ' +
+  'text-ink transition-colors hover:border-ink hover:bg-ink hover:text-page ' +
+  'active:shadow-[inset_0_0_0_1px_var(--page)] disabled:cursor-not-allowed disabled:opacity-45';
+
 const IconButton = ({ as: Tag = 'button', icon: Icon, label, className = '', children, ...rest }) => (
   <Tag
-    className={`ctl relative ${className}`}
+    className={`${CTL} relative inline-flex ${className}`}
     aria-label={label}
     title={label}
     {...rest}
@@ -158,7 +168,7 @@ const Navbar = () => {
                 110px of text room for a 124px placeholder, so "Search the shop"
                 was cut at the edge of the box. */}
             <div className="hidden w-48 2xl:block">{searchField('nav-search')}</div>
-            <Link to="/products" aria-label={t('search_label')} title={t('search_label')} className="ctl hidden xl:inline-flex 2xl:hidden">
+            <Link to="/products" aria-label={t('search_label')} title={t('search_label')} className={`${CTL} hidden xl:inline-flex 2xl:hidden`}>
               <Search size={ICON} strokeWidth={1.75} aria-hidden="true" />
             </Link>
 
@@ -231,7 +241,7 @@ const Navbar = () => {
             <button
               type="button"
               onClick={closeMobileMenu}
-              className="ctl"
+              className={`${CTL} inline-flex`}
               aria-label={t('close')}
               title={t('close')}
             >
