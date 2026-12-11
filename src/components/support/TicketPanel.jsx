@@ -74,7 +74,7 @@ const TicketPanel = () => {
         <button
           type="button"
           onClick={() => setOpen((value) => !value)}
-          className="inline-flex items-center gap-2 rounded-medium border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink hover:bg-surface-2"
+          className="inline-flex min-h-11 items-center gap-2 rounded-medium border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink hover:bg-surface-2"
         >
           {open ? <Plus size={16} className="rotate-45" aria-hidden="true" /> : <Plus size={16} aria-hidden="true" />}
           {t('support_new')}

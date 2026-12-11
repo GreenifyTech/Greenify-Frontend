@@ -207,7 +207,7 @@ const AiDoctor = () => {
                 <button
                   type="button"
                   onClick={() => fileRef.current?.click()}
-                  className="inline-flex items-center gap-2 rounded-medium border border-line px-3 py-2 text-sm font-semibold text-ink hover:border-primary hover:text-primary"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-medium border border-line px-3 py-2 text-sm font-semibold text-ink hover:border-primary hover:text-primary"
                 >
                   {photoUrl ? <Camera size={16} aria-hidden="true" /> : <ImagePlus size={16} aria-hidden="true" />}
                   {copy.photo_choose}
@@ -217,7 +217,7 @@ const AiDoctor = () => {
                     type="button"
                     onClick={clearPhoto}
                     aria-label={copy.photo_remove}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line text-ink-soft hover:border-clay hover:text-clay"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-medium border border-line text-ink-soft hover:border-clay hover:text-clay"
                   >
                     <X size={14} aria-hidden="true" />
                   </button>
