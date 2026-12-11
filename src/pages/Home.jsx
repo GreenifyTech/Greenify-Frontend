@@ -98,7 +98,7 @@ const Home = () => {
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder={t('search_placeholder')}
-                  className="field ps-10 pe-3 text-[15px] placeholder:text-ink-soft/70"
+                  className="field ps-10 pe-3 text-base placeholder:text-ink-soft/70 sm:text-[15px]"
                 />
               </div>
               <button

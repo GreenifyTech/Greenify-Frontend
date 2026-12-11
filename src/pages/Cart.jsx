@@ -102,7 +102,7 @@ const Cart = () => {
                     onClick={() => remove(item)}
                     disabled={busyId === item.id}
                     aria-label={`${t('remove')}: ${productLineName(item, lang)}`}
-                    className="flex h-10 w-10 items-center justify-center rounded-[4px] text-ink-soft hover:bg-surface-2 hover:text-danger disabled:opacity-40"
+                    className="flex h-11 w-11 items-center justify-center rounded-medium text-ink-soft hover:bg-surface-2 hover:text-danger disabled:opacity-40"
                   >
                     <Trash2 size={16} aria-hidden="true" />
                   </button>
@@ -115,18 +115,18 @@ const Cart = () => {
                       type="button"
                       onClick={() => changeQuantity(item, item.quantity - 1)}
                       disabled={item.quantity <= 1 || busyId === item.id}
-                      className="flex h-10 w-10 items-center justify-center text-ink disabled:opacity-40"
-                      aria-label={t('quantity')}
+                      className="flex h-11 w-11 items-center justify-center text-ink disabled:opacity-40"
+                      aria-label={`${t('decrease')} ${t('quantity')}`}
                     >
                       <Minus size={16} aria-hidden="true" />
                     </button>
-                    <span className="w-10 text-center text-[15px] font-semibold" aria-live="polite">{item.quantity}</span>
+                    <span className="w-9 text-center text-[15px] font-semibold" aria-live="polite">{item.quantity}</span>
                     <button
                       type="button"
                       onClick={() => changeQuantity(item, item.quantity + 1)}
                       disabled={busyId === item.id}
-                      className="flex h-10 w-10 items-center justify-center text-ink disabled:opacity-40"
-                      aria-label={t('quantity')}
+                      className="flex h-11 w-11 items-center justify-center text-ink disabled:opacity-40"
+                      aria-label={`${t('increase')} ${t('quantity')}`}
                     >
                       <Plus size={16} aria-hidden="true" />
                     </button>

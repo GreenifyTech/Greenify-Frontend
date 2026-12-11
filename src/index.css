@@ -298,8 +298,10 @@
   .btn2:disabled:hover { background: transparent; color: var(--ink); border-color: var(--field); }
 
   /* The compact primary: the paint of .btn at the 44px height the fields use,
-     so a button and a field can share one row without stepping. */
-  .btn-sm { min-height: 44px; }
+     so a button and a field can share one row without stepping. Written as a
+     compound selector so source order between .btn and .btn-sm cannot change
+     the result. */
+  .btn.btn-sm { min-height: 44px; }
 
   /* One control group for every square icon control: the header's utility row,
      the drawer's close button. Same box, same ring, same radius and the same

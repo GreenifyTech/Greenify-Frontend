@@ -268,8 +268,8 @@ const ProductDetails = () => {
                   type="button"
                   onClick={() => setQuantity((value) => Math.max(1, value - 1))}
                   disabled={quantity <= 1 || soldOut}
-                  className="flex h-10 w-10 items-center justify-center text-ink disabled:opacity-40"
-                  aria-label={t('quantity')}
+                  className="flex h-11 w-11 items-center justify-center text-ink disabled:opacity-40"
+                  aria-label={`${t('decrease')} ${t('quantity')}`}
                 >
                   <Minus size={16} aria-hidden="true" />
                 </button>
@@ -278,8 +278,8 @@ const ProductDetails = () => {
                   type="button"
                   onClick={() => setQuantity((value) => Math.min(maxQuantity, value + 1))}
                   disabled={quantity >= maxQuantity || soldOut}
-                  className="flex h-10 w-10 items-center justify-center text-ink disabled:opacity-40"
-                  aria-label={t('quantity')}
+                  className="flex h-11 w-11 items-center justify-center text-ink disabled:opacity-40"
+                  aria-label={`${t('increase')} ${t('quantity')}`}
                 >
                   <Plus size={16} aria-hidden="true" />
                 </button>
