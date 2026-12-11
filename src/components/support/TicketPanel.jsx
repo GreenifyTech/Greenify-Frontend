@@ -74,7 +74,7 @@ const TicketPanel = () => {
         <button
           type="button"
           onClick={() => setOpen((value) => !value)}
-          className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink hover:bg-surface-2"
+          className="inline-flex items-center gap-2 rounded-medium border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink hover:bg-surface-2"
         >
           {open ? <Plus size={16} className="rotate-45" aria-hidden="true" /> : <Plus size={16} aria-hidden="true" />}
           {t('support_new')}
@@ -93,7 +93,7 @@ const TicketPanel = () => {
                 value={form.subject}
                 onChange={(event) => setForm({ ...form, subject: event.target.value })}
                 placeholder={t('support_subject_ph')}
-                className="w-full rounded-xl border border-line bg-page px-3 py-2 text-ink outline-none focus:border-primary"
+                className="w-full rounded-medium border border-line bg-page px-3 py-2 text-ink outline-none focus:border-primary"
               />
             </label>
             <label className="block text-sm">
@@ -101,7 +101,7 @@ const TicketPanel = () => {
               <select
                 value={form.category}
                 onChange={(event) => setForm({ ...form, category: event.target.value })}
-                className="w-full rounded-xl border border-line bg-page px-3 py-2 text-ink outline-none focus:border-primary"
+                className="w-full rounded-medium border border-line bg-page px-3 py-2 text-ink outline-none focus:border-primary"
               >
                 {CATEGORIES.map((key) => (
                   <option key={key} value={key}>
@@ -121,7 +121,7 @@ const TicketPanel = () => {
               value={form.body}
               onChange={(event) => setForm({ ...form, body: event.target.value })}
               placeholder={t('support_message_ph')}
-              className="w-full rounded-xl border border-line bg-page px-3 py-2 text-ink outline-none focus:border-primary"
+              className="w-full rounded-medium border border-line bg-page px-3 py-2 text-ink outline-none focus:border-primary"
             />
           </label>
           <button

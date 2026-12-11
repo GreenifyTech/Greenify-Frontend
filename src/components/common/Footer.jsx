@@ -37,7 +37,7 @@ const Footer = () => {
             <p className="mt-2 max-w-[34ch] text-[14px] leading-[1.5] text-muted">{TAGLINE[lang] || TAGLINE.en}</p>
             <Link
               to="/about"
-              className="btn2 mt-3 !min-h-[38px] !gap-1.5 !px-3 !text-[13px]"
+              className="btn2 mt-3 !min-h-[44px] !gap-1.5 !px-3 !text-[13px]"
             >
               {lang === 'ar' ? 'عن المشروع' : 'About the project'}
               <ArrowLeft size={14} className="rtl:rotate-0 ltr:rotate-180" aria-hidden="true" />
