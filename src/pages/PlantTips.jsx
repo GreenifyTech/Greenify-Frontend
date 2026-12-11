@@ -5,18 +5,32 @@ import { LAB, NUM, display } from '../components/ui/type';
 
 const TICKS = Array.from({ length: 11 }, (_, index) => index * 20);
 
+/* The scale strip, as utilities. Ends follow reading order, the zone is data,
+   and the whole thing mirrors in Arabic. mt-auto bottom-aligns the strip in
+   its tagcard (the old `.tagcard > .sc` rule); the strip stays a direct child
+   of the article. */
+const SC = 'mt-auto block ar:[direction:rtl]';
+const SC_SVG = 'block h-4 w-full text-ink ar:-scale-x-100';
+const SC_ENDS =
+  'mt-1 flex justify-between font-sans text-[15px] font-normal leading-[1.3] text-muted ' +
+  'ar:font-arabic ar:text-[16px] ar:leading-[1.7]';
+const SC_BEST =
+  'mt-1 min-h-[2.8em] font-sans text-[15px] font-semibold leading-[1.4] text-ink ' +
+  'ar:min-h-[3.4em] ar:font-arabic ar:text-[16px] ar:leading-[1.7]';
+
 const ScaleStrip = ({ zone, ends, best }) => (
-  <div className="sc">
-    <svg viewBox="0 0 200 16" aria-hidden="true">
+  <div className={SC}>
+    <svg viewBox="0 0 200 16" aria-hidden="true" className={SC_SVG}>
       <use href="#tk" />
-      <rect className="z" x={zone[0]} y="3" width={zone[1]} height="10" />
+      <rect className="fill-brand" x={zone[0]} y="3" width={zone[1]} height="10" />
     </svg>
-    <div className="ends">
+    <div className={SC_ENDS}>
       <span dir="ltr">{ends[0]}</span>
       <span dir="ltr">{ends[1]}</span>
     </div>
-    <p className="best">
+    <p className={SC_BEST}>
       {best.pre}
+
       {best.num ? <span dir="ltr">{best.num}</span> : null}
       {best.post}
     </p>
@@ -30,7 +44,6 @@ const COPY = {
       { zone: [55, 60], ends: ['Shade', 'Full sun'], best: { pre: 'Best: ', num: '', post: 'bright, indirect light' } },
       { zone: [15, 20], ends: ['Dry', 'Soaked'], best: { pre: 'Best: ', num: '2-3', post: ' cm of soil dry' } },
       { zone: [80, 40], ends: ['0 %', '100 %'], best: { pre: 'Best: ', num: '40-60', post: ' % humidity' } },
-
       { zone: [64, 48], ends: ['10 °', '35 °'], best: { pre: 'Best: ', num: '18-24', post: ' °C' } },
     ],
   },
@@ -50,6 +63,7 @@ const PlantTips = () => {
   const copy = COPY[lang] || COPY.en;
 
   const tips = [
+
     { title: t('light_requirements'), desc: t('light_desc') },
     { title: t('watering_wisdom'), desc: t('watering_desc') },
     { title: t('air_humidity'), desc: t('air_humidity_desc') },
@@ -63,7 +77,6 @@ const PlantTips = () => {
         <defs>
           <symbol id="tk" viewBox="0 0 200 16">
             <line x1="0" y1="8" x2="200" y2="8" stroke="currentColor" strokeWidth="1" />
-
             {TICKS.map((x) => (
               <line key={x} x1={x} y1="1" x2={x} y2="15" stroke="currentColor" strokeWidth="1" />
             ))}
@@ -83,6 +96,7 @@ const PlantTips = () => {
           {tips.map((tip, index) => {
             const strip = copy.strips[index];
             return (
+
               <article key={tip.title} className="tagcard">
                 <p className={NUM}>{String(index + 1).padStart(2, '0')}</p>
                 <h2>{tip.title}</h2>
@@ -96,7 +110,6 @@ const PlantTips = () => {
 
       <section className="greenfield mt-12">
         <div className="mx-auto grid w-full max-w-[1200px] items-center gap-8 px-[clamp(16px,4vw,32px)] py-[clamp(40px,6vw,64px)] md:grid-cols-[3fr_2fr]">
-
           <div>
             <p
               className={`${LAB} inline-block`}
@@ -116,6 +129,7 @@ const PlantTips = () => {
           </div>
 
           <svg viewBox="0 0 240 160" aria-hidden="true" className="hidden w-full md:block" style={{ maxHeight: 200 }}>
+
             <path
               d="M28 140C28 140 40 60 120 24c30-14 76-6 92 4-6 44-30 96-88 108-38 8-72 4-96 4z"
               fill="var(--warn)"
