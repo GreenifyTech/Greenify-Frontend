@@ -44,3 +44,9 @@ const DEFAULT_SIZE = { primary: 'primary', secondary: 'secondary' };
 
 export const btn = (kind = 'primary', size = DEFAULT_SIZE[kind]) =>
   `${BASE} ${KIND[kind]} ${SIZE[size]}`;
+
+/* Text link in the header nav. Call sites add inline-flex. */
+export const NAVLINK =
+  'min-h-12 items-center border-b-2 border-transparent px-0.5 ' +
+  'font-sans text-base font-semibold leading-none text-ink transition-colors duration-150 ' +
+  'hover:border-line aria-[current=page]:border-accent ar:leading-normal';

@@ -144,7 +144,7 @@ const Home = () => {
           </div>
 
           <div className="relative">
-            <div className="tile-shadow rounded-3xl border border-ink/10 bg-primary-soft p-6 sm:p-8">
+            <div className="rounded-3xl border border-ink/10 bg-primary-soft p-6 sm:p-8">
               <div className="grid grid-cols-2 gap-4">
                 <div className="col-span-2 flex items-center justify-between rounded-2xl bg-surface p-4">
                   <div>
@@ -191,7 +191,7 @@ const Home = () => {
                 <Link
                   key={cat.id}
                   to={`/products?category=${cat.id}`}
-                  className="tile-shadow-sm flex h-28 flex-col justify-between rounded-2xl border border-line bg-surface p-4 transition-transform hover:-translate-y-0.5"
+                  className="flex h-28 flex-col justify-between rounded-2xl border border-line bg-surface p-4 transition-transform hover:-translate-y-0.5"
                 >
                   <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-soft text-primary">
 

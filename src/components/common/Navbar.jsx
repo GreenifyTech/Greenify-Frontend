@@ -10,7 +10,7 @@ import { CartContext } from '../../context/CartContext';
 import { useLang } from '../../context/LangContext';
 import { useTheme } from '../../context/ThemeContext';
 import { FIELD, FIELD_TEXT } from '../ui/field';
-import { btn } from '../ui/button';
+import { btn, NAVLINK } from '../ui/button';
 
 
 const ICON = 18;
@@ -161,7 +161,7 @@ const Navbar = () => {
               <Link
                 key={link.path}
                 to={link.path}
-                className="navlink whitespace-nowrap"
+                className={`${NAVLINK} inline-flex whitespace-nowrap`}
                 aria-current={pathname === link.path ? 'page' : undefined}
               >
                 {link.name}

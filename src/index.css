@@ -359,22 +359,9 @@
   html[lang="ar"] .sc .best { font-family: var(--font-arabic); font-size: 16px; line-height: 1.7; }
   html[lang="ar"] .sc .best { min-block-size: 3.4em; }
 
-  .navlink {
-    display: inline-flex; align-items: center;
-    min-height: 48px;
-    font: 600 16px/1 var(--f-body);
-    color: var(--ink);
-    border-block-end: 2px solid transparent;
-    padding-inline: 2px;
-    transition: border-color 150ms, color 150ms;
-  }
-  .navlink:hover { border-block-end-color: var(--line); }
-  .navlink[aria-current="page"] { border-block-end-color: var(--accent); }
 }
 
 @layer utilities {
-  .tile-shadow { box-shadow: none; }
-  .tile-shadow-sm { box-shadow: none; }
   .skeleton { background: var(--surface); border: 1px solid var(--line); }
 }
 
@@ -463,4 +450,4 @@ html {
 /* Arabic keeps a readable line height on the nav links: their rule sets
    line-height 1, which touches when a label wraps at 320px. Buttons carry
    rtl:leading-normal in src/components/ui/button.js now. */
-html[lang="ar"] .navlink { line-height: 1.5; }
+
