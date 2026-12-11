@@ -13,6 +13,7 @@ import ProductIllustration from '../components/products/ProductIllustration';
 import SafeImage, { staticProductUrl } from '../components/common/SafeImage';
 import ReviewsSection from '../components/products/ReviewsSection';
 import { photoCredit } from '../content/photo-credits';
+import { btn } from '../components/ui/button';
 
 const Stars = ({ value }) => (
   <span className="flex items-center gap-0.5" aria-hidden="true">
@@ -125,6 +126,7 @@ const ProductDetails = () => {
         <Link to="/products" className="mt-6 inline-flex items-center gap-2 rounded-medium bg-primary px-5 py-3 text-sm font-semibold text-on-primary">
           <ArrowLeft size={16} className="rtl:rotate-180" aria-hidden="true" /> {t('back_to_catalog')}
         </Link>
+
       </div>
     );
   }
@@ -157,6 +159,7 @@ const ProductDetails = () => {
             ) : (
               <div className="flex aspect-[4/3] w-full items-center justify-center p-6">
                 <ProductIllustration slug={product.slug} className="h-full w-full text-ink/80" />
+
               </div>
             )}
             {product.image_url && credit ? (
@@ -221,6 +224,7 @@ const ProductDetails = () => {
             {soldOut ? (
               <span className="font-semibold text-danger">{t('out_of_stock')}</span>
             ) : product.stock <= 5 ? (
+
               <span className="font-semibold text-accent">{t('low_stock', { count: product.stock })}</span>
             ) : (
               <span className="font-semibold text-brand">{t('in_stock', { count: product.stock })}</span>
@@ -253,6 +257,7 @@ const ProductDetails = () => {
                         <p className="mt-1 text-[16px] leading-[1.6] text-ink">
                           <bdi>{lang === 'ar' ? ar : en}</bdi>
                         </p>
+
                       </div>
                     ))}
                   </div>
@@ -290,7 +295,7 @@ const ProductDetails = () => {
               type="button"
               onClick={handleAddToCart}
               disabled={soldOut || adding}
-              className="btn mt-5 w-full"
+              className={`${btn('primary')} inline-flex mt-5 w-full`}
             >
               {adding ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : <Plus size={16} aria-hidden="true" />}
               {soldOut ? t('out_of_stock') : t('add_to_cart')}
@@ -317,6 +322,7 @@ const ProductDetails = () => {
             productApi
               .getProductById(id)
               .then(setProduct)
+
               .catch(() => {})
           }
         />

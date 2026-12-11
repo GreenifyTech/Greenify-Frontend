@@ -7,6 +7,7 @@ import {
 import { productApi } from '../api/productApi';
 import { useLang } from '../context/LangContext';
 import SafeImage, { staticProductUrl } from '../components/common/SafeImage';
+import { btn } from '../components/ui/button';
 
 /* Every claim on this page is something the shop does today, and every number
    comes from the live catalogue through /api/stats at the moment the page
@@ -29,6 +30,7 @@ const COPY = {
       { icon: Wrench, title: 'Pots and tools', body: 'Terracotta and clay pots, hand tools, pruners and watering cans for the work after planting.' },
       { icon: PackageCheck, title: 'Care and medicine', body: 'Feed, rooting powder, neem oil and insecticidal soap, each shown with the label it ships with.' },
     ],
+
     differsKicker: 'What sets it apart',
     differsTitle: 'Two things you will not find in a plant shop',
     doctorTitle: 'The plant doctor',
@@ -61,6 +63,7 @@ const COPY = {
   ar: {
     kicker: 'عن المشروع',
     title: 'سوق زراعي مبني لمصر',
+
     intro:
       'جرينيفاي يجمع المشتل وكيس التقاوي وتربة الأصص في متجر واحد، ويضيف طبيباً للنباتات للسؤال الذي يأتي بعد الشراء: ما مشكلة النبات؟ كل شيء يبيعه مشاتل مصرية مستقلة، والدفع نقداً عند وصول الطلب.',
     heroAlt: 'نبات من الكتالوج',
@@ -93,6 +96,7 @@ const COPY = {
     howTitle: 'من الرف إلى بابك',
     steps: [
       { icon: Store, title: 'اختر من الكتالوج', body: 'رشّح بالتصنيف أو السعر أو المتاح، واقرأ ملاحظة العناية قبل الشراء.' },
+
       { icon: Banknote, title: 'ادفع عند الوصول', body: 'إتمام الطلب نقداً عند الاستلام. الموقع لا يقبل الدفع بالبطاقة ولا يحفظ بياناتها.' },
       { icon: Stethoscope, title: 'اسأل الطبيب بعدها', body: 'بعد وصول النبات، الطبيب موجود للورقة الصفراء والبقع التي ظهرت.' },
     ],
@@ -125,6 +129,7 @@ const About = () => {
       } catch {
         /* No numbers, no strip. The page still says what the shop is. */
       }
+
     };
     load();
     return () => { active = false; };
@@ -157,6 +162,7 @@ const About = () => {
             <div className="border-t border-line bg-surface px-3 py-2 text-start">
               <Link to={`/products/${hero.id}`} className="text-[14px] font-semibold text-ink hover:text-accent">
                 {hero.name}
+
               </Link>
               <p className="text-[13px] text-muted">{hero.seller?.full_name}</p>
             </div>
@@ -187,8 +193,9 @@ const About = () => {
             <Stethoscope size={24} strokeWidth={1.6} className="text-accent" aria-hidden="true" />
             <h3 className="mt-3 text-[20px] font-semibold text-ink">{c.doctorTitle}</h3>
             <p className="mt-2 text-[15px] leading-[1.7] text-muted">{c.doctorBody}</p>
-            <Link to="/ai-doctor" className="btn2 mt-5 inline-flex items-center gap-2">
+            <Link to="/ai-doctor" className={`${btn('secondary')} mt-5 inline-flex items-center gap-2`}>
               {c.doctorCta}
+
               <ArrowRight size={16} className="rtl:rotate-180" aria-hidden="true" />
             </Link>
           </div>
@@ -196,7 +203,7 @@ const About = () => {
             <Store size={24} strokeWidth={1.6} className="text-accent" aria-hidden="true" />
             <h3 className="mt-3 text-[20px] font-semibold text-ink">{c.sellerTitle}</h3>
             <p className="mt-2 text-[15px] leading-[1.7] text-muted">{c.sellerBody}</p>
-            <Link to="/sell" className="btn2 mt-5 inline-flex items-center gap-2">
+            <Link to="/sell" className={`${btn('secondary')} mt-5 inline-flex items-center gap-2`}>
               {c.sellerCta}
               <ArrowRight size={16} className="rtl:rotate-180" aria-hidden="true" />
             </Link>
@@ -221,6 +228,7 @@ const About = () => {
       )}
 
       <section className="mt-14">
+
         <p className="lab">{c.howKicker}</p>
         <h2 className="display-m mt-3">{c.howTitle}</h2>
         <ol className="mt-7 grid gap-5 sm:grid-cols-3">
@@ -241,11 +249,11 @@ const About = () => {
         <h2 className="display-m max-w-[22ch]">{c.ctaTitle}</h2>
         <p className="mt-3 max-w-[42rem] text-[16px] leading-[1.7] text-muted">{c.ctaBody}</p>
         <div className="mt-5 flex flex-wrap gap-3">
-          <Link to="/products" className="btn inline-flex items-center gap-2">
+          <Link to="/products" className={`${btn('primary')} inline-flex items-center gap-2`}>
             {c.ctaShop}
             <ArrowRight size={16} className="rtl:rotate-180" aria-hidden="true" />
           </Link>
-          <Link to="/ai-doctor" className="btn2 inline-flex items-center gap-2">{c.ctaDoctor}</Link>
+          <Link to="/ai-doctor" className={`${btn('secondary')} inline-flex items-center gap-2`}>{c.ctaDoctor}</Link>
         </div>
       </section>
 
