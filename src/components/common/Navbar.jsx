@@ -2,7 +2,7 @@ import Logo from './Logo';
 import { useContext, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
-  DoorOpen, Flower2, Globe, House, Info, LayoutDashboard, LogIn, LogOut, Menu, Moon, Phone,
+  Flower2, Globe, House, Info, LayoutDashboard, LogIn, LogOut, Menu, Moon, Phone,
   Search, ShoppingBag, Sprout, Stethoscope, Store, Sun, User, X,
 } from 'lucide-react';
 import { AuthContext } from '../../context/AuthContext';
@@ -11,12 +11,12 @@ import { useLang } from '../../context/LangContext';
 import { useTheme } from '../../context/ThemeContext';
 
 
-const ICON = 16;
+const ICON = 18;
 
 /* One chip for every item in the utility row: a line icon that carries the
    meaning, and the word beside it. Same stroke weight as the rest of the set. */
 const Chip = ({ as: Tag = 'button', icon: Icon, label, children, className = '', labelClass = 'hidden sm:inline', ...rest }) => (
-  <Tag className={`btn2 !min-h-[34px] !gap-1 !px-2 !text-[13px] ${className}`} {...rest}>
+  <Tag className={`btn2 !min-h-[44px] !min-w-[44px] !gap-1.5 !px-3 !text-[14px] ${className}`} aria-label={label} {...rest}>
     <Icon size={ICON} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
     <span className={labelClass} dir="auto">{label}</span>
     {children}
@@ -31,12 +31,12 @@ const Chip = ({ as: Tag = 'button', icon: Icon, label, children, className = '',
    one set rather than four different buttons. */
 const IconButton = ({ as: Tag = 'button', icon: Icon, label, className = '', children, ...rest }) => (
   <Tag
-    className={`btn2 relative !min-h-[44px] !min-w-[44px] !px-0 ${className}`}
+    className={`ctl relative ${className}`}
     aria-label={label}
     title={label}
     {...rest}
   >
-    <Icon size={18} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
+    <Icon size={ICON} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
     {children}
   </Tag>
 );
@@ -158,7 +158,7 @@ const Navbar = () => {
                 110px of text room for a 124px placeholder, so "Search the shop"
                 was cut at the edge of the box. */}
             <div className="hidden w-48 2xl:block">{searchField('nav-search')}</div>
-            <Link to="/products" aria-label={t('search_label')} title={t('search_label')} className="btn2 !min-h-[34px] !px-2 hidden xl:inline-flex 2xl:hidden">
+            <Link to="/products" aria-label={t('search_label')} title={t('search_label')} className="ctl hidden xl:inline-flex 2xl:hidden">
               <Search size={ICON} strokeWidth={1.75} aria-hidden="true" />
             </Link>
 
@@ -231,11 +231,11 @@ const Navbar = () => {
             <button
               type="button"
               onClick={closeMobileMenu}
-              className="btn2 !min-h-[36px] !gap-1.5 !px-2.5 !text-[13px]"
+              className="ctl"
               aria-label={t('close')}
+              title={t('close')}
             >
-              <X size={ICON} strokeWidth={1.75} aria-hidden="true" />
-              <span className="hidden sm:inline" dir="auto">{t('close')}</span>
+              <X size={ICON} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
             </button>
           </div>
 
