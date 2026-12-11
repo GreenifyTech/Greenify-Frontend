@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { shippingApi } from '../api/shippingApi';
 import { useLang } from '../context/LangContext';
 import { governorateLabel } from '../constants/egypt';
+import { LAB, display } from '../components/ui/type';
 
 /* Everything on this page is either read from the terms the admin has set or
    says plainly that they are not set yet. Nothing here is a default. */
@@ -29,6 +30,7 @@ const COPY = {
         ? `${a} working days from the day the order is confirmed.`
         : `${a} to ${b} working days from the day the order is confirmed.`,
     whereTitle: 'Where we deliver',
+
     wrongTitle: 'If something is wrong',
     wrong: 'A plant that arrives damaged or is not what you ordered is replaced or refunded. The full policy is in the',
     wrongLink: 'Terms',
@@ -79,8 +81,8 @@ const Shipping = () => {
 
   return (
     <article className="mx-auto max-w-[1200px] px-[clamp(16px,4vw,32px)] py-[clamp(24px,4vw,48px)]">
-      <p className="lab">{c.kicker}</p>
-      <h1 className="display-l mt-4 max-w-[18ch]">{c.title}</h1>
+      <p className={LAB}>{c.kicker}</p>
+      <h1 className={`${display('l')} mt-4 max-w-[18ch]`}>{c.title}</h1>
       <p className="mt-5 max-w-[42rem] text-[17px] leading-[1.7] text-muted">{c.intro}</p>
 
       <div className="legal mt-4">
@@ -93,6 +95,7 @@ const Shipping = () => {
             <section>
               <h2>{c.feeTitle}</h2>
               {rates.length > 0 ? (
+
                 <>
                   <p>{c.feeIntro}</p>
                   <ul>
@@ -125,6 +128,7 @@ const Shipping = () => {
         <section>
           <h2>{c.wrongTitle}</h2>
           <p>
+
             {c.wrong} <Link to="/terms" className="underline">{c.wrongLink}</Link>
           </p>
         </section>

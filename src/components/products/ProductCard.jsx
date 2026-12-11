@@ -6,6 +6,7 @@ import { formatPrice } from '../../utils/formatCurrency';
 import ProductIllustration from './ProductIllustration';
 import SafeImage, { staticProductUrl } from '../common/SafeImage';
 import { btn } from '../ui/button';
+import { LAB } from '../ui/type';
 
 const ProductCard = ({ product, onAddToCart }) => {
   const { t, tCount, lang } = useLang();
@@ -61,6 +62,7 @@ const ProductCard = ({ product, onAddToCart }) => {
               <ProductIllustration slug={product.slug} className="h-full w-full text-ink/70" />
             </div>
           )}
+
         </div>
 
         {hasDiscount && (
@@ -77,7 +79,7 @@ const ProductCard = ({ product, onAddToCart }) => {
 
       <div className="flex flex-grow flex-col gap-1.5 p-4 sm:gap-2 sm:p-[20px]">
         <div className="flex items-center justify-between gap-2">
-          <span className="lab truncate">{categoryName || t('shop_all')}</span>
+          <span className={`${LAB} truncate`}>{categoryName || t('shop_all')}</span>
           {ratingCount > 0 && (
             <span
               className="inline-flex shrink-0 items-center gap-1 text-[13px] text-muted"
@@ -93,6 +95,7 @@ const ProductCard = ({ product, onAddToCart }) => {
         <Link
           to={`/products/${product.id}`}
           className="line-clamp-2 font-display text-[16px] font-semibold leading-snug text-ink transition-colors hover:text-brand sm:text-[18px]"
+
         >
           {title}
 
@@ -125,6 +128,7 @@ const ProductCard = ({ product, onAddToCart }) => {
         </div>
       </div>
     </article>
+
   );
 };
 

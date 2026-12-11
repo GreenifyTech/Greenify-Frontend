@@ -3,6 +3,7 @@ import { ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLang } from '../../context/LangContext';
 import { btn } from '../ui/button';
+import { LAB } from '../ui/type';
 
 const TAGLINE = {
   en: 'An Egyptian agricultural market: plants, seeds, soil, fertilizer, pots and tools from independent sellers, delivered to your door. Pay cash when it arrives.',
@@ -14,7 +15,7 @@ const Footer = () => {
 
   const column = (title, links) => (
     <div className="text-start">
-      <h4 className="lab mb-2">{title}</h4>
+      <h4 className={`${LAB} mb-2`}>{title}</h4>
       <ul className="space-y-1.5">
         {links.map((link) => (
           <li key={link.to + link.label}>
@@ -29,6 +30,7 @@ const Footer = () => {
 
   return (
     <footer className="mt-auto border-t-2 border-ink bg-page">
+
       <div className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6">
 
         <div className="grid grid-cols-2 gap-x-6 gap-y-5 lg:grid-cols-4">
@@ -64,7 +66,7 @@ const Footer = () => {
 
           <div className="col-span-2 text-start lg:col-span-1">
 
-            <h4 className="lab mb-2">{t('academic_context')}</h4>
+            <h4 className={`${LAB} mb-2`}>{t('academic_context')}</h4>
             <div className="border border-line bg-surface p-3">
               <div className="flex items-start gap-3">
                 <span className="shrink-0 text-ink" title="Greenify">
@@ -93,6 +95,7 @@ const Footer = () => {
 
         <div className="mt-5 flex flex-col items-center justify-between gap-2 border-t border-line pt-3 text-[14px] text-muted md:flex-row">
           {/* One sentence per language: a Latin run dropped into an Arabic
+
               sentence gets pushed to the wrong end by bidi. */}
           <p dir="auto">{t('copyright_line', { year: new Date().getFullYear() })}</p>
           <div className="flex gap-6">
