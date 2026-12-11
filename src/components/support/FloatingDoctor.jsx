@@ -682,13 +682,13 @@ const FloatingDoctor = () => {
                 aria-label={copy.placeholder}
                 maxLength={500}
                 dir="auto"
-                className="min-w-0 flex-1 rounded-xl border border-field-line bg-surface px-3 py-2 text-[13px] text-ink [unicode-bidi:plaintext]"
+                className="min-w-0 flex-1 rounded-medium border border-field-line bg-surface px-3 py-2 text-[13px] text-ink [unicode-bidi:plaintext]"
               />
               <button
                 type="submit"
                 disabled={busy || question.trim().length < 3}
                 aria-label={copy.send}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-on-primary disabled:opacity-40"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-medium bg-primary text-on-primary disabled:opacity-40"
               >
                 <Send size={16} aria-hidden="true" />
               </button>

@@ -271,7 +271,7 @@ const AdminKnowledge = () => {
                 <button
                   type="submit"
                   disabled={busy}
-                  className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white transition disabled:opacity-50"
+                  className="inline-flex items-center gap-2 rounded-medium bg-primary px-4 py-2 text-sm font-semibold text-white transition disabled:opacity-50"
                 >
                   {busy ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />}
                   {t('kb_save')}

@@ -70,7 +70,7 @@ const OrderHistory = () => {
           <p className="mx-auto mt-2 max-w-sm text-sm text-ink-soft">{t('no_orders_body')}</p>
           <Link
             to="/products"
-            className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90"
+            className="mt-6 inline-flex items-center justify-center gap-2 rounded-medium bg-primary px-5 py-3 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90"
           >
             <Sprout size={16} aria-hidden="true" />
             {t('start_shopping')}

@@ -213,7 +213,7 @@ const AdminProducts = () => {
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90"
+          className="inline-flex items-center gap-2 rounded-medium bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90"
         >
           <Plus size={16} aria-hidden="true" />
           {t('adm_new_product')}
@@ -531,7 +531,7 @@ const AdminProducts = () => {
               <button
                 type="submit"
                 disabled={busy}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary disabled:opacity-60"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-medium bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary disabled:opacity-60"
               >
                 {busy ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : null}
                 {busy ? t('adm_saving') : t('adm_save')}

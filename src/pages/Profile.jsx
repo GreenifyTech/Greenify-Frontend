@@ -188,7 +188,7 @@ const Profile = () => {
               )}
             </div>
             {isEditing && (
-              <label className="absolute bottom-1 right-1 p-2 bg-emerald-600 text-white rounded-xl cursor-pointer hover:bg-primary transition-all shadow-lg hover:scale-110 active:scale-95">
+              <label className="absolute bottom-1 right-1 p-2 bg-emerald-600 text-white rounded-medium cursor-pointer hover:bg-primary transition-all shadow-lg hover:scale-110 active:scale-95">
                 <Camera size={18} />
                 <input type="file" className="hidden" onChange={handleImageUpload} accept="image/*" />
               </label>
@@ -455,7 +455,7 @@ const Profile = () => {
                         <button
                           type="submit"
                           disabled={isSaving}
-                          className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90 disabled:opacity-50"
+                          className="inline-flex items-center gap-2 rounded-medium bg-primary px-5 py-3 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90 disabled:opacity-50"
                         >
                           {isSaving ? <Loader2 size={18} className="animate-spin" /> : <><Save size={18} /> {t('prf_save')}</>}
                         </button>

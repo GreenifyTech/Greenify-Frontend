@@ -59,7 +59,7 @@ const Cart = () => {
         </span>
         <h1 className="mt-4 text-2xl font-extrabold">{t('empty_cart')}</h1>
         <p className="mt-2 text-sm text-ink-soft">{t('empty_cart_body')}</p>
-        <Link to="/products" className="mt-6 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-on-primary">
+        <Link to="/products" className="mt-6 rounded-medium bg-primary px-5 py-3 text-sm font-semibold text-on-primary">
           {t('continue_shopping')}
         </Link>
       </div>
@@ -166,7 +166,7 @@ const Cart = () => {
 
           <Link
             to="/checkout"
-            className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90"
+            className="mt-4 flex items-center justify-center gap-2 rounded-medium bg-primary px-5 py-3 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90"
           >
             {t('checkout')}
           </Link>

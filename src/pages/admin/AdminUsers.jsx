@@ -230,7 +230,7 @@ const AdminUsers = () => {
               <button
                 type="button"
                 onClick={() => changeRole(confirm.user, confirm.makeAdmin)}
-                className="flex-1 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary hover:opacity-90"
+                className="flex-1 rounded-medium bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary hover:opacity-90"
               >
                 {t('adm_save')}
               </button>

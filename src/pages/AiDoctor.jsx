@@ -192,7 +192,7 @@ const AiDoctor = () => {
               maxLength={500}
               dir="auto"
               placeholder={t('doctor_placeholder')}
-              className="mt-1 min-h-28 w-full rounded-xl border border-field-line bg-surface px-3 py-2 text-sm [unicode-bidi:plaintext]"
+              className="mt-1 min-h-28 w-full rounded-medium border border-field-line bg-surface px-3 py-2 text-sm [unicode-bidi:plaintext]"
             />
           </label>
           <p className="mt-1 text-end text-[11px] text-ink-soft">{symptoms.length}/500</p>
@@ -241,7 +241,7 @@ const AiDoctor = () => {
                 maxLength={80}
                 dir="auto"
                 placeholder={copy.duration_ph}
-                className="mt-1 w-full rounded-xl border border-field-line bg-surface px-3 py-2 text-sm [unicode-bidi:plaintext]"
+                className="mt-1 w-full rounded-medium border border-field-line bg-surface px-3 py-2 text-sm [unicode-bidi:plaintext]"
               />
             </label>
           </div>
@@ -265,7 +265,7 @@ const AiDoctor = () => {
           <button
             type="submit"
             disabled={busy}
-            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-medium bg-primary px-5 py-3 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             {busy ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : <Sparkles size={16} aria-hidden="true" />}
             {busy ? t('doctor_thinking') : t('get_diagnosis')}
@@ -278,7 +278,7 @@ const AiDoctor = () => {
           <Link
             to="/login?reason=doctor"
             state={{ from: { pathname: '/ai-doctor' } }}
-            className="mt-4 inline-flex items-center justify-center rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-on-primary hover:opacity-90"
+            className="mt-4 inline-flex items-center justify-center rounded-medium bg-primary px-5 py-3 text-sm font-semibold text-on-primary hover:opacity-90"
           >
             {t('doctor_signin_cta')}
           </Link>
@@ -391,7 +391,7 @@ const AiDoctor = () => {
                 type="button"
                 onClick={() => addProduct(product)}
                 disabled={adding || product.stock <= 0}
-                className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-medium bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary disabled:opacity-50"
               >
                 {adding ? <Loader2 size={15} className="animate-spin" aria-hidden="true" /> : <ShoppingCart size={15} aria-hidden="true" />}
                 {product.stock > 0 ? copy.product_add : copy.out_of_stock}

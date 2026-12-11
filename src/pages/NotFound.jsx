@@ -15,7 +15,7 @@ const NotFound = () => {
       <h1 className="mt-4 text-2xl font-extrabold">{t('not_found_title')}</h1>
       <p className="mt-2 text-sm text-ink-soft">{t('not_found_body')}</p>
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-        <Link to="/products" className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-on-primary">
+        <Link to="/products" className="inline-flex items-center gap-2 rounded-medium bg-primary px-5 py-3 text-sm font-semibold text-on-primary">
           <ArrowLeft size={16} className="rtl:rotate-180" aria-hidden="true" /> {t('not_found_shop')}
         </Link>
         <Link to="/" className="rounded-xl border border-line px-5 py-3 text-sm font-semibold text-ink">

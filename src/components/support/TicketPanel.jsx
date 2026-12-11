@@ -56,7 +56,7 @@ const TicketPanel = () => {
         <p className="mt-3 text-sm text-ink-soft">{t('support_login_needed')}</p>
         <Link
           to="/login"
-          className="mt-4 inline-flex rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary"
+          className="mt-4 inline-flex rounded-medium bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary"
         >
           {t('support_signin')}
         </Link>
@@ -127,7 +127,7 @@ const TicketPanel = () => {
           <button
             type="submit"
             disabled={busy}
-            className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-medium bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary disabled:opacity-60"
           >
             {busy ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : <Send size={16} aria-hidden="true" />}
             {t('support_send')}

@@ -186,7 +186,7 @@ const AdminSupport = () => {
                 <button
                   type="submit"
                   disabled={busy || !body.trim()}
-                  className="mt-2 inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-on-primary disabled:opacity-60"
+                  className="mt-2 inline-flex items-center gap-2 rounded-medium bg-primary px-4 py-2 text-sm font-semibold text-on-primary disabled:opacity-60"
                 >
                   {busy ? <Loader2 size={15} className="animate-spin" aria-hidden="true" /> : <Send size={15} aria-hidden="true" />}
                   {t('adm_support_send')}

@@ -225,7 +225,7 @@ const AdminShipping = () => {
           type="button"
           onClick={save}
           disabled={busy}
-          className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-medium bg-primary px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
         >
           {busy ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : <Save size={16} aria-hidden="true" />}
           {c.save}

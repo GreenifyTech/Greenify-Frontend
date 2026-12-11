@@ -201,7 +201,7 @@ const Sell = () => {
           </p>
           <Link
             to="/seller"
-            className="mt-4 inline-flex rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary"
+            className="mt-4 inline-flex rounded-medium bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary"
           >
             {copy.open}
           </Link>
@@ -256,7 +256,7 @@ const Sell = () => {
           <button
             type="button"
             onClick={logout}
-            className="mt-4 inline-flex rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary"
+            className="mt-4 inline-flex rounded-medium bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary"
           >
             {copy.signin_again}
           </button>
@@ -334,7 +334,7 @@ const Sell = () => {
           <button
             type="submit"
             disabled={saving}
-            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary disabled:opacity-60"
+            className="mt-5 inline-flex items-center gap-2 rounded-medium bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary disabled:opacity-60"
           >
             {saving ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : null}
             {saving ? copy.saving : copy.submit}

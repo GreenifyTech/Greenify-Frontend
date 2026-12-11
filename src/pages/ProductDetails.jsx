@@ -122,7 +122,7 @@ const ProductDetails = () => {
         <p className="mt-2 text-sm text-ink-soft">
           {error === 404 ? t('product_missing_body') : t('product_load_error_body')}
         </p>
-        <Link to="/products" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-on-primary">
+        <Link to="/products" className="mt-6 inline-flex items-center gap-2 rounded-medium bg-primary px-5 py-3 text-sm font-semibold text-on-primary">
           <ArrowLeft size={16} className="rtl:rotate-180" aria-hidden="true" /> {t('back_to_catalog')}
         </Link>
       </div>

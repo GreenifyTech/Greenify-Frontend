@@ -60,7 +60,7 @@ const SellerDashboard = () => {
         </div>
         <Link
           to="/seller/products/new"
-          className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90"
+          className="inline-flex items-center gap-2 rounded-medium bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90"
         >
           <Plus size={16} aria-hidden="true" />
           {t('seller_add_product')}

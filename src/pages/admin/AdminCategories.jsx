@@ -139,7 +139,7 @@ const AdminCategories = () => {
             <button
               type="submit"
               disabled={busy}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-3 py-2.5 text-sm font-semibold text-on-primary disabled:opacity-60"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-medium bg-primary px-3 py-2.5 text-sm font-semibold text-on-primary disabled:opacity-60"
             >
               {busy ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : null}
               {busy ? t('adm_saving') : t('adm_save')}

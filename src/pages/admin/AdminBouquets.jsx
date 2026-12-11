@@ -260,7 +260,7 @@ const AdminBouquets = () => {
                   <button
                     type="submit"
                     disabled={busy || !note.trim()}
-                    className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white transition disabled:opacity-50"
+                    className="inline-flex items-center gap-2 rounded-medium bg-primary px-4 py-2 text-sm font-semibold text-white transition disabled:opacity-50"
                   >
                     <Send size={15} />
                     {t('adm_bouquet_send')}

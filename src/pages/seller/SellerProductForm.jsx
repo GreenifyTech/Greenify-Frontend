@@ -185,7 +185,7 @@ const SellerProductForm = () => {
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90 disabled:opacity-50"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-medium bg-primary px-5 py-3 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90 disabled:opacity-50"
         >
           {saving && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
           {saving ? t('seller_saving') : t('seller_save')}
