@@ -290,7 +290,7 @@ const Checkout = () => {
     );
   }
 
-  const fieldClass = 'w-full rounded-medium border border-field-line bg-page min-h-11 px-3 py-2.5 text-base text-ink sm:text-sm focus:border-primary';
+  const fieldClass = 'w-full rounded-medium border border-field-line bg-page min-h-11 px-3 py-2 text-base text-ink sm:text-sm focus:border-primary';
 
   // Shipping comes from the tier the chosen governorate falls in, so the customer
   // sees the exact amount before confirming rather than a "from" price.

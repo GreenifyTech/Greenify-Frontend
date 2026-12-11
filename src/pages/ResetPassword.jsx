@@ -7,7 +7,7 @@ import { authApi } from '../api/authApi';
 import { useLang } from '../context/LangContext';
 
 const fieldClass =
-  'w-full rounded-medium border border-field-line bg-page min-h-11 px-3 py-2.5 text-base text-ink sm:text-sm focus:border-primary';
+  'w-full rounded-medium border border-field-line bg-page min-h-11 px-3 py-2 text-base text-ink sm:text-sm focus:border-primary';
 
 /* The page a reset email points at. The link carries the address and the code
    the shop mailed, so the customer types one thing (a new password) instead of

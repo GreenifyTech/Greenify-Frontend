@@ -7,7 +7,7 @@ import { AuthContext } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
 import { EGYPT_GOVERNORATES, governorateLabel } from '../constants/egypt';
 
-const fieldClass = 'w-full rounded-medium border border-field-line bg-page min-h-11 px-3 py-2.5 text-base text-ink sm:text-sm focus:border-primary';
+const fieldClass = 'w-full rounded-medium border border-field-line bg-page min-h-11 px-3 py-2 text-base text-ink sm:text-sm focus:border-primary';
 
 const Register = () => {
   const { lang, t } = useLang();

@@ -6,7 +6,7 @@ import { Eye, EyeOff, Leaf, Loader2 } from 'lucide-react';
 import { AuthContext } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
 
-const fieldClass = 'w-full rounded-medium border border-field-line bg-page min-h-11 px-3 py-2.5 text-base text-ink sm:text-sm focus:border-primary';
+const fieldClass = 'w-full rounded-medium border border-field-line bg-page min-h-11 px-3 py-2 text-base text-ink sm:text-sm focus:border-primary';
 
 const Login = () => {
   const { t, lang } = useLang();
