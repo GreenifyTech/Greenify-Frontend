@@ -7,12 +7,14 @@ import { adminApi } from '../../api/adminApi';
 import { useLang } from '../../context/LangContext';
 import { formatPrice } from '../../utils/formatCurrency';
 import { btn } from '../../components/ui/button';
+import { LAB } from '../../components/ui/type';
 
 /* One order, opened from the admin list.
 
    The list used to link to the customer's own order page, which answers "order
    not found" for anyone who did not place the order, so every order looked
    broken. This screen reads the admin route instead and shows whose order it is. */
+
 const AdminOrderDetail = () => {
 
   const { id } = useParams();
@@ -29,6 +31,7 @@ const AdminOrderDetail = () => {
         if (alive) setOrder(data);
       })
       .catch(() => {
+
         if (alive) setFailed(true);
         toast.error(t('order_not_found'));
 
@@ -45,6 +48,7 @@ const AdminOrderDetail = () => {
     <Link to="/admin/orders" className={`${btn('secondary', 'small')} inline-flex`}>
       <ArrowLeft size={14} className="rtl:rotate-180" aria-hidden="true" />
       {t('admin_orders')}
+
     </Link>
   );
 
@@ -61,6 +65,7 @@ const AdminOrderDetail = () => {
     return (
       <div className="space-y-4 p-6">
         {back}
+
         <p className="text-ink">{t('order_not_found')}</p>
       </div>
     );
@@ -79,7 +84,7 @@ const AdminOrderDetail = () => {
 
       <div className="grid gap-4 md:grid-cols-3">
         <section className="border border-line bg-surface p-4">
-          <h2 className="lab mb-2">{t('adm_customer')}</h2>
+          <h2 className={`${LAB} mb-2`}>{t('adm_customer')}</h2>
           <p className="text-[15px] font-semibold text-ink" dir="auto">{customer.full_name || order.contact_name || '—'}</p>
 
           {customer.email && <p className="text-[13px] text-muted" dir="ltr">{customer.email}</p>}
@@ -89,10 +94,11 @@ const AdminOrderDetail = () => {
         </section>
 
         <section className="border border-line bg-surface p-4">
-          <h2 className="lab mb-2">{t('adm_status')}</h2>
+          <h2 className={`${LAB} mb-2`}>{t('adm_status')}</h2>
           {/* The API speaks in enum values. They are read here through the same
               keys the customer's own order page uses, so an Arabic admin screen
               never shows "pending · pending" or "cash_on_delivery". The two
+
               lines say different things on purpose: the order's state, then how
               it is being paid for and whether that money has arrived. */}
           <p className="text-[15px] text-ink">{t(`status_${order.status}`) || order.status}</p>
@@ -105,10 +111,11 @@ const AdminOrderDetail = () => {
         </section>
 
         <section className="border border-line bg-surface p-4">
-          <h2 className="lab mb-2">{t('adm_ship_to')}</h2>
+          <h2 className={`${LAB} mb-2`}>{t('adm_ship_to')}</h2>
           <p className="text-[13px] text-ink" dir="auto">{order.shipping_address}</p>
           {order.shipping_governorate && <p className="text-[13px] text-muted" dir="auto">{order.shipping_governorate}</p>}
           {order.shipping_fee != null && (
+
             <p className="text-[13px] text-muted">{t('shipping_fee')}: {formatPrice(order.shipping_fee, lang)}</p>
           )}
         </section>
@@ -125,6 +132,7 @@ const AdminOrderDetail = () => {
               <th className="p-3 text-start">{t('subtotal')}</th>
             </tr>
           </thead>
+
           <tbody>
             {rows.map((line) => (
               <tr key={line.id} className="border-b border-line/60">
@@ -141,6 +149,7 @@ const AdminOrderDetail = () => {
               <td className="p-3 font-semibold text-ink" colSpan={3}>{t('total')}</td>
               <td className="p-3 font-semibold text-ink">{formatPrice(order.total_amount, lang)}</td>
             </tr>
+
           </tfoot>
         </table>
       </section>

@@ -1,5 +1,6 @@
 import { useLang } from '../../context/LangContext';
 import { legal } from '../../content/legal';
+import { LAB, display } from '../ui/type';
 
 /**
  * Renders one of the legal pages from src/content/legal.js.
@@ -13,8 +14,9 @@ const LegalPage = ({ page }) => {
 
   return (
     <article className="mx-auto max-w-[1200px] px-5 py-12 sm:px-6 lg:px-8">
-      <p className="lab">{copy.kicker}</p>
-      <h1 className="display-l mt-4 max-w-[18ch]">{copy.title}</h1>
+
+      <p className={LAB}>{copy.kicker}</p>
+      <h1 className={`${display('l')} mt-4 max-w-[18ch]`}>{copy.title}</h1>
       <p className="mt-5 max-w-[42rem] text-[17px] leading-[1.7] text-muted">{copy.intro}</p>
 
       <div className="legal mt-4">
@@ -29,6 +31,7 @@ const LegalPage = ({ page }) => {
       </div>
     </article>
   );
+
 };
 
 export default LegalPage;
