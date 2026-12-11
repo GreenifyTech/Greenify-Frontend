@@ -2,6 +2,7 @@ import Logo, { Emblem } from '../common/Logo';
 import { ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLang } from '../../context/LangContext';
+import { btn } from '../ui/button';
 
 const TAGLINE = {
   en: 'An Egyptian agricultural market: plants, seeds, soil, fertilizer, pots and tools from independent sellers, delivered to your door. Pay cash when it arrives.',
@@ -29,6 +30,7 @@ const Footer = () => {
   return (
     <footer className="mt-auto border-t-2 border-ink bg-page">
       <div className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6">
+
         <div className="grid grid-cols-2 gap-x-6 gap-y-5 lg:grid-cols-4">
           <div className="col-span-2 text-start lg:col-span-1">
             <Link to="/" aria-label="Greenify">
@@ -37,7 +39,7 @@ const Footer = () => {
             <p className="mt-2 max-w-[34ch] text-[14px] leading-[1.5] text-muted">{TAGLINE[lang] || TAGLINE.en}</p>
             <Link
               to="/about"
-              className="btn2 mt-3 !min-h-[44px] !gap-1.5 !px-3 !text-[13px]"
+              className={`${btn('secondary', 'small')} mt-3 inline-flex`}
             >
               {lang === 'ar' ? 'عن المشروع' : 'About the project'}
               <ArrowLeft size={14} className="rtl:rotate-0 ltr:rotate-180" aria-hidden="true" />
@@ -61,6 +63,7 @@ const Footer = () => {
           ])}
 
           <div className="col-span-2 text-start lg:col-span-1">
+
             <h4 className="lab mb-2">{t('academic_context')}</h4>
             <div className="border border-line bg-surface p-3">
               <div className="flex items-start gap-3">
@@ -93,6 +96,7 @@ const Footer = () => {
               sentence gets pushed to the wrong end by bidi. */}
           <p dir="auto">{t('copyright_line', { year: new Date().getFullYear() })}</p>
           <div className="flex gap-6">
+
             <Link to="/terms" className="transition-colors hover:text-accent">{t('terms')}</Link>
             <Link to="/privacy" className="transition-colors hover:text-accent">{t('privacy')}</Link>
             <Link to="/security" className="transition-colors hover:text-accent">{t('security')}</Link>

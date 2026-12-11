@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useLang } from '../context/LangContext';
+import { btn } from '../components/ui/button';
 
 const KICKER = { en: 'What to reach for', ar: 'بماذا تبدأ' };
 const KICKER_PANEL = { en: 'Before you spray', ar: 'قبل أن ترش' };
@@ -29,6 +30,7 @@ const PlantMedicines = () => {
               <p className="num">{String(index + 1).padStart(2, '0')}</p>
               <h2>{category.title}</h2>
               <p className="flex-1 text-[17px] leading-[1.6] text-muted">{category.desc}</p>
+
               <ul className="list-none">
                 {category.items.split(' · ').map((item, itemIndex) => (
                   <li
@@ -52,7 +54,7 @@ const PlantMedicines = () => {
               {t('when_to_use_medicine_desc')}
             </p>
             <div className="mt-auto pt-4">
-              <Link to="/ai-doctor" className="btn">{t('consult_ai_doctor')}</Link>
+              <Link to="/ai-doctor" className={`${btn('primary')} inline-flex`}>{t('consult_ai_doctor')}</Link>
             </div>
           </section>
 
@@ -61,7 +63,8 @@ const PlantMedicines = () => {
             <h2>{t('professional_consultation')}</h2>
             <p className="max-w-[46ch] text-[17px] leading-[1.6] text-muted">{t('professional_consultation_desc')}</p>
             <div className="mt-auto pt-4">
-              <Link to="/support" className="btn2">{t('contact_support')}</Link>
+
+              <Link to="/support" className={`${btn('secondary')} inline-flex`}>{t('contact_support')}</Link>
             </div>
           </section>
         </div>
