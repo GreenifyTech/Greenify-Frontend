@@ -14,6 +14,7 @@ import SafeImage, { staticProductUrl } from '../components/common/SafeImage';
 import ReviewsSection from '../components/products/ReviewsSection';
 import { photoCredit } from '../content/photo-credits';
 import { btn } from '../components/ui/button';
+import { LAB, display } from '../components/ui/type';
 
 const Stars = ({ value }) => (
   <span className="flex items-center gap-0.5" aria-hidden="true">
@@ -61,6 +62,7 @@ const ProductDetails = () => {
   // One view per product, on the page that shows it.
   useEffect(() => {
     if (product?.id) track('product_view', { productId: product.id, categoryId: product.category_id });
+
   }, [product?.id, product?.category_id]);
 
   useEffect(() => {
@@ -93,6 +95,7 @@ const ProductDetails = () => {
     } finally {
       setAdding(false);
     }
+
   };
 
   if (loading) {
@@ -125,6 +128,7 @@ const ProductDetails = () => {
         </p>
         <Link to="/products" className="mt-6 inline-flex items-center gap-2 rounded-medium bg-primary px-5 py-3 text-sm font-semibold text-on-primary">
           <ArrowLeft size={16} className="rtl:rotate-180" aria-hidden="true" /> {t('back_to_catalog')}
+
         </Link>
 
       </div>
@@ -157,6 +161,7 @@ const ProductDetails = () => {
             {product.image_url ? (
               <SafeImage src={product.image_url} fallbackSrc={staticProductUrl(product.id)} alt={title} className="aspect-[4/3] w-full object-cover" />
             ) : (
+
               <div className="flex aspect-[4/3] w-full items-center justify-center p-6">
                 <ProductIllustration slug={product.slug} className="h-full w-full text-ink/80" />
 
@@ -190,8 +195,8 @@ const ProductDetails = () => {
         </div>
 
         <div>
-          {categoryName && <p className="lab">{categoryName}</p>}
-          <h1 className="display-m mt-4">{title}</h1>
+          {categoryName && <p className={LAB}>{categoryName}</p>}
+          <h1 className={`${display('m')} mt-4`}>{title}</h1>
 
           <div className="mt-4 flex flex-wrap items-center gap-3 text-[15px] text-muted">
             {ratingCount > 0 ? (
@@ -221,6 +226,7 @@ const ProductDetails = () => {
           </div>
 
           <p className="mt-3 text-[15px]">
+
             {soldOut ? (
               <span className="font-semibold text-danger">{t('out_of_stock')}</span>
             ) : product.stock <= 5 ? (
@@ -244,7 +250,7 @@ const ProductDetails = () => {
               ].filter(([, en, ar]) => (lang === 'ar' ? ar : en));
               return (
                 <section className="mt-8 rounded-[6px] border border-line bg-surface p-6">
-                  <p className="lab">{t('care_title')}</p>
+                  <p className={LAB}>{t('care_title')}</p>
                   <div className="mt-4 divide-y divide-line">
                     {rows.map(([labelKey, en, ar], index) => (
                       <div
@@ -253,6 +259,7 @@ const ProductDetails = () => {
                       >
                         <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">
                           {t(labelKey)}
+
                         </p>
                         <p className="mt-1 text-[16px] leading-[1.6] text-ink">
                           <bdi>{lang === 'ar' ? ar : en}</bdi>
@@ -285,6 +292,7 @@ const ProductDetails = () => {
                   disabled={quantity >= maxQuantity || soldOut}
                   className="flex h-11 w-11 items-center justify-center text-ink disabled:opacity-40"
                   aria-label={`${t('increase')} ${t('quantity')}`}
+
                 >
                   <Plus size={16} aria-hidden="true" />
                 </button>
@@ -306,7 +314,7 @@ const ProductDetails = () => {
           </div>
 
           <div className="mt-8 border-t border-line pt-6">
-            <h2 className="display-s">{t('description_title')}</h2>
+            <h2 className={display('s')}>{t('description_title')}</h2>
             <p className="mt-3 text-[16px] leading-[1.65] text-muted">
               {description || t('no_description')}
             </p>
@@ -317,6 +325,7 @@ const ProductDetails = () => {
       {/* Reviews come after the product, never in front of its name and price. */}
       <div className="mt-12 border-t border-line pt-8">
         <ReviewsSection
+
           productId={product.id}
           onReviewed={() =>
             productApi

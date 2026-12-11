@@ -8,6 +8,7 @@ import { productApi } from '../api/productApi';
 import { useLang } from '../context/LangContext';
 import SafeImage, { staticProductUrl } from '../components/common/SafeImage';
 import { btn } from '../components/ui/button';
+import { LAB, display } from '../components/ui/type';
 
 /* Every claim on this page is something the shop does today, and every number
    comes from the live catalogue through /api/stats at the moment the page
@@ -29,6 +30,7 @@ const COPY = {
       { icon: Sprout, title: 'Seeds and soil', body: 'Vegetable, herb and flower seed, plus potting mix, coco peat and perlite for starting them.' },
       { icon: Wrench, title: 'Pots and tools', body: 'Terracotta and clay pots, hand tools, pruners and watering cans for the work after planting.' },
       { icon: PackageCheck, title: 'Care and medicine', body: 'Feed, rooting powder, neem oil and insecticidal soap, each shown with the label it ships with.' },
+
     ],
 
     differsKicker: 'What sets it apart',
@@ -61,6 +63,7 @@ const COPY = {
     academic: 'Project Greenify | BIDT #15 | Helwan National University 2026',
   },
   ar: {
+
     kicker: 'عن المشروع',
     title: 'سوق زراعي مبني لمصر',
 
@@ -93,6 +96,7 @@ const COPY = {
     nSellers: 'مشتل يبيع',
     nCategories: 'تصنيف',
     howKicker: 'كيف يعمل الطلب',
+
     howTitle: 'من الرف إلى بابك',
     steps: [
       { icon: Store, title: 'اختر من الكتالوج', body: 'رشّح بالتصنيف أو السعر أو المتاح، واقرأ ملاحظة العناية قبل الشراء.' },
@@ -125,6 +129,7 @@ const About = () => {
         if (!active) return;
         setStats(s || null);
         const withPhoto = (list.items || []).find((p) => p.image_url);
+
         setHero(withPhoto || null);
       } catch {
         /* No numbers, no strip. The page still says what the shop is. */
@@ -147,8 +152,8 @@ const About = () => {
     <article className="mx-auto max-w-[1200px] px-[clamp(16px,4vw,32px)] py-[clamp(24px,4vw,48px)]">
       <header className="grid items-end gap-8 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="text-start">
-          <p className="lab">{c.kicker}</p>
-          <h1 className="display-l mt-4 max-w-[20ch]">{c.title}</h1>
+          <p className={LAB}>{c.kicker}</p>
+          <h1 className={`${display('l')} mt-4 max-w-[20ch]`}>{c.title}</h1>
           <p className="mt-5 max-w-[46rem] text-[17px] leading-[1.75] text-muted">{c.intro}</p>
         </div>
         {hero && (
@@ -157,6 +162,7 @@ const About = () => {
               src={hero.image_url}
               fallbackSrc={staticProductUrl(hero.id)}
               alt={hero.name || c.heroAlt}
+
               className="aspect-[4/3] w-full object-cover"
             />
             <div className="border-t border-line bg-surface px-3 py-2 text-start">
@@ -171,8 +177,8 @@ const About = () => {
       </header>
 
       <section className="mt-14">
-        <p className="lab">{c.whatKicker}</p>
-        <h2 className="display-m mt-3 max-w-[24ch]">{c.whatTitle}</h2>
+        <p className={LAB}>{c.whatKicker}</p>
+        <h2 className={`${display('m')} mt-3 max-w-[24ch]`}>{c.whatTitle}</h2>
         <p className="mt-4 max-w-[44rem] text-[16px] leading-[1.7] text-muted">{c.whatIntro}</p>
         <div className="mt-7 grid gap-px overflow-hidden rounded-[6px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {c.shelves.map(({ icon: Icon, title, body }) => (
@@ -186,9 +192,10 @@ const About = () => {
       </section>
 
       <section className="mt-14">
-        <p className="lab">{c.differsKicker}</p>
-        <h2 className="display-m mt-3 max-w-[24ch]">{c.differsTitle}</h2>
+        <p className={LAB}>{c.differsKicker}</p>
+        <h2 className={`${display('m')} mt-3 max-w-[24ch]`}>{c.differsTitle}</h2>
         <div className="mt-7 grid gap-5 lg:grid-cols-2">
+
           <div className="rounded-[6px] border border-line bg-surface p-6 text-start">
             <Stethoscope size={24} strokeWidth={1.6} className="text-accent" aria-hidden="true" />
             <h3 className="mt-3 text-[20px] font-semibold text-ink">{c.doctorTitle}</h3>
@@ -213,14 +220,15 @@ const About = () => {
 
       {numbers.length > 0 && (
         <section className="mt-14">
-          <p className="lab">{c.numbersKicker}</p>
-          <h2 className="display-m mt-3">{c.numbersTitle}</h2>
+          <p className={LAB}>{c.numbersKicker}</p>
+          <h2 className={`${display('m')} mt-3`}>{c.numbersTitle}</h2>
           <div className="mt-6 grid grid-cols-3 gap-px overflow-hidden rounded-[6px] border border-line bg-line">
             {numbers.map((n) => (
               <div key={n.label} className="bg-surface px-4 py-6 text-center">
                 <p className="font-display text-[34px] leading-none text-ink tabular-nums">{n.value}</p>
                 <p className="mt-2 text-[13px] text-muted">{n.label}</p>
               </div>
+
             ))}
           </div>
           <p className="mt-2 text-[12px] text-muted">{c.numbersNote}</p>
@@ -229,8 +237,8 @@ const About = () => {
 
       <section className="mt-14">
 
-        <p className="lab">{c.howKicker}</p>
-        <h2 className="display-m mt-3">{c.howTitle}</h2>
+        <p className={LAB}>{c.howKicker}</p>
+        <h2 className={`${display('m')} mt-3`}>{c.howTitle}</h2>
         <ol className="mt-7 grid gap-5 sm:grid-cols-3">
           {c.steps.map(({ icon: Icon, title, body }, i) => (
             <li key={title} className="rounded-[6px] border border-line bg-surface p-5 text-start">
@@ -246,13 +254,14 @@ const About = () => {
       </section>
 
       <section className="mt-14 rounded-[6px] border border-ink bg-surface px-6 py-8 text-start">
-        <h2 className="display-m max-w-[22ch]">{c.ctaTitle}</h2>
+        <h2 className={`${display('m')} max-w-[22ch]`}>{c.ctaTitle}</h2>
         <p className="mt-3 max-w-[42rem] text-[16px] leading-[1.7] text-muted">{c.ctaBody}</p>
         <div className="mt-5 flex flex-wrap gap-3">
           <Link to="/products" className={`${btn('primary')} inline-flex items-center gap-2`}>
             {c.ctaShop}
             <ArrowRight size={16} className="rtl:rotate-180" aria-hidden="true" />
           </Link>
+
           <Link to="/ai-doctor" className={`${btn('secondary')} inline-flex items-center gap-2`}>{c.ctaDoctor}</Link>
         </div>
       </section>
