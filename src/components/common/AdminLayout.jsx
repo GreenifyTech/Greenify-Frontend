@@ -27,7 +27,7 @@ const AdminLayout = () => {
   ];
 
   const navLink = ({ isActive }) =>
-    `flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
+    `flex min-h-11 items-center gap-3 rounded-medium px-3 py-2 text-sm font-medium transition-colors ${
       isActive ? 'bg-primary-soft text-primary' : 'text-ink-soft hover:bg-surface-2 hover:text-ink'
     }`;
 
@@ -63,7 +63,7 @@ const AdminLayout = () => {
             {navList()}
           </div>
           <div className="mt-6 space-y-1 border-t border-line pt-4">
-            <Link to="/" className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-ink-soft hover:bg-surface-2">
+            <Link to="/" className="flex min-h-11 items-center gap-3 rounded-medium px-3 py-2 text-sm text-ink-soft hover:bg-surface-2">
               <ArrowLeft size={18} className="rtl:rotate-180" aria-hidden="true" />
               {t('admin_back_to_shop')}
             </Link>
@@ -73,7 +73,7 @@ const AdminLayout = () => {
                 logout();
                 navigate('/');
               }}
-              className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm text-ink-soft hover:bg-surface-2"
+              className="flex min-h-11 w-full items-center gap-3 rounded-medium px-3 py-2 text-sm text-ink-soft hover:bg-surface-2"
             >
               <LogOut size={18} aria-hidden="true" />
               {t('admin_logout')}

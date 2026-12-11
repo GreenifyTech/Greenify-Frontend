@@ -150,7 +150,7 @@ const SupportTicket = () => {
                 type="button"
                 onClick={closeTicket}
                 disabled={busy}
-                className="rounded-xl border border-line px-4 py-2.5 text-sm font-semibold text-ink-soft hover:bg-surface-2"
+                className="min-h-11 rounded-medium border border-line px-4 py-2.5 text-sm font-semibold text-ink-soft hover:bg-surface-2"
               >
                 {t('support_close')}
               </button>

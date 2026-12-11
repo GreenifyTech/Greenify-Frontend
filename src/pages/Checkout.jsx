@@ -378,7 +378,7 @@ const Checkout = () => {
               ].map((option) => (
                 <label
                   key={option.id}
-                  className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 text-sm ${
+                  className={`flex min-h-11 cursor-pointer items-start gap-3 rounded-medium border p-3 text-sm ${
                     payMethod === option.id ? 'border-primary bg-primary-soft/40' : 'border-line'
                   }`}
                 >

@@ -95,7 +95,7 @@ const AdminBouquets = () => {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={t('adm_bouquet_search')}
-              className="w-full rounded-xl border border-line bg-surface-2 px-3 py-2 text-base sm:text-sm text-ink placeholder:text-ink-soft focus:border-primary focus:outline-none"
+              className="min-h-11 w-full rounded-medium border border-line bg-surface-2 px-3 py-2 text-base sm:text-sm text-ink placeholder:text-ink-soft focus:border-primary focus:outline-none"
             />
             <div className="flex flex-wrap gap-1.5">
               <button
@@ -135,7 +135,7 @@ const AdminBouquets = () => {
                   key={row.id}
                   type="button"
                   onClick={() => open(row.id)}
-                  className={`w-full rounded-xl border p-3 text-start transition ${
+                  className={`w-full rounded-medium border p-3 text-start transition ${
                     selected?.id === row.id ? 'border-primary bg-primary/5' : 'border-line bg-surface-2 hover:border-primary/40'
                   }`}
                 >
@@ -254,7 +254,7 @@ const AdminBouquets = () => {
                   onChange={(event) => setNote(event.target.value)}
                   rows={4}
                   placeholder={t('adm_bouquet_note_ph')}
-                  className="mt-1 w-full rounded-xl border border-line bg-surface-2 px-3 py-2 text-base sm:text-sm text-ink placeholder:text-ink-soft focus:border-primary focus:outline-none"
+                  className="mt-1 min-h-11 w-full rounded-medium border border-line bg-surface-2 px-3 py-2 text-base sm:text-sm text-ink placeholder:text-ink-soft focus:border-primary focus:outline-none"
                 />
                 <div className="mt-2 flex justify-end">
                   <button

@@ -130,7 +130,7 @@ const AdminCategories = () => {
                   setEditing(null);
                   setForm({ name: '', description: '' });
                 }}
-                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-line px-3 py-2.5 text-sm font-semibold text-ink-soft hover:bg-surface-2"
+                className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-medium border border-line px-3 py-2.5 text-sm font-semibold text-ink-soft hover:bg-surface-2"
               >
                 <X size={15} aria-hidden="true" />
                 {t('adm_cancel')}

@@ -448,7 +448,7 @@ const Profile = () => {
                         <button
                           type="button"
                           onClick={() => setIsEditing(false)}
-                          className="px-5 py-3 rounded-xl text-sm font-semibold text-ink-soft hover:bg-surface-2 transition-colors"
+                          className="min-h-11 rounded-medium px-5 py-3 text-sm font-semibold text-ink-soft hover:bg-surface-2 transition-colors"
                         >
                           {t('prf_cancel')}
                         </button>

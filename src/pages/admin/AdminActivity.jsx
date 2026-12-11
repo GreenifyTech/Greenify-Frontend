@@ -123,7 +123,7 @@ const AdminActivity = () => {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t('act_search')}
-            className="w-full rounded-xl border border-line bg-surface-2 px-3 py-2 text-base sm:text-sm text-ink placeholder:text-ink-soft focus:border-primary focus:outline-none"
+            className="min-h-11 w-full rounded-medium border border-line bg-surface-2 px-3 py-2 text-base sm:text-sm text-ink placeholder:text-ink-soft focus:border-primary focus:outline-none"
           />
 
           <div className="flex flex-wrap items-center gap-1.5">
@@ -134,7 +134,7 @@ const AdminActivity = () => {
               max={to || undefined}
               onChange={(event) => setFrom(event.target.value)}
               aria-label={t('act_from')}
-              className="rounded-xl border border-line bg-surface-2 px-2.5 py-1.5 text-xs text-ink focus:border-primary focus:outline-none"
+              className="min-h-11 rounded-medium border border-line bg-surface-2 px-2.5 py-1.5 text-xs text-ink focus:border-primary focus:outline-none"
             />
             <span className="text-xs text-ink-soft">{t('act_to')}</span>
             <input
@@ -143,7 +143,7 @@ const AdminActivity = () => {
               min={from || undefined}
               onChange={(event) => setTo(event.target.value)}
               aria-label={t('act_to')}
-              className="rounded-xl border border-line bg-surface-2 px-2.5 py-1.5 text-xs text-ink focus:border-primary focus:outline-none"
+              className="min-h-11 rounded-medium border border-line bg-surface-2 px-2.5 py-1.5 text-xs text-ink focus:border-primary focus:outline-none"
             />
             {(from || to) && (
               <button

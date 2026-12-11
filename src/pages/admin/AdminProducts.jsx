@@ -524,7 +524,7 @@ const AdminProducts = () => {
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="flex-1 rounded-xl border border-line px-4 py-2.5 text-sm font-semibold text-ink-soft hover:bg-surface-2"
+                className="min-h-11 flex-1 rounded-medium border border-line px-4 py-2.5 text-sm font-semibold text-ink-soft hover:bg-surface-2"
               >
                 {t('adm_cancel')}
               </button>
