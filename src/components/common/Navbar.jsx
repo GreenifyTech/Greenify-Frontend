@@ -10,6 +10,7 @@ import { CartContext } from '../../context/CartContext';
 import { useLang } from '../../context/LangContext';
 import { useTheme } from '../../context/ThemeContext';
 import { FIELD, FIELD_TEXT } from '../ui/field';
+import { btn } from '../ui/button';
 
 
 const ICON = 18;
@@ -17,7 +18,7 @@ const ICON = 18;
 /* One chip for every item in the utility row: a line icon that carries the
    meaning, and the word beside it. Same stroke weight as the rest of the set. */
 const Chip = ({ as: Tag = 'button', icon: Icon, label, children, className = '', labelClass = 'hidden sm:inline', ...rest }) => (
-  <Tag className={`btn2 !min-h-[44px] !min-w-[44px] !gap-1.5 !px-3 !text-[14px] ${className}`} aria-label={label} {...rest}>
+  <Tag className={`${btn('secondary', 'chip')} ${className || 'inline-flex'}`} aria-label={label} {...rest}>
     <Icon size={ICON} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
     <span className={labelClass} dir="auto">{label}</span>
     {children}
