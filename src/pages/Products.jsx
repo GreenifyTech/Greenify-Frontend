@@ -8,6 +8,7 @@ import { CartContext } from '../context/CartContext';
 import { AuthContext } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
 import ProductCard from '../components/products/ProductCard';
+import { FIELD } from '../components/ui/field';
 
 const SORT_OPTIONS = [
   { value: 'newest', labelKey: 'sort_newest' },
@@ -67,7 +68,7 @@ const FilterPanel = ({ facets, category, stock, onCategory, onStock, onPrice, on
             onChange={(event) => setMinDraft(event.target.value)}
             placeholder={t('min')}
             aria-label={t('min')}
-            className="field h-10 w-full text-sm"
+            className={`${FIELD} h-10 w-full text-sm`}
           />
           <span className="text-ink-soft">-</span>
           <input
@@ -78,7 +79,7 @@ const FilterPanel = ({ facets, category, stock, onCategory, onStock, onPrice, on
             onChange={(event) => setMaxDraft(event.target.value)}
             placeholder={t('max')}
             aria-label={t('max')}
-            className="field h-10 w-full text-sm"
+            className={`${FIELD} h-10 w-full text-sm`}
           />
         </div>
       </form>
@@ -271,7 +272,7 @@ const Products = () => {
             type="search"
             defaultValue={q}
             placeholder={t('search_placeholder')}
-            className="field h-11 w-full ps-10 text-[15px]"
+            className={`${FIELD} h-11 w-full ps-10 text-[15px]`}
           />
         </form>
 

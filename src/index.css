@@ -314,19 +314,6 @@
   .greenfield .btn2:hover, .panel-green .btn2:hover { background: var(--on-deep); color: var(--deep); border-color: var(--on-deep); }
   .greenfield :focus-visible, .panel-green :focus-visible { outline-color: var(--on-deep); }
 
-  .field {
-    min-height: 44px;
-    width: 100%;
-    background: var(--surface);
-    border: 1px solid var(--field);
-    border-radius: var(--r2);
-    padding: 0 var(--s3);
-    color: var(--ink);
-    font: 400 17px/1.4 var(--f-body);
-  }
-  .field:focus { border-color: var(--brand); }
-  .field[aria-invalid="true"] { border-color: var(--error); }
-
   /* Long-form pages: legal, privacy, security. One class so the three pages
      cannot drift from each other or from the type scale. */
   .legal { max-width: 42rem; }

@@ -11,6 +11,7 @@ import { AuthContext } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
 import ProductCard from '../components/products/ProductCard';
 import Hero from '../components/home/Hero';
+import { FIELD } from '../components/ui/field';
 
 const Home = () => {
   const { t, lang } = useLang();
@@ -98,7 +99,7 @@ const Home = () => {
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder={t('search_placeholder')}
-                  className="field ps-10 pe-3 text-base placeholder:text-ink-soft/70 sm:text-[15px]"
+                  className={`${FIELD} ps-10 pe-3 text-base placeholder:text-ink-soft/70 sm:text-[15px]`}
                 />
               </div>
               <button

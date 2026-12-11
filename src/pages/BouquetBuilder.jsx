@@ -10,6 +10,7 @@ import { bouquetApi } from '../api/bouquetApi';
 import { AuthContext } from '../context/AuthContext';
 import { formatPrice } from '../utils/formatCurrency';
 import { useLang } from '../context/LangContext';
+import { FIELD, FIELD_TEXT } from '../components/ui/field';
 
 const FLOWER_TYPES = [
   { id: 'rose', name: 'Rose', label: { en: 'Rose', ar: 'ورد' }, price: 5, icon: '🌹' },
@@ -426,7 +427,7 @@ const BouquetBuilder = () => {
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder={c.notesPlaceholder}
-                className="field resize-none" style={{ height: 128, paddingBlock: 12, lineHeight: 1.5 }}
+                className={`${FIELD} ${FIELD_TEXT} resize-none`} style={{ height: 128, paddingBlock: 12, lineHeight: 1.5 }}
               />
             </section>
 

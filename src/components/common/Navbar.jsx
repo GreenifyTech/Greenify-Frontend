@@ -9,6 +9,7 @@ import { AuthContext } from '../../context/AuthContext';
 import { CartContext } from '../../context/CartContext';
 import { useLang } from '../../context/LangContext';
 import { useTheme } from '../../context/ThemeContext';
+import { FIELD, FIELD_TEXT } from '../ui/field';
 
 
 const ICON = 18;
@@ -41,7 +42,7 @@ const CTL =
 
 const IconButton = ({ as: Tag = 'button', icon: Icon, label, className = '', children, ...rest }) => (
   <Tag
-    className={`${CTL} relative inline-flex ${className}`}
+    className={`${CTL} relative ${className}`}
     aria-label={label}
     title={label}
     {...rest}
@@ -134,7 +135,7 @@ const Navbar = () => {
         value={query}
         onChange={(event) => setQuery(event.target.value)}
         placeholder={t('search_placeholder')}
-        className="field"
+        className={`${FIELD} ${FIELD_TEXT}`}
       />
     </form>
   );
@@ -190,6 +191,7 @@ const Navbar = () => {
               to="/cart"
               icon={ShoppingBag}
               label={itemCount > 0 ? `${t('cart')} (${itemCount})` : t('cart')}
+              className="inline-flex"
             >
               {itemCount > 0 && (
                 <span
@@ -209,8 +211,8 @@ const Navbar = () => {
             )}
             {user ? (
               <>
-                <IconButton type="button" onClick={logout} icon={LogOut} label={t('logout')} />
-                <IconButton as={Link} to="/profile" icon={User} label={t('profile')} />
+                <IconButton type="button" onClick={logout} icon={LogOut} label={t('logout')} className="inline-flex" />
+                <IconButton as={Link} to="/profile" icon={User} label={t('profile')} className="inline-flex" />
               </>
             ) : (
               <Chip as={Link} to="/login" icon={LogIn} label={t('login')} />
@@ -221,7 +223,7 @@ const Navbar = () => {
               icon={Menu}
               label={t('menu')}
               aria-expanded={isMobileMenuOpen}
-              className="xl:hidden"
+              className="inline-flex xl:hidden"
             />
           </div>
         </div>
