@@ -117,7 +117,7 @@ const AdminKnowledge = () => {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t('kb_search')}
-            className="mt-3 w-full rounded-xl border border-line bg-surface-2 px-3 py-2 text-sm text-ink placeholder:text-ink-soft focus:border-primary focus:outline-none"
+            className="mt-3 w-full rounded-xl border border-line bg-surface-2 px-3 py-2 text-base sm:text-sm text-ink placeholder:text-ink-soft focus:border-primary focus:outline-none"
           />
           <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-soft">
             {tCount('kb_entries', entries.length)}
@@ -197,7 +197,7 @@ const AdminKnowledge = () => {
                               dir={code === 'ar' ? 'rtl' : 'ltr'}
                               value={form[name] ?? ''}
                               onChange={(event) => setForm({ ...form, [name]: event.target.value })}
-                              className="mt-0.5 w-full rounded-xl border border-line bg-surface-2 px-3 py-2 text-sm text-ink focus:border-primary focus:outline-none"
+                              className="mt-0.5 w-full rounded-xl border border-line bg-surface-2 px-3 py-2 text-base sm:text-sm text-ink focus:border-primary focus:outline-none"
                             />
                           </div>
                         );
@@ -227,7 +227,7 @@ const AdminKnowledge = () => {
                       value={form.ref_document ?? ''}
                       onChange={(event) => setForm({ ...form, ref_document: event.target.value })}
                       dir="auto"
-                      className="mt-0.5 w-full rounded-medium border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-primary focus:outline-none"
+                      className="mt-0.5 w-full rounded-medium border border-line bg-surface px-3 py-2 text-base sm:text-sm text-ink focus:border-primary focus:outline-none"
                     />
                   </div>
                   <div>
@@ -239,7 +239,7 @@ const AdminKnowledge = () => {
                       value={form.ref_page ?? ''}
                       onChange={(event) => setForm({ ...form, ref_page: event.target.value })}
                       dir="auto"
-                      className="mt-0.5 w-full rounded-medium border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-primary focus:outline-none"
+                      className="mt-0.5 w-full rounded-medium border border-line bg-surface px-3 py-2 text-base sm:text-sm text-ink focus:border-primary focus:outline-none"
                     />
                   </div>
                 </div>
@@ -252,7 +252,7 @@ const AdminKnowledge = () => {
                   dir="auto"
                   value={form.ref_text ?? ''}
                   onChange={(event) => setForm({ ...form, ref_text: event.target.value })}
-                  className="mt-0.5 w-full rounded-medium border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-primary focus:outline-none"
+                  className="mt-0.5 w-full rounded-medium border border-line bg-surface px-3 py-2 text-base sm:text-sm text-ink focus:border-primary focus:outline-none"
                 />
               </div>
 

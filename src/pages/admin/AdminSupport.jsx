@@ -81,12 +81,12 @@ const AdminSupport = () => {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={t('adm_support_search')}
-              className="w-full rounded-medium border border-line bg-page px-3 py-2 text-sm text-ink outline-none focus:border-primary"
+              className="w-full rounded-medium border border-line bg-page px-3 py-2 text-base sm:text-sm text-ink outline-none focus:border-primary"
             />
             <select
               value={status}
               onChange={(event) => setStatus(event.target.value)}
-              className="w-full rounded-medium border border-line bg-page px-3 py-2 text-sm text-ink outline-none focus:border-primary"
+              className="w-full rounded-medium border border-line bg-page px-3 py-2 text-base sm:text-sm text-ink outline-none focus:border-primary"
             >
               <option value="">{t('adm_support_all')}</option>
               {STATUSES.map((key) => (
@@ -181,7 +181,7 @@ const AdminSupport = () => {
                   value={body}
                   onChange={(event) => setBody(event.target.value)}
                   placeholder={t('adm_support_reply_ph')}
-                  className="w-full rounded-medium border border-line bg-page px-3 py-2 text-sm text-ink outline-none focus:border-primary"
+                  className="w-full rounded-medium border border-line bg-page px-3 py-2 text-base sm:text-sm text-ink outline-none focus:border-primary"
                 />
                 <button
                   type="submit"

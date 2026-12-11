@@ -84,7 +84,7 @@ const ReviewsSection = ({ productId, onReviewed }) => {
     }
   };
 
-  const field = 'mt-1 w-full rounded-[4px] border border-line bg-surface-2 px-3 py-2 text-sm text-ink';
+  const field = 'mt-1 w-full rounded-[4px] border border-line bg-surface-2 px-3 py-2 text-base sm:text-sm text-ink';
   const dateFormat = (value) =>
     new Date(value).toLocaleDateString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', {
       day: 'numeric',

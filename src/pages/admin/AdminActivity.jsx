@@ -123,7 +123,7 @@ const AdminActivity = () => {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t('act_search')}
-            className="w-full rounded-xl border border-line bg-surface-2 px-3 py-2 text-sm text-ink placeholder:text-ink-soft focus:border-primary focus:outline-none"
+            className="w-full rounded-xl border border-line bg-surface-2 px-3 py-2 text-base sm:text-sm text-ink placeholder:text-ink-soft focus:border-primary focus:outline-none"
           />
 
           <div className="flex flex-wrap items-center gap-1.5">

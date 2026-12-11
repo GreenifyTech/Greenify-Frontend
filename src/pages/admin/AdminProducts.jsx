@@ -20,7 +20,7 @@ const emptyForm = {
 };
 
 const field =
-  'w-full rounded-medium border border-line bg-surface px-3 py-2 text-sm text-ink outline-none transition-colors focus:border-primary';
+  'w-full rounded-medium border border-line bg-surface px-3 py-2 text-base sm:text-sm text-ink outline-none transition-colors focus:border-primary';
 const label = 'mb-1 block text-xs font-semibold text-ink-soft';
 
 const AdminProducts = () => {

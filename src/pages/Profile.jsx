@@ -188,9 +188,9 @@ const Profile = () => {
               )}
             </div>
             {isEditing && (
-              <label className="absolute bottom-1 right-1 p-2 bg-emerald-600 text-white rounded-medium cursor-pointer hover:bg-primary transition-all shadow-lg hover:scale-110 active:scale-95">
+              <label className="absolute bottom-1 end-1 p-2 bg-emerald-600 text-white rounded-medium cursor-pointer transition-all shadow-lg hover:bg-primary hover:scale-110 focus-within:outline-2 focus-within:outline-offset-2 active:scale-95">
                 <Camera size={18} />
-                <input type="file" className="hidden" onChange={handleImageUpload} accept="image/*" />
+                <input type="file" className="sr-only" onChange={handleImageUpload} accept="image/*" />
               </label>
             )}
           </div>

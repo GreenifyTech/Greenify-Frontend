@@ -110,7 +110,7 @@ const Cart = () => {
                 <p className="text-sm text-ink-soft">{formatPrice(item.discount_price ?? item.price, lang)}</p>
 
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-3">
-                  <div className="flex items-center rounded-[4px] border border-line">
+                  <div className="flex items-center rounded-medium border border-line">
                     <button
                       type="button"
                       onClick={() => changeQuantity(item, item.quantity - 1)}
@@ -120,7 +120,7 @@ const Cart = () => {
                     >
                       <Minus size={16} aria-hidden="true" />
                     </button>
-                    <span className="w-9 text-center text-[15px] font-semibold" aria-live="polite">{item.quantity}</span>
+                    <span className="w-9 text-center text-[15px] font-semibold tabular-nums" role="status" aria-label={`${t('quantity')}: ${item.quantity}`}>{item.quantity}</span>
                     <button
                       type="button"
                       onClick={() => changeQuantity(item, item.quantity + 1)}

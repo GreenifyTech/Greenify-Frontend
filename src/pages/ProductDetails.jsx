@@ -263,7 +263,7 @@ const ProductDetails = () => {
           <div className="mt-8 rounded-[6px] border border-line bg-surface p-6">
             <div className="flex items-center justify-between gap-4">
               <span className="text-[15px] font-semibold text-ink">{t('quantity')}</span>
-              <div className="flex items-center rounded-[4px] border border-line">
+              <div className="flex items-center rounded-medium border border-line">
                 <button
                   type="button"
                   onClick={() => setQuantity((value) => Math.max(1, value - 1))}
@@ -273,7 +273,7 @@ const ProductDetails = () => {
                 >
                   <Minus size={16} aria-hidden="true" />
                 </button>
-                <span className="w-10 text-center text-[15px] font-semibold" aria-live="polite">{quantity}</span>
+                <span className="w-9 text-center text-[15px] font-semibold tabular-nums" role="status" aria-label={`${t('quantity')}: ${quantity}`}>{quantity}</span>
                 <button
                   type="button"
                   onClick={() => setQuantity((value) => Math.min(maxQuantity, value + 1))}
