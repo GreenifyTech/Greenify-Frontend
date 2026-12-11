@@ -107,7 +107,7 @@ const AdminActivity = () => {
   };
 
   const chip = (active) =>
-    `rounded-full border px-3 py-1 text-xs font-semibold transition ${
+    `inline-flex min-h-11 items-center rounded-medium border px-3 py-1 text-xs font-semibold transition ${
       active ? 'border-primary bg-primary text-white' : 'border-line bg-surface-2 text-ink-soft hover:border-primary'
     }`;
 
@@ -152,7 +152,7 @@ const AdminActivity = () => {
                   setFrom('');
                   setTo('');
                 }}
-                className="rounded-full border border-line bg-surface-2 px-2.5 py-1 text-xs font-semibold text-ink-soft hover:border-primary"
+                className="min-h-11 rounded-medium border border-line bg-surface-2 px-2.5 py-1 text-xs font-semibold text-ink-soft hover:border-primary"
               >
                 {t('act_clear_dates')}
               </button>

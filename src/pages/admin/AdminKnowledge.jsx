@@ -105,7 +105,7 @@ const AdminKnowledge = () => {
                 key={key}
                 type="button"
                 onClick={() => { setKind(value); setSelectedKey(null); }}
-                className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
+                className={`inline-flex min-h-11 items-center rounded-medium border px-3 py-1 text-xs font-semibold transition ${
                   kind === value ? 'border-primary bg-primary text-white' : 'border-line bg-surface-2 text-ink-soft hover:border-primary'
                 }`}
               >

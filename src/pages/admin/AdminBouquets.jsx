@@ -101,7 +101,7 @@ const AdminBouquets = () => {
               <button
                 type="button"
                 onClick={() => setStatus('')}
-                className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
+                className={`inline-flex min-h-11 items-center rounded-medium border px-3 py-1 text-xs font-semibold transition ${
                   status === '' ? 'border-primary bg-primary text-white' : 'border-line bg-surface-2 text-ink-soft hover:border-primary'
                 }`}
               >
@@ -112,7 +112,7 @@ const AdminBouquets = () => {
                   key={value}
                   type="button"
                   onClick={() => setStatus(value)}
-                  className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
+                  className={`inline-flex min-h-11 items-center rounded-medium border px-3 py-1 text-xs font-semibold transition ${
                     status === value ? 'border-primary bg-primary text-white' : 'border-line bg-surface-2 text-ink-soft hover:border-primary'
                   }`}
                 >
@@ -223,7 +223,7 @@ const AdminBouquets = () => {
                     type="button"
                     disabled={busy}
                     onClick={() => move(value)}
-                    className={`rounded-full border px-3 py-1 text-xs font-semibold transition disabled:opacity-50 ${
+                    className={`inline-flex min-h-11 items-center rounded-medium border px-3 py-1 text-xs font-semibold transition disabled:opacity-50 ${
                       selected.status === value ? 'border-primary bg-primary text-white' : 'border-line bg-surface-2 text-ink-soft hover:border-primary'
                     }`}
                   >

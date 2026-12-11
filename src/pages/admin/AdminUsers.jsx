@@ -175,7 +175,7 @@ const AdminUsers = () => {
                             disabled={locked}
                             title={locked ? t('adm_root_locked') : undefined}
                             onClick={() => setConfirm({ user, makeAdmin: !user.is_admin })}
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-line px-2.5 py-1.5 text-xs font-semibold text-ink-soft transition-colors hover:border-primary hover:text-primary disabled:opacity-40"
+                            className="min-h-11 inline-flex items-center gap-1.5 rounded-medium border border-line px-2.5 py-1.5 text-xs font-semibold text-ink-soft transition-colors hover:border-primary hover:text-primary disabled:opacity-40"
                           >
                             {user.is_admin ? <ShieldOff size={13} aria-hidden="true" /> : <Shield size={13} aria-hidden="true" />}
                             {user.is_admin ? t('adm_demote') : t('adm_promote')}
@@ -185,7 +185,7 @@ const AdminUsers = () => {
                             disabled={locked}
                             title={locked ? t('adm_root_locked') : undefined}
                             onClick={() => toggleActive(user)}
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-line px-2.5 py-1.5 text-xs font-semibold text-ink-soft transition-colors hover:border-clay hover:text-clay disabled:opacity-40"
+                            className="min-h-11 inline-flex items-center gap-1.5 rounded-medium border border-line px-2.5 py-1.5 text-xs font-semibold text-ink-soft transition-colors hover:border-clay hover:text-clay disabled:opacity-40"
                           >
                             {user.is_active ? <UserX size={13} aria-hidden="true" /> : <UserCheck size={13} aria-hidden="true" />}
                             {user.is_active ? t('adm_deactivate') : t('adm_activate')}

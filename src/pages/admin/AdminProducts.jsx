@@ -331,7 +331,7 @@ const AdminProducts = () => {
                   type="button"
                   disabled={page <= 1}
                   onClick={() => setPage((current) => Math.max(1, current - 1))}
-                  className="rounded-lg border border-line px-3 py-1.5 text-sm font-semibold text-ink transition-colors hover:border-primary hover:text-primary disabled:opacity-40"
+                  className="min-h-11 rounded-medium border border-line px-3 py-1.5 text-sm font-semibold text-ink transition-colors hover:border-primary hover:text-primary disabled:opacity-40"
                 >
                   {lang === 'ar' ? 'السابق' : 'Previous'}
                 </button>
@@ -339,7 +339,7 @@ const AdminProducts = () => {
                   type="button"
                   disabled={page >= meta.pages}
                   onClick={() => setPage((current) => current + 1)}
-                  className="rounded-lg border border-line px-3 py-1.5 text-sm font-semibold text-ink transition-colors hover:border-primary hover:text-primary disabled:opacity-40"
+                  className="min-h-11 rounded-medium border border-line px-3 py-1.5 text-sm font-semibold text-ink transition-colors hover:border-primary hover:text-primary disabled:opacity-40"
                 >
                   {lang === 'ar' ? 'التالي' : 'Next'}
                 </button>

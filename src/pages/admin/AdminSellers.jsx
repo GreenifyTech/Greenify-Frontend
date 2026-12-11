@@ -149,7 +149,7 @@ const AdminSellers = () => {
                     <button
                       type="button"
                       onClick={() => setRejecting(rejecting === application.id ? null : application.id)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-ink-soft transition-colors hover:border-clay hover:text-clay"
+                      className="min-h-11 inline-flex items-center gap-1.5 rounded-medium border border-line px-3 py-1.5 text-xs font-semibold text-ink-soft transition-colors hover:border-clay hover:text-clay"
                     >
                       <X size={13} aria-hidden="true" />
                       {t('adm_reject')}
@@ -250,7 +250,7 @@ const AdminSellers = () => {
                         <button
                           type="button"
                           onClick={() => toggle(seller)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-line px-2.5 py-1.5 text-xs font-semibold text-ink-soft transition-colors hover:border-clay hover:text-clay"
+                          className="min-h-11 inline-flex items-center gap-1.5 rounded-medium border border-line px-2.5 py-1.5 text-xs font-semibold text-ink-soft transition-colors hover:border-clay hover:text-clay"
                         >
                           {seller.is_active ? <UserX size={13} aria-hidden="true" /> : <UserCheck size={13} aria-hidden="true" />}
                           {seller.is_active ? t('adm_deactivate') : t('adm_activate')}
