@@ -12,7 +12,7 @@ import { formatPrice } from '../utils/formatCurrency';
 import ProductIllustration from '../components/products/ProductIllustration';
 import SafeImage, { staticProductUrl } from '../components/common/SafeImage';
 import ReviewsSection from '../components/products/ReviewsSection';
-import { photoCredit } from '../content/photo-credits';
+import { creditSourceName, photoCredit } from '../content/photo-credits';
 import { btn } from '../components/ui/button';
 import { LAB, display } from '../components/ui/type';
 
@@ -170,6 +170,7 @@ const ProductDetails = () => {
             {product.image_url && credit ? (
               <p className="border-t border-line px-4 py-3 text-[12px] leading-[1.5] text-muted">
                 {t('photo_illustrative')}{' '}
+                {t('photo_credit_label')}{' '}
                 <a
                   href={credit.source}
                   target="_blank"
@@ -187,7 +188,7 @@ const ProductDetails = () => {
                 >
                   {credit.licence}
                 </a>
-                {', Wikimedia Commons'}
+                {creditSourceName(credit) ? `, ${creditSourceName(credit)}` : ''}
               </p>
             ) : null}
           </div>

@@ -144,6 +144,49 @@ const PHOTO_CREDITS = {
     source: "https://www.flickr.com/photos/11569642@N00/19796323056",
     title: "Home made potting compost, Lower Lovetts Farm",
   },
+  'basil-seeds': {
+    artist: "Marjeeva",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Basil_seeds.jpg",
+    title: "Basil seeds.jpg",
+  },
+  'coriander-seeds': {
+    artist: "Sanjay Acharya",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Coriander_Seeds.jpg",
+    title: "Coriander Seeds.jpg",
+  },
+  'cucumber-seeds': {
+    artist: "Fumikas Sagisavas",
+    licence: "CC0",
+    licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0",
+    source: "https://commons.wikimedia.org/wiki/File:Cucumber_seeds.jpg",
+    title: "Cucumber seeds.jpg",
+  },
+  'sunflower-seeds': {
+    artist: "Dmitry Makeev",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Sunflower_seeds._img_004.jpg",
+    title: "Sunflower seeds. img 004.jpg",
+  },
+  'watermelon-seeds': {
+    artist: "Ranjithkumar Murugesan",
+    licence: "CC0",
+    licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0",
+    source: "https://commons.wikimedia.org/wiki/File:WATERMELON_SEEDS.jpg",
+    title: "WATERMELON SEEDS.jpg",
+  },
+};
+
+// Where the photo actually came from, so the credit names the right site.
+export const creditSourceName = (credit) => {
+  const url = (credit && credit.source) || '';
+  if (/flickr\.com/i.test(url)) return 'Flickr';
+  if (/wikimedia\.org|wikipedia\.org/i.test(url)) return 'Wikimedia Commons';
+  return '';
 };
 
 export const photoCredit = (slug) => PHOTO_CREDITS[slug] || null;
