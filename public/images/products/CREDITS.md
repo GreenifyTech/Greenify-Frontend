@@ -15,3 +15,8 @@ repository, next to the files they cover.
 | seeds-cucumber.webp | Cucumber seeds | CC0 | Fumikas Sagisavas, Wikimedia Commons, File:Cucumber_seeds.jpg |
 | seeds-sunflower.webp | Sunflower seeds | CC BY-SA 4.0 | Dmitry Makeev, Wikimedia Commons, File:Sunflower_seeds._img_004.jpg |
 | seeds-watermelon.webp | Watermelon seeds | CC0 | Ranjithkumar Murugesan, Wikimedia Commons, File:WATERMELON_SEEDS.jpg |
+| coco-peat-block-5kg.webp | Compressed coco peat | CC BY 2.0 | Jungle Garden, https://www.flickr.com/photos/63405895@N07/23407047301 |
+| glazed-terracotta-planter.webp | Planter (England), ca. 1880 (CH 18635877).jpg | Public domain | Made by Mintons, https://commons.wikimedia.org/wiki/File:Planter_(England),_ca._1880_(CH_18635877).jpg |
+| mint-seeds.webp | Mentha piperita seeds.JPG | CC BY-SA 4.0 | Алексей Кабанов, https://commons.wikimedia.org/wiki/File:Mentha_piperita_seeds.JPG |
+| perlite-2l.webp | Schultz Horticultural Perlite.jpg | CC BY-SA 3.0 | Ragesoss, https://upload.wikimedia.org/wikipedia/commons/8/8b/Schultz_Horticultural_Perlite.jpg |
+| potting-mix-10l.webp | Home made potting compost, Lower Lovetts Farm | CC0 | karenblakeman, https://www.flickr.com/photos/11569642@N00/19796323056 |

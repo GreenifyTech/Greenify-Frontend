@@ -109,6 +109,41 @@ const PHOTO_CREDITS = {
     source: "https://upload.wikimedia.org/wikipedia/commons/b/b9/Zamioculcas_zamiifolia_Chameleon_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     title: "Zamioculcas zamiifolia Chameleon 1.jpg",
   },
+  'coco-peat-block-5kg': {
+    artist: "Jungle Garden",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    source: "https://www.flickr.com/photos/63405895@N07/23407047301",
+    title: "Compressed coco peat",
+  },
+  'glazed-terracotta-planter': {
+    artist: "Made by Mintons",
+    licence: "Public domain",
+    licenceUrl: "https://commons.wikimedia.org/wiki/File:Planter_(England),_ca._1880_(CH_18635877).jpg",
+    source: "https://commons.wikimedia.org/wiki/File:Planter_(England),_ca._1880_(CH_18635877).jpg",
+    title: "Planter (England), ca. 1880 (CH 18635877).jpg",
+  },
+  'mint-seeds': {
+    artist: "Алексей Кабанов",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Mentha_piperita_seeds.JPG",
+    title: "Mentha piperita seeds.JPG",
+  },
+  'perlite-2l': {
+    artist: "Ragesoss",
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    source: "https://upload.wikimedia.org/wikipedia/commons/8/8b/Schultz_Horticultural_Perlite.jpg",
+    title: "Schultz Horticultural Perlite.jpg",
+  },
+  'potting-mix-10l': {
+    artist: "karenblakeman",
+    licence: "CC0",
+    licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0",
+    source: "https://www.flickr.com/photos/11569642@N00/19796323056",
+    title: "Home made potting compost, Lower Lovetts Farm",
+  },
 };
 
 export const photoCredit = (slug) => PHOTO_CREDITS[slug] || null;
