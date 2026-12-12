@@ -186,6 +186,41 @@ const PHOTO_CREDITS = {
     source: "https://commons.wikimedia.org/wiki/File:WATERMELON_SEEDS.jpg",
     title: "WATERMELON SEEDS.jpg",
   },
+  'trigger-mister-500ml': {
+    artist: "Theornamentalist",
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    source: "https://upload.wikimedia.org/wikipedia/commons/9/9e/Wikibooks_planting-water.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    title: "Wikibooks planting-water.jpg",
+  },
+  'pruning-shears': {
+    artist: "KoS",
+    licence: "Public domain",
+    licenceUrl: "https://commons.wikimedia.org/wiki/File:Secateur_ouvert.jpg",
+    source: "https://upload.wikimedia.org/wikipedia/commons/b/b1/Secateur_ouvert.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    title: "Secateur ouvert.jpg",
+  },
+  'seed-dibber': {
+    artist: "Gmihail at Serbian Wikipedia",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://upload.wikimedia.org/wikipedia/commons/3/3c/Steel_straight_dibber.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    title: "Steel straight dibber.jpg",
+  },
+  'terracotta-pot-20cm': {
+    artist: "Suavitypeak",
+    licence: "CC0",
+    licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0",
+    source: "https://upload.wikimedia.org/wikipedia/commons/c/c9/Flower_in_a_clay_pot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    title: "Flower in a clay pot.jpg",
+  },
+  'garden-gloves': {
+    artist: "shrinkin'violet from Bristol, UK",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    source: "https://commons.wikimedia.org/wiki/File:My_trusty_gardening_gloves_%26_secateurs_which_need_a_good_clean_by_the_look_of_them_(8711272274).jpg",
+    title: "My trusty gardening gloves & secateurs.jpg",
+  },
 };
 
 // Where the photo actually came from, so the credit names the right site.

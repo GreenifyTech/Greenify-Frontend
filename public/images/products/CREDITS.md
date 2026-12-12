@@ -19,3 +19,8 @@ repository, next to the files they cover.
 | mint-seeds.webp | Mentha piperita seeds.JPG | CC BY-SA 4.0 | Алексей Кабанов, https://commons.wikimedia.org/wiki/File:Mentha_piperita_seeds.JPG |
 | perlite-2l.webp | Schultz Horticultural Perlite.jpg | CC BY-SA 3.0 | Ragesoss, https://upload.wikimedia.org/wikipedia/commons/8/8b/Schultz_Horticultural_Perlite.jpg |
 | potting-mix-10l.webp | Home made potting compost, Lower Lovetts Farm | CC0 | karenblakeman, https://www.flickr.com/photos/11569642@N00/19796323056 |
+| trigger-mister.webp | Spray bottle with a trigger | CC BY-SA 3.0 | Theornamentalist, https://upload.wikimedia.org/wikipedia/commons/9/9e/Wikibooks_planting-water.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original |
+| pruning-shears.webp | Pruning secateurs | Public domain | KoS, https://upload.wikimedia.org/wikipedia/commons/b/b1/Secateur_ouvert.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original |
+| seed-dibber.webp | Dibber in use | CC BY-SA 4.0 | Gmihail at Serbian Wikipedia, https://upload.wikimedia.org/wikipedia/commons/3/3c/Steel_straight_dibber.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original |
+| terracotta-pot.webp | Clay pot | CC0 | Suavitypeak, https://upload.wikimedia.org/wikipedia/commons/c/c9/Flower_in_a_clay_pot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original |
+| garden-gloves.webp | Gardening gloves | CC BY 2.0 | shrinkin'violet from Bristol, UK, https://commons.wikimedia.org/wiki/File:My_trusty_gardening_gloves_%26_secateurs_which_need_a_good_clean_by_the_look_of_them_(8711272274).jpg |
