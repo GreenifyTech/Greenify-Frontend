@@ -23,6 +23,9 @@ Instead of bulky third-party libraries or fragile `fixed` div overlays, Greenify
 - **Accessibility**: Built-in keyboard navigation and focus trapping.
 - **Styling**: Leverages the `::backdrop` pseudo-element with Tailwind CSS v4's `backdrop-blur` for a premium glassmorphic effect.
 
+### 📱 One header row that fits a phone
+Signed out, the header carries the lockup, the cart and the menu. Signed in it would carry two more controls, logout and profile, and at 360px the row ran past the edge of the viewport. Both of those already live in the drawer, so below the `sm` breakpoint they stay there and the row keeps two controls; from `sm` up they come back into the row. Checked at 320, 360, 390 and 640 in Arabic and English with a signed-in account: `document.scrollWidth` equals the viewport width at every one, and the drawer still carries Profile and Logout.
+
 ### 🔐 Secure API Integration
 - **JWT Interceptor Pattern**: Centralized Axios instance with request/response interceptors for automatic Bearer token management and 401 unauthorized handling.
 - **Strict Schema Mapping**: Every frontend payload and response model is perfectly synchronized with the FastAPI backend contracts.

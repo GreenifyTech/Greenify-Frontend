@@ -216,8 +216,11 @@ const Navbar = () => {
             )}
             {user ? (
               <>
-                <IconButton type="button" onClick={logout} icon={LogOut} label={t('logout')} className="inline-flex" />
-                <IconButton as={Link} to="/profile" icon={User} label={t('profile')} className="inline-flex" />
+                {/* Signed in, the row carries four controls beside the lockup and
+                    at 360 it ran past the edge. Both of these are in the drawer
+                    already, so on a phone they stay there and the row keeps two. */}
+                <IconButton type="button" onClick={logout} icon={LogOut} label={t('logout')} className="hidden sm:inline-flex" />
+                <IconButton as={Link} to="/profile" icon={User} label={t('profile')} className="hidden sm:inline-flex" />
               </>
             ) : (
               <Chip as={Link} to="/login" icon={LogIn} label={t('login')} />
@@ -229,6 +232,9 @@ const Navbar = () => {
               icon={Menu}
               label={t('menu')}
               aria-expanded={isMobileMenuOpen}
+              /* The box stays on the gutter: it is the visible edge of the row,
+                 level with the emblem, and pulling the icon out to the gutter
+                 would leave the 44px box 3px from the screen edge. */
               className="inline-flex xl:hidden"
             />
           </div>
@@ -293,7 +299,7 @@ const Navbar = () => {
             </div>
           </div>
 
-          <div className="mt-auto border-t border-line p-4">
+          <div className="mt-auto border-t border-line p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
             {user ? (
               <div className="flex gap-2">
                 <Link to="/profile" onClick={closeMobileMenu} className={DRAWER_BTN2}>{t('profile')}</Link>
