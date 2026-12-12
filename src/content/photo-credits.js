@@ -221,6 +221,41 @@ const PHOTO_CREDITS = {
     source: "https://commons.wikimedia.org/wiki/File:My_trusty_gardening_gloves_%26_secateurs_which_need_a_good_clean_by_the_look_of_them_(8711272274).jpg",
     title: "My trusty gardening gloves & secateurs.jpg",
   },
+  'hand-trowel': {
+    artist: "User DO'Neil on en.wikipedia",
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    source: "https://upload.wikimedia.org/wikipedia/commons/c/ca/Trowel.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    title: "Trowel.JPG",
+  },
+  'watering-can-2l': {
+    artist: "Santeri Viinam\u00e4ki",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://upload.wikimedia.org/wikipedia/commons/0/06/Metal_watering_can.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    title: "Metal watering can.jpg",
+  },
+  'seed-tray': {
+    artist: "Suyash Dwivedi",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://upload.wikimedia.org/wikipedia/commons/c/c3/Seeding_tray_with_cocopeat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    title: "Seeding tray with cocopeat.jpg",
+  },
+  'pruning-saw': {
+    artist: "Lisa Ann Yount",
+    licence: "CC0",
+    licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0",
+    source: "https://upload.wikimedia.org/wikipedia/commons/8/8b/Jaws_%28foldable_saw%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    title: "Jaws (foldable saw).jpg",
+  },
+  'clay-pot-set-3-pieces': {
+    artist: "Steven Miller",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    source: "https://upload.wikimedia.org/wikipedia/commons/e/ec/Three_Clay_Pots_%286086902866%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    title: "Three Clay Pots (6086902866).jpg",
+  },
 };
 
 // Where the photo actually came from, so the credit names the right site.
