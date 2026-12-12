@@ -74,6 +74,13 @@ const PHOTO_CREDITS = {
     source: "https://upload.wikimedia.org/wikipedia/commons/7/78/Philodendron_Oxycardium_Green_Plant_at_Office_Premises_of_The_Samajh_NGO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     title: "Philodendron Oxycardium Green Plant at Office Premises of The Samajh NGO.jpg",
   },
+  'golden-pothos': {
+    artist: "Spnq",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://upload.wikimedia.org/wikipedia/commons/b/b7/Epipremnum_aureum_%28Marble_Queen%29_houseplant_%28cropped%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    title: "Epipremnum aureum (Marble Queen) houseplant (cropped).png",
+  },
   'pothos': {
     artist: "Spnq",
     licence: "CC BY-SA 4.0",
